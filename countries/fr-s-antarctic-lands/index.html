@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fr. S. Antarctic Lands Open AI Data · Open Data Atlas</title>
-<meta name="description" content="Sovereign open AI data readiness for Fr. S. Antarctic Lands: 0.0/6 across the core training pipeline (no primary language mapped yet).">
+<meta name="description" content="Sovereign open AI data readiness for Fr. S. Antarctic Lands: 0.0/6 overall (0.0/6 native-only) across no primary language mapped yet.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,9 +14,9 @@
 </header>
 <main><div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Countries / Fr. S. Antarctic Lands</div>
-  <span class="eyebrow">Country Readiness · 0.0 / 6 stages</span>
+  <span class="eyebrow">Country Readiness · 0.0 / 6 overall · 0.0 / 6 native-only</span>
   <h1>Fr. S. Antarctic Lands</h1>
-  <p class="lede">Sovereign open AI data readiness for Fr. S. Antarctic Lands: 0.0/6 across the core training pipeline (no primary language mapped yet).</p>
+  <p class="lede">Sovereign open AI data readiness for Fr. S. Antarctic Lands: 0.0/6 overall (0.0/6 native-only) across no primary language mapped yet.</p>
   <div class="labs-row" style="margin-top:16px"></div>
   <div class="scorecard"><div class="sc-item">
   <b>Pretraining</b>
@@ -43,6 +43,21 @@
   <a class="btn" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new" target="_blank" rel="noopener">Submit a dataset for Fr. S. Antarctic Lands ↗</a>
 </section>
   
+  <div id="detail-filters" style="background:var(--paper-deep);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 6px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <span style="font-size:12px;color:var(--ink-soft);font-weight:600;margin-right:2px">Provenance:</span>
+      <button class="pill active" data-f-prov="all" type="button">All</button>
+      <button class="pill" data-f-prov="native" type="button">Native only</button>
+      <button class="pill" data-f-prov="synthetic" type="button">Synthetic</button>
+      <button class="pill" data-f-prov="translated" type="button">Translated</button>
+      <button class="pill" id="f-perm" type="button">Permissive licence</button>
+      <button class="pill" id="f-flag" type="button">Curated flagship</button>
+    </div>
+    <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill active" data-f-dom="all" type="button">All domains</button></div>
+</div>
   <section class="stage-sec" id="stage-pretraining">
   <div class="stage-sec-head">
     <h2>Pretraining</h2>
@@ -87,6 +102,43 @@
     <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
   </div>
 </footer>
-
+<script>
+(function(){
+  const bar = document.getElementById('detail-filters');
+  if (!bar) return;
+  const rows = Array.from(document.querySelectorAll('.ds-row'));
+  const countEl = document.getElementById('filter-count');
+  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false;
+  function apply(){
+    let shown = 0;
+    rows.forEach(r => {
+      const okProv = prov === 'all' || r.dataset.prov === prov;
+      const okPerm = !permOnly || r.dataset.perm === '1';
+      const okFlag = !flagOnly || r.dataset.flag === '1';
+      const rdoms = (r.dataset.domains || '').split(',').filter(Boolean);
+      const okDom = dom === 'all' || rdoms.includes(dom);
+      const vis = okProv && okPerm && okFlag && okDom;
+      r.hidden = !vis;
+      if (vis) shown++;
+    });
+    if (countEl) countEl.textContent = shown + ' of ' + rows.length + ' datasets shown';
+  }
+  bar.querySelectorAll('[data-f-prov]').forEach(b => b.addEventListener('click', () => {
+    prov = b.dataset.fProv;
+    bar.querySelectorAll('[data-f-prov]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  bar.querySelectorAll('[data-f-dom]').forEach(b => b.addEventListener('click', () => {
+    dom = b.dataset.fDom;
+    bar.querySelectorAll('[data-f-dom]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  const pBtn = document.getElementById('f-perm');
+  if (pBtn) pBtn.addEventListener('click', () => { permOnly = !permOnly; pBtn.classList.toggle('active', permOnly); apply(); });
+  const fBtn = document.getElementById('f-flag');
+  if (fBtn) fBtn.addEventListener('click', () => { flagOnly = !flagOnly; fBtn.classList.toggle('active', flagOnly); apply(); });
+  apply();
+})();
+</script>
 </body>
 </html>

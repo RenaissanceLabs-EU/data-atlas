@@ -42,12 +42,13 @@ def page_shell(title, desc, body, active="map", extra_scripts=""):
         + f">{label}</a>"
         for href, label, key in nav_items
     )
+    full_title = "Open Data Atlas · Renaissance Labs" if title == "Open Data Atlas" else f"{title} · Open Data Atlas"
     return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} · Open Data Atlas</title>
+<title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -71,16 +72,22 @@ def page_shell(title, desc, body, active="map", extra_scripts=""):
 
 def render_dataset_row(d, is_flagship=False):
     url = d.get("url") or f"https://huggingface.co/datasets/{d['id']}"
+    prov = d.get("provenance") or "native"
+    prov_bucket = "native" if prov.startswith("native") else prov
+    lic_cls = d.get("license_class") or "none"
+    is_perm = "1" if lic_cls in ("permissive", "sharealike") else "0"
+    doms = d.get("domains") or []
+
     tags = []
     if is_flagship:
         tags.append('<span class="tag t-flag">Curated flagship</span>')
-    if d.get("provenance"):
-        tags.append(f'<span class="tag">{esc(d["provenance"])}</span>')
-    lic = d.get("license") or d.get("license_class") or ""
-    if lic and lic != "unknown":
-        cls = "t-perm" if d.get("license_class") in ("permissive", "sharealike") else ""
+    prov_cls = "t-perm" if prov_bucket == "native" else ""
+    tags.append(f'<span class="tag {prov_cls}">{esc(prov)}</span>')
+    lic = d.get("license") or lic_cls or ""
+    if lic and lic not in ("unknown", "none"):
+        cls = "t-perm" if is_perm == "1" else ""
         tags.append(f'<span class="tag {cls}">{esc(lic)}</span>')
-    for dom in (d.get("domains") or [])[:3]:
+    for dom in doms[:3]:
         tags.append(f'<span class="tag">#{esc(dom)}</span>')
     if d.get("lab_id"):
         tags.append(
@@ -94,13 +101,75 @@ def render_dataset_row(d, is_flagship=False):
     if d.get("likes"):
         nums.append(f"♥ {d['likes']}")
     note_html = f'<p class="ds-note">{esc(d["note"])}</p>' if d.get("note") else ""
-    return f"""<div class="ds-row {"flagship" if is_flagship else ""}">
+    return f"""<div class="ds-row {"flagship" if is_flagship else ""}" data-prov="{esc(prov_bucket)}" data-perm="{is_perm}" data-flag="{"1" if is_flagship else "0"}" data-domains="{esc(",".join(doms))}">
   <div>
     <a class="ds-title" href="{url}" target="_blank" rel="noopener">{esc(d["id"])}</a>
     {note_html}
     <div class="tags">{"".join(tags)}</div>
   </div>
   <div class="ds-nums">{" · ".join(nums)}</div>
+</div>"""
+
+
+DETAIL_FILTER_JS = """<script>
+(function(){
+  const bar = document.getElementById('detail-filters');
+  if (!bar) return;
+  const rows = Array.from(document.querySelectorAll('.ds-row'));
+  const countEl = document.getElementById('filter-count');
+  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false;
+  function apply(){
+    let shown = 0;
+    rows.forEach(r => {
+      const okProv = prov === 'all' || r.dataset.prov === prov;
+      const okPerm = !permOnly || r.dataset.perm === '1';
+      const okFlag = !flagOnly || r.dataset.flag === '1';
+      const rdoms = (r.dataset.domains || '').split(',').filter(Boolean);
+      const okDom = dom === 'all' || rdoms.includes(dom);
+      const vis = okProv && okPerm && okFlag && okDom;
+      r.hidden = !vis;
+      if (vis) shown++;
+    });
+    if (countEl) countEl.textContent = shown + ' of ' + rows.length + ' datasets shown';
+  }
+  bar.querySelectorAll('[data-f-prov]').forEach(b => b.addEventListener('click', () => {
+    prov = b.dataset.fProv;
+    bar.querySelectorAll('[data-f-prov]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  bar.querySelectorAll('[data-f-dom]').forEach(b => b.addEventListener('click', () => {
+    dom = b.dataset.fDom;
+    bar.querySelectorAll('[data-f-dom]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  const pBtn = document.getElementById('f-perm');
+  if (pBtn) pBtn.addEventListener('click', () => { permOnly = !permOnly; pBtn.classList.toggle('active', permOnly); apply(); });
+  const fBtn = document.getElementById('f-flag');
+  if (fBtn) fBtn.addEventListener('click', () => { flagOnly = !flagOnly; fBtn.classList.toggle('active', flagOnly); apply(); });
+  apply();
+})();
+</script>"""
+
+
+def render_detail_filter_bar(present_domains):
+    dom_pills = '<button class="pill active" data-f-dom="all" type="button">All domains</button>' + "".join(
+        f'<button class="pill" data-f-dom="{esc(d)}" type="button">#{esc(d)}</button>'
+        for d in sorted(present_domains)
+    )
+    return f"""<div id="detail-filters" style="background:var(--paper-deep);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 6px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <span style="font-size:12px;color:var(--ink-soft);font-weight:600;margin-right:2px">Provenance:</span>
+      <button class="pill active" data-f-prov="all" type="button">All</button>
+      <button class="pill" data-f-prov="native" type="button">Native only</button>
+      <button class="pill" data-f-prov="synthetic" type="button">Synthetic</button>
+      <button class="pill" data-f-prov="translated" type="button">Translated</button>
+      <button class="pill" id="f-perm" type="button">Permissive licence</button>
+      <button class="pill" id="f-flag" type="button">Curated flagship</button>
+    </div>
+    <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">{dom_pills}</div>
 </div>"""
 
 
@@ -154,6 +223,7 @@ def build_language_page(lang, curated):
 
     # Per-stage sections
     stage_secs = []
+    present_domains = set()
     for s in STAGES:
         sid = s["id"]
         st = lang["stages"][sid]
@@ -161,17 +231,19 @@ def build_language_page(lang, curated):
         seen = set()
         for fds in cur_by_stage[sid]:
             seen.add(fds["id"])
+            present_domains.update(fds.get("domains") or [])
             rows.append(render_dataset_row(fds, is_flagship=True))
         for mds in st["datasets"]:
             if mds["id"] in seen:
                 continue
+            present_domains.update(mds.get("domains") or [])
             rows.append(render_dataset_row(mds, is_flagship=False))
         if not rows:
             rows.append(f'<p class="card-meta">No focused open datasets indexed for {esc(s["label"])} yet.</p>')
         stage_secs.append(f"""<section class="stage-sec" id="stage-{sid}">
   <div class="stage-sec-head">
     <h2>{esc(s["label"])}</h2>
-    <span class="sdot s-{st["status"]}">{st["status"].title()} · {st["focused"]} focused</span>
+    <span class="sdot s-{st["status"]}">{st["status"].title()} · {st["native_permissive"]} native permissive</span>
   </div>
   <p class="card-meta" style="margin-bottom:12px">{esc(s["description"])}</p>
   <div class="ds-list">{"".join(rows)}</div>
@@ -179,15 +251,16 @@ def build_language_page(lang, curated):
 
     body = f"""<div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Languages / {esc(lang["name"])}</div>
-  <span class="eyebrow">Language · ISO {esc(code)} · ~{lang["speakers_m"]}M speakers</span>
+  <span class="eyebrow">Language · ISO {esc(code)} · ~{lang["speakers_m"]}M speakers · Native readiness {lang["native_readiness"]}/6</span>
   <h1>{esc(lang["name"])} <span style="color:var(--ink-soft);font-size:0.65em">({esc(lang["native_name"])})</span></h1>
   <p class="lede">{esc(summary)}</p>
   <div class="labs-row" style="margin-top:16px">{"".join(c_chips)}</div>
   <div class="scorecard">{"".join(sc_items)}</div>
   {gap_html}
+  {render_detail_filter_bar(present_domains)}
   {"".join(stage_secs)}
 </div>"""
-    return page_shell(f"{lang['name']} Open AI Data", summary, body, active="map")
+    return page_shell(f"{lang['name']} Open AI Data", summary, body, active="map", extra_scripts=DETAIL_FILTER_JS)
 
 
 def build_country_page(country, curated):
@@ -238,6 +311,7 @@ def build_country_page(country, curated):
 
     # Top datasets per stage across primary languages
     stage_secs = []
+    present_domains = set()
     for s in STAGES:
         sid = s["id"]
         rows = []
@@ -246,11 +320,13 @@ def build_country_page(country, curated):
             for fds in curated.get(l["code"], {}).get("flagship", []):
                 if fds["stage"] == sid and fds["id"] not in seen:
                     seen.add(fds["id"])
+                    present_domains.update(fds.get("domains") or [])
                     rows.append(render_dataset_row(fds, is_flagship=True))
         for l in plangs:
             for mds in l["stages"][sid]["datasets"][:4]:
                 if mds["id"] not in seen:
                     seen.add(mds["id"])
+                    present_domains.update(mds.get("domains") or [])
                     rows.append(render_dataset_row(mds, is_flagship=False))
         if not rows:
             rows.append(f'<p class="card-meta">No focused open {esc(s["label"])} datasets indexed yet.</p>')
@@ -263,21 +339,22 @@ def build_country_page(country, curated):
 </section>""")
 
     lede = (
-        f"Sovereign open AI data readiness for {country['name']}: {country['readiness']}/6 across the core training pipeline "
-        f"({', '.join(l['name'] for l in plangs) or 'no primary language mapped yet'})."
+        f"Sovereign open AI data readiness for {country['name']}: {country['readiness']}/6 overall "
+        f"({country['native_readiness']}/6 native-only) across {', '.join(l['name'] for l in plangs) or 'no primary language mapped yet'}."
     )
     body = f"""<div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Countries / {esc(country["name"])}</div>
-  <span class="eyebrow">Country Readiness · {country["readiness"]} / 6 stages</span>
+  <span class="eyebrow">Country Readiness · {country["readiness"]} / 6 overall · {country["native_readiness"]} / 6 native-only</span>
   <h1>{esc(country["name"])}</h1>
   <p class="lede">{esc(lede)}</p>
   <div class="labs-row" style="margin-top:16px">{lang_chips}</div>
   <div class="scorecard">{"".join(sc_items)}</div>
   {gap_html}
   {labs_html}
+  {render_detail_filter_bar(present_domains)}
   {"".join(stage_secs)}
 </div>"""
-    return page_shell(f"{country['name']} Open AI Data", lede, body, active="map")
+    return page_shell(f"{country['name']} Open AI Data", lede, body, active="map", extra_scripts=DETAIL_FILTER_JS)
 
 
 def build_gaps_page():
@@ -355,9 +432,12 @@ def build_index():
 <div class="wrap">
   <div class="map-shell">
     <div class="controls">
-      <div class="seg" role="tablist" aria-label="Map mode">
-        <button id="mode-country" class="active" type="button">By Country</button>
-        <button id="mode-language" type="button">By Language</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="seg" role="tablist" aria-label="Map mode">
+          <button id="mode-country" class="active" type="button">By Country</button>
+          <button id="mode-language" type="button">By Language</button>
+        </div>
+        <button id="native-toggle" class="pill" type="button" title="Exclude translated and synthetic datasets from readiness scores">Native data only</button>
       </div>
       <div class="stage-bar" role="group" aria-label="Training stage">{stage_pills}</div>
     </div>
@@ -437,7 +517,9 @@ def main():
                 "countries": l["countries"],
                 "total_datasets": l["total_datasets"],
                 "readiness": l["readiness"],
+                "native_readiness": l["native_readiness"],
                 "missing_stages": l["missing_stages"],
+                "native_missing_stages": l["native_missing_stages"],
                 "top_domains": l["top_domains"],
                 "editorial_summary": curated_langs.get(code, {}).get("editorial_summary"),
                 "gaps": curated_langs.get(code, {}).get("gaps", []),
@@ -445,11 +527,14 @@ def main():
                 "stages": {
                     sid: {
                         "status": st["status"],
+                        "native_status": st["native_status"],
                         "focused": st["focused"],
                         "permissive_focused": st["permissive_focused"],
+                        "native_permissive": st["native_permissive"],
                         "datasets": [
                             {
                                 "id": ds["id"],
+                                "provenance": ds.get("provenance", "native"),
                                 "rows": ds["rows"],
                                 "downloads": ds["downloads"],
                                 "likes": ds["likes"],

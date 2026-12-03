@@ -26,11 +26,13 @@
   let activeStage = "all";
   let activeLang = "sv";
   let activeDomain = "all";
+  let nativeOnly = false;
   let selectedCid = null;
   let searchTerm = "";
 
   const btnCountry = document.getElementById("mode-country");
   const btnLang = document.getElementById("mode-language");
+  const btnNative = document.getElementById("native-toggle");
   const langPicker = document.getElementById("lang-picker");
   const langSelect = document.getElementById("lang-select");
   const langLink = document.getElementById("lang-page-link");
@@ -76,6 +78,10 @@
   const zoom = d3.zoom()
     .scaleExtent([1, 10])
     .translateExtent([[0, 0], [width, height]])
+    .filter((event) => {
+      if (event.type === "wheel") return event.ctrlKey || event.metaKey;
+      return !event.button;
+    })
     .on("zoom", (event) => {
       g.attr("transform", event.transform);
     });
@@ -256,6 +262,20 @@
     document.getElementById("insp-close").addEventListener("click", resetZoom);
   }
 
+  function getLangScore(l) {
+    return nativeOnly ? (l.native_readiness ?? l.readiness) : l.readiness;
+  }
+  function getLangStageStatus(l, sid) {
+    const st = l.stages[sid];
+    return nativeOnly ? (st.native_status || st.status) : st.status;
+  }
+  function getCountryScore(c) {
+    return nativeOnly ? (c.native_readiness ?? c.readiness) : c.readiness;
+  }
+  function getCountryStageStatus(c, sid) {
+    return nativeOnly ? (c.native_stages?.[sid] || c.stages[sid]) : c.stages[sid];
+  }
+
   function updateMap() {
     if (mode === "language") {
       const lang = atlas.languages[activeLang];
@@ -266,16 +286,16 @@
       paths.attr("fill", (d) => {
         const cid = d.id != null ? String(d.id).padStart(3, "0") : null;
         if (!cid || !cset.has(cid)) return "#ece4d3";
-        if (activeStage === "all") return colorForScore(lang.readiness);
-        return colorForStatus(lang.stages[activeStage].status);
+        if (activeStage === "all") return colorForScore(getLangScore(lang));
+        return colorForStatus(getLangStageStatus(lang, activeStage));
       });
     } else {
       paths.attr("fill", (d) => {
         const cid = d.id != null ? String(d.id).padStart(3, "0") : null;
         const c = cid ? atlas.countries[cid] : null;
         if (!c || !c.primary_languages.length) return "#ece4d3";
-        if (activeStage === "all") return colorForScore(c.readiness);
-        return colorForStatus(c.stages[activeStage]);
+        if (activeStage === "all") return colorForScore(getCountryScore(c));
+        return colorForStatus(getCountryStageStatus(c, activeStage));
       });
     }
   }
@@ -395,6 +415,16 @@
     updateMap();
     renderDirectory();
   });
+
+  if (btnNative) {
+    btnNative.addEventListener("click", () => {
+      nativeOnly = !nativeOnly;
+      btnNative.classList.toggle("active", nativeOnly);
+      updateMap();
+      renderDirectory();
+      if (selectedCid) renderCountryInspector(selectedCid, "");
+    });
+  }
 
   langSelect.addEventListener("change", () => {
     activeLang = langSelect.value;

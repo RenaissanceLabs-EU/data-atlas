@@ -113,17 +113,39 @@ STAGE_SHAPES = {
 }
 
 DOMAIN_PATTERNS = {
-    "legal": re.compile(r"\b(legal|law|court|statute|parliament|constitution|juridic|lag|domstol)\b", re.I),
+    "legal": re.compile(r"\b(legal|law|court|statute|parliament|constitution|juridic|lag|domstol|caselaw|lexam)\b", re.I),
     "medical": re.compile(r"\b(medic|clinic|health|biomed|patient|hospital|pubmed|radiology)\b", re.I),
-    "public-sector": re.compile(r"\b(gov|government|public[-_ ]sector|myndighet|municipality|parliament|civic|policy)\b", re.I),
+    "public-sector": re.compile(r"\b(gov|government|public[-_ ]sector|myndighet|municipality|parliament|civic|policy|riksdag|storting)\b", re.I),
     "code": re.compile(r"\b(code|coding|python|github|swe[-_ ]bench|programming|sql)\b", re.I),
     "math": re.compile(r"\b(math|gsm8k|algebra|calculus|theorem|lean4|olympiad|arithmetic)\b", re.I),
     "science": re.compile(r"\b(science|scientific|physics|chemistry|biology|arxiv|scholarly)\b", re.I),
     "finance": re.compile(r"\b(financ|bank|stock|economy|economic|trading|accounting)\b", re.I),
-    "news": re.compile(r"\b(news|newspaper|journalism|article|press|broadcast)\b", re.I),
+    "news": re.compile(r"\b(news|newspaper|journalism|article|press|broadcast|telegram-news)\b", re.I),
     "safety": re.compile(r"\b(safety|toxic|jailbreak|red[-_ ]team|guard|harmless|hate[-_ ]speech|bias)\b", re.I),
-    "culture": re.compile(r"\b(culture|cultural|heritage|history|literature|folklore|wiki)\b", re.I),
+    "culture": re.compile(r"\b(culture|cultural|heritage|history|literature|folklore|wiki|idiom)\b", re.I),
 }
+
+TRANSLATED_PAT = re.compile(
+    r"(translat|deepl|nllb|alpaca|dolly|ultrachat|ultrafeedback|orca|gsm8k|mmlu|hellaswag|"
+    r"smoltalk|sharegpt|mmarco|squad|truthfulqa|winogrande|openassistant|oasst|hh-rlhf|mt-bench)",
+    re.I,
+)
+SYNTHETIC_PAT = re.compile(
+    r"(synth|synthetic|distill|magpie|evol[-_ ]instruct|cosmopedia|nemotron-personas|"
+    r"generated|voxcpm|gpt-?4|claude|deepseek-r1|open-r1|r1-distill)",
+    re.I,
+)
+
+
+def infer_provenance(ds_id, desc, langs):
+    blob = f"{ds_id} {desc or ''}"
+    # Non-English datasets matching English benchmark/SFT translation patterns are marked translated
+    non_en = any(l != "en" for l in langs)
+    if non_en and TRANSLATED_PAT.search(blob):
+        return "translated"
+    if SYNTHETIC_PAT.search(blob):
+        return "synthetic"
+    return "native"
 
 # Build alias -> canonical language code
 ALIAS_TO_LANG = {}
@@ -248,6 +270,8 @@ def main():
     lang_stage_counts = {c: collections.Counter() for c in LANGUAGES}
     lang_stage_focused = {c: collections.Counter() for c in LANGUAGES}
     lang_stage_permissive = {c: collections.Counter() for c in LANGUAGES}
+    lang_stage_native_perm = {c: collections.Counter() for c in LANGUAGES}
+    lang_stage_native_focused = {c: collections.Counter() for c in LANGUAGES}
     lang_domain_counts = {c: collections.Counter() for c in LANGUAGES}
     lang_top = {c: {st: [] for st in STAGE_SHAPES} for c in LANGUAGES}
     lang_total = collections.Counter()
@@ -259,16 +283,18 @@ def main():
         if not stage:
             continue
         domains = infer_domains(m["id"], m["desc"])
+        provenance = infer_provenance(m["id"], m["desc"], langs)
         is_perm = m["license_class"] in ("permissive", "sharealike")
         author_low = (m["author"] or "").lower()
         lab_ref = hf_to_lab.get(author_low)
 
-        # Quality score: favors native/focused (fewer languages), permissive license, known lab, likes, downloads, rows
-        focus_mult = 2.0 if n_langs == 1 else (1.3 if n_langs <= 3 else (0.6 if n_langs <= 10 else 0.18))
+        # Quality score: favors native > synthetic > translated, focused language, permissive license, known lab
+        focus_mult = 2.0 if n_langs == 1 else (1.3 if n_langs <= 3 else (0.55 if n_langs <= 10 else 0.15))
+        prov_mult = 1.6 if provenance == "native" else (0.95 if provenance == "synthetic" else 0.65)
         lic_mult = 1.5 if m["license_class"] == "permissive" else (1.2 if m["license_class"] == "sharealike" else 0.65)
         lab_mult = 1.45 if lab_ref else 1.0
         rows_bonus = min(300, (m["rows"] or 0) ** 0.35)
-        raw_score = (m["likes"] * 35 + min(m["downloads"], 150000) * 0.25 + rows_bonus) * focus_mult * lic_mult * lab_mult
+        raw_score = (m["likes"] * 35 + min(m["downloads"], 150000) * 0.25 + rows_bonus) * focus_mult * prov_mult * lic_mult * lab_mult
 
         entry = {
             "id": m["id"],
@@ -276,6 +302,7 @@ def main():
             "lab_id": lab_ref["id"] if lab_ref else None,
             "lab_name": lab_ref["name"] if lab_ref else None,
             "stage": stage,
+            "provenance": provenance,
             "rows": m["rows"] or 0,
             "size_category": m["size_category"],
             "downloads": m["downloads"] or 0,
@@ -297,9 +324,12 @@ def main():
                 lang_stage_focused[lc][stage] += 1
                 if is_perm:
                     lang_stage_permissive[lc][stage] += 1
+                if provenance == "native":
+                    lang_stage_native_focused[lc][stage] += 1
+                    if is_perm:
+                        lang_stage_native_perm[lc][stage] += 1
             for d in domains:
                 lang_domain_counts[lc][d] += 1
-            # Keep top 8 candidates per (lang, stage)
             bucket = lang_top[lc][stage]
             if len(bucket) < 12 or raw_score > bucket[-1]["score"]:
                 bucket.append(entry)
@@ -307,33 +337,53 @@ def main():
                 if len(bucket) > 12:
                     bucket.pop()
 
-    # Build language records with readiness & gaps
+    # Build language records with stricter native-aware readiness & gaps
     languages_out = {}
     for code, (name, native, speakers, aliases, cids) in LANGUAGES.items():
         stage_status = {}
         missing_stages = []
-        covered_count = 0
+        native_missing_stages = []
+        covered_count = 0.0
+        native_covered = 0.0
         for st in STAGE_SHAPES:
             total_st = lang_stage_counts[code][st]
             focused_st = lang_stage_focused[code][st]
             perm_focused = lang_stage_permissive[code][st]
-            top_items = lang_top[code][st][:5]
-            best_rows = max((x["rows"] for x in top_items if x["n_langs"] <= 5), default=0)
-            best_likes = max((x["likes"] for x in top_items if x["n_langs"] <= 5), default=0)
-            if perm_focused >= 3 and (best_rows >= 5000 or best_likes >= 15):
+            nat_focused = lang_stage_native_focused[code][st]
+            nat_perm = lang_stage_native_perm[code][st]
+            top_items = lang_top[code][st][:6]
+            best_nat_rows = max((x["rows"] for x in top_items if x["n_langs"] <= 5 and x["provenance"] == "native"), default=0)
+            best_nat_likes = max((x["likes"] for x in top_items if x["n_langs"] <= 5 and x["provenance"] == "native"), default=0)
+
+            # Overall readiness: Strong requires native permissive depth; translated-only caps at Partial!
+            if nat_perm >= 3 and (best_nat_rows >= 5000 or best_nat_likes >= 15):
                 status = "strong"
-                covered_count += 1
-            elif perm_focused >= 1 or focused_st >= 2:
+                covered_count += 1.0
+            elif nat_perm >= 1 or perm_focused >= 2 or focused_st >= 3:
                 status = "partial"
                 covered_count += 0.5
             else:
                 status = "missing"
                 missing_stages.append(st)
+
+            # Strict native-only status
+            if nat_perm >= 3 and (best_nat_rows >= 5000 or best_nat_likes >= 15):
+                nat_status = "strong"
+                native_covered += 1.0
+            elif nat_perm >= 1 or nat_focused >= 2:
+                nat_status = "partial"
+                native_covered += 0.5
+            else:
+                nat_status = "missing"
+                native_missing_stages.append(st)
+
             stage_status[st] = {
                 "status": status,
+                "native_status": nat_status,
                 "total": total_st,
                 "focused": focused_st,
                 "permissive_focused": perm_focused,
+                "native_permissive": nat_perm,
                 "datasets": top_items,
             }
 
@@ -345,8 +395,10 @@ def main():
             "countries": [cid for cid in cids if cid in topo_countries],
             "total_datasets": lang_total[code],
             "readiness": round(covered_count, 1),
+            "native_readiness": round(native_covered, 1),
             "stages": stage_status,
             "missing_stages": missing_stages,
+            "native_missing_stages": native_missing_stages,
             "top_domains": dict(lang_domain_counts[code].most_common(8)),
         }
 
@@ -374,10 +426,13 @@ def main():
         else:
             primary_langs = list(lcodes)
 
-        # Country readiness is based on its primary (local/national) languages
+        # Country readiness (overall + strict native-only)
         stage_summary = {}
+        native_stage_summary = {}
         missing = []
+        native_missing = []
         score = 0.0
+        nat_score = 0.0
         for st in STAGE_SHAPES:
             statuses = [languages_out[lc]["stages"][st]["status"] for lc in primary_langs]
             if "strong" in statuses:
@@ -391,6 +446,18 @@ def main():
                 missing.append(st)
             stage_summary[st] = st_val
 
+            nstatuses = [languages_out[lc]["stages"][st]["native_status"] for lc in primary_langs]
+            if "strong" in nstatuses:
+                nst_val = "strong"
+                nat_score += 1.0
+            elif "partial" in nstatuses:
+                nst_val = "partial"
+                nat_score += 0.5
+            else:
+                nst_val = "missing"
+                native_missing.append(st)
+            native_stage_summary[st] = nst_val
+
         lab_key = LAB_COUNTRY_ALIASES.get(cname, cname)
         local_labs = country_labs.get(lab_key, [])
 
@@ -401,8 +468,11 @@ def main():
             "languages": lcodes,
             "primary_languages": primary_langs,
             "readiness": round(score, 1),
+            "native_readiness": round(nat_score, 1),
             "stages": stage_summary,
+            "native_stages": native_stage_summary,
             "missing_stages": missing,
+            "native_missing_stages": native_missing,
             "labs": local_labs[:12],
         }
 

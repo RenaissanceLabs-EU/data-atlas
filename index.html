@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Open Data Atlas · Open Data Atlas</title>
+<title>Open Data Atlas · Renaissance Labs</title>
 <meta name="description" content="World map of open AI training datasets and sovereign data gaps by country, language, and post-training stage.">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -21,8 +21,8 @@
       <div class="stat"><b>137</b><span>Countries mapped</span></div>
       <div class="stat"><b>81</b><span>Languages indexed</span></div>
       <div class="stat"><b>183,187</b><span>Open datasets analysed</span></div>
-      <div class="stat"><b>27/81</b><span>Languages missing DPO data</span></div>
-      <div class="stat"><b>11/81</b><span>Languages missing Reasoning data</span></div>
+      <div class="stat"><b>34/81</b><span>Languages missing DPO data</span></div>
+      <div class="stat"><b>15/81</b><span>Languages missing Reasoning data</span></div>
     </div>
   </div>
 </section>
@@ -30,9 +30,12 @@
 <div class="wrap">
   <div class="map-shell">
     <div class="controls">
-      <div class="seg" role="tablist" aria-label="Map mode">
-        <button id="mode-country" class="active" type="button">By Country</button>
-        <button id="mode-language" type="button">By Language</button>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="seg" role="tablist" aria-label="Map mode">
+          <button id="mode-country" class="active" type="button">By Country</button>
+          <button id="mode-language" type="button">By Language</button>
+        </div>
+        <button id="native-toggle" class="pill" type="button" title="Exclude translated and synthetic datasets from readiness scores">Native data only</button>
       </div>
       <div class="stage-bar" role="group" aria-label="Training stage"><button class="pill active" data-stage="all">All Stages</button><button class="pill" data-stage="pretraining">Pretraining</button><button class="pill" data-stage="sft">SFT &amp; Chat</button><button class="pill" data-stage="preference">Preference &amp; DPO</button><button class="pill" data-stage="reasoning">Reasoning &amp; RL</button><button class="pill" data-stage="speech">Speech &amp; Audio</button><button class="pill" data-stage="eval">Evaluation</button></div>
     </div>

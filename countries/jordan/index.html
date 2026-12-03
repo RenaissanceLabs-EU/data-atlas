@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jordan Open AI Data · Open Data Atlas</title>
-<meta name="description" content="Sovereign open AI data readiness for Jordan: 5.5/6 across the core training pipeline (Arabic).">
+<meta name="description" content="Sovereign open AI data readiness for Jordan: 5.5/6 overall (5.5/6 native-only) across Arabic.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,9 +14,9 @@
 </header>
 <main><div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Countries / Jordan</div>
-  <span class="eyebrow">Country Readiness · 5.5 / 6 stages</span>
+  <span class="eyebrow">Country Readiness · 5.5 / 6 overall · 5.5 / 6 native-only</span>
   <h1>Jordan</h1>
-  <p class="lede">Sovereign open AI data readiness for Jordan: 5.5/6 across the core training pipeline (Arabic).</p>
+  <p class="lede">Sovereign open AI data readiness for Jordan: 5.5/6 overall (5.5/6 native-only) across Arabic.</p>
   <div class="labs-row" style="margin-top:16px"><a class="lab-chip" href="/languages/ar/"><b>Arabic</b> (5.5/6)</a></div>
   <div class="scorecard"><div class="sc-item">
   <b>Pretraining</b>
@@ -37,39 +37,58 @@
   <b>Evaluation</b>
   <span class="sdot s-partial">Partial</span>
 </div></div>
+  <section class="gap-box">
+  <h2>What’s missing in Jordan</h2>
+  <ul><li>[Arabic] Regional spoken Arabic dialects (Darija, Maghrebi, Levantine, Gulf, Sudanese) lack native DPO and reasoning corpora compared to MSA.</li></ul>
+  <a class="btn" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new" target="_blank" rel="noopener">Submit a dataset for Jordan ↗</a>
+</section>
   
-  
+  <div id="detail-filters" style="background:var(--paper-deep);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 6px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <span style="font-size:12px;color:var(--ink-soft);font-weight:600;margin-right:2px">Provenance:</span>
+      <button class="pill active" data-f-prov="all" type="button">All</button>
+      <button class="pill" data-f-prov="native" type="button">Native only</button>
+      <button class="pill" data-f-prov="synthetic" type="button">Synthetic</button>
+      <button class="pill" data-f-prov="translated" type="button">Translated</button>
+      <button class="pill" id="f-perm" type="button">Permissive licence</button>
+      <button class="pill" id="f-flag" type="button">Curated flagship</button>
+    </div>
+    <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill active" data-f-dom="all" type="button">All domains</button><button class="pill" data-f-dom="code" type="button">#code</button><button class="pill" data-f-dom="culture" type="button">#culture</button><button class="pill" data-f-dom="news" type="button">#news</button><button class="pill" data-f-dom="science" type="button">#science</button></div>
+</div>
   <section class="stage-sec" id="stage-pretraining">
   <div class="stage-sec-head">
     <h2>Pretraining</h2>
     <span class="sdot s-strong">Strong</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/ieasybooks-org/prophet-mosque-library" target="_blank" rel="noopener">ieasybooks-org/prophet-mosque-library</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">48.7k rows · 550.5k dl/mo · ♥ 28</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/ieasybooks-org/waqfeya-library" target="_blank" rel="noopener">ieasybooks-org/waqfeya-library</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">10.2k rows · 218.3k dl/mo · ♥ 23</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/ieasybooks-org/shamela-waqfeya-library" target="_blank" rel="noopener">ieasybooks-org/shamela-waqfeya-library</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">4.7k rows · 151.3k dl/mo · ♥ 12</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/AuthenticIlm/Shamela4_Full_DB" target="_blank" rel="noopener">AuthenticIlm/Shamela4_Full_DB</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">8.6k rows · 58.2k dl/mo · ♥ 39</div>
 </div></div>
@@ -78,100 +97,100 @@
     <h2>SFT &amp; Chat</h2>
     <span class="sdot s-strong">Strong</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst1" target="_blank" rel="noopener">OpenAssistant/oasst1</a>
-    
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
-  </div>
-  <div class="ds-nums">88.8k rows · 54.3k dl/mo · ♥ 1634</div>
-</div><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="culture">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/bakrianoo/jabarti-llm-dataset" target="_blank" rel="noopener">bakrianoo/jabarti-llm-dataset</a>
     
-    <div class="tags"><span class="tag t-perm">cc-by-sa-4.0</span><span class="tag">#culture</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-4.0</span><span class="tag">#culture</span></div>
   </div>
   <div class="ds-nums">7.5M rows · 4.3k dl/mo · ♥ 215</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/arbml/CIDAR" target="_blank" rel="noopener">arbml/CIDAR</a>
+    <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst1" target="_blank" rel="noopener">OpenAssistant/oasst1</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span><span class="tag">#code</span></div>
+    <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
-  <div class="ds-nums">10.0k rows · 2.5k dl/mo · ♥ 57</div>
-</div><div class="ds-row ">
+  <div class="ds-nums">88.8k rows · 54.3k dl/mo · ♥ 1634</div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/allenai/tulu-3-sft-mixture" target="_blank" rel="noopener">allenai/tulu-3-sft-mixture</a>
     
-    <div class="tags"><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
   </div>
   <div class="ds-nums">939.3k rows · 33.8k dl/mo · ♥ 288</div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/2A2I/Arabic-OpenHermes-2.5" target="_blank" rel="noopener">2A2I/Arabic-OpenHermes-2.5</a>
+    
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums">981.6k rows · 3.9k dl/mo · ♥ 21</div>
 </div></div>
 </section><section class="stage-sec" id="stage-preference">
   <div class="stage-sec-head">
     <h2>Preference &amp; DPO</h2>
     <span class="sdot s-strong">Strong</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/2A2I/argilla-dpo-mix-7k-arabic" target="_blank" rel="noopener">2A2I/argilla-dpo-mix-7k-arabic</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">7.5k rows · 54 dl/mo · ♥ 10</div>
-</div><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/gijl/style-dpo" target="_blank" rel="noopener">gijl/style-dpo</a>
-    
-    <div class="tags"><span class="tag ">other</span><span class="tag">#code</span><span class="tag">#science</span><span class="tag">#news</span></div>
-  </div>
-  <div class="ds-nums">1.7k rows · 4.4k dl/mo · ♥ 3</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/2A2I/Aya-Command.R-DPO" target="_blank" rel="noopener">2A2I/Aya-Command.R-DPO</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">14.2k rows · 81 dl/mo · ♥ 8</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="synthetic" data-perm="0" data-flag="0" data-domains="code,science,news">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/multilingual/orca_dpo_pairs" target="_blank" rel="noopener">multilingual/orca_dpo_pairs</a>
+    <a class="ds-title" href="https://huggingface.co/datasets/gijl/style-dpo" target="_blank" rel="noopener">gijl/style-dpo</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag ">synthetic</span><span class="tag ">other</span><span class="tag">#code</span><span class="tag">#science</span><span class="tag">#news</span></div>
   </div>
-  <div class="ds-nums">64.7k rows · 341 dl/mo · ♥ 20</div>
+  <div class="ds-nums">1.7k rows · 4.4k dl/mo · ♥ 3</div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/2A2I/Aya-SambaLingo.Arabic.Chat-DPO" target="_blank" rel="noopener">2A2I/Aya-SambaLingo.Arabic.Chat-DPO</a>
+    
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums">14.2k rows · 96 dl/mo · ♥ 3</div>
 </div></div>
 </section><section class="stage-sec" id="stage-reasoning">
   <div class="stage-sec-head">
     <h2>Reasoning &amp; RL</h2>
     <span class="sdot s-strong">Strong</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="synthetic" data-perm="0" data-flag="0" data-domains="code,science,news">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/gijl/agentic-thinker-v1" target="_blank" rel="noopener">gijl/agentic-thinker-v1</a>
     
-    <div class="tags"><span class="tag ">other</span><span class="tag">#code</span><span class="tag">#science</span><span class="tag">#news</span></div>
+    <div class="tags"><span class="tag ">synthetic</span><span class="tag ">other</span><span class="tag">#code</span><span class="tag">#science</span><span class="tag">#news</span></div>
   </div>
   <div class="ds-nums">22.0k dl/mo · ♥ 1</div>
-</div><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/SultanR/ultradata-math-qa-ar" target="_blank" rel="noopener">SultanR/ultradata-math-qa-ar</a>
-    
-    <div class="tags"><span class="tag t-perm">apache-2.0</span><span class="tag">#math</span></div>
-  </div>
-  <div class="ds-nums">18.6M rows · 3.8k dl/mo</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/beetleware/arabic-reasoning-dataset-logic" target="_blank" rel="noopener">beetleware/arabic-reasoning-dataset-logic</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">1.2k rows · 63 dl/mo · ♥ 14</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="code,science">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/ikhlasulakmalh/sci-rho" target="_blank" rel="noopener">ikhlasulakmalh/sci-rho</a>
+    
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#code</span><span class="tag">#science</span></div>
+  </div>
+  <div class="ds-nums">6.1k rows · 6.3k dl/mo</div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/include-base-44" target="_blank" rel="noopener">CohereLabs/include-base-44</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
   </div>
   <div class="ds-nums">24.7k rows · 15.0k dl/mo · ♥ 53</div>
 </div></div>
@@ -180,32 +199,39 @@
     <h2>Speech &amp; Audio</h2>
     <span class="sdot s-strong">Strong</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="culture">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/atlasia/MoulSot-Full" target="_blank" rel="noopener">atlasia/MoulSot-Full</a>
+    <p class="ds-note">Open Moroccan Darija speech corpus from AtlasIA.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">apache-2.0</span><span class="tag">#culture</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/zaibihassan/Quranic-Recitation-Data" target="_blank" rel="noopener">zaibihassan/Quranic-Recitation-Data</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">800.5k rows · 69.9k dl/mo · ♥ 9</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/ehabnegm/100-hour-Egyptian-dataset-single-speaker" target="_blank" rel="noopener">ehabnegm/100-hour-Egyptian-dataset-single-speaker</a>
     
-    <div class="tags"><span class="tag ">cc-by-nc-4.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag ">cc-by-nc-4.0</span></div>
   </div>
   <div class="ds-nums">15.7k rows · 157.9k dl/mo · ♥ 17</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/facebook/omnilingual-asr-corpus" target="_blank" rel="noopener">facebook/omnilingual-asr-corpus</a>
     
-    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">547.5k rows · 9.6k dl/mo · ♥ 222</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/TigreGotico/arabic-stem-lexicon" target="_blank" rel="noopener">TigreGotico/arabic-stem-lexicon</a>
     
-    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">145.9k rows · 22.0k dl/mo</div>
 </div></div>
@@ -214,34 +240,34 @@
     <h2>Evaluation</h2>
     <span class="sdot s-partial">Partial</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="code">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/j-shen3/MAVOS-DD" target="_blank" rel="noopener">j-shen3/MAVOS-DD</a>
     
-    <div class="tags"><span class="tag">#code</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag">#code</span></div>
   </div>
   <div class="ds-nums">119.7k dl/mo</div>
-</div><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/openai/MMMLU" target="_blank" rel="noopener">openai/MMMLU</a>
-    
-    <div class="tags"><span class="tag t-perm">mit</span></div>
-  </div>
-  <div class="ds-nums">393.2k rows · 15.7k dl/mo · ♥ 539</div>
-</div><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/Global-MMLU" target="_blank" rel="noopener">CohereLabs/Global-MMLU</a>
-    
-    <div class="tags"><span class="tag t-perm">apache-2.0</span><span class="tag">#culture</span></div>
-  </div>
-  <div class="ds-nums">601.7k rows · 66.6k dl/mo · ♥ 169</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/miracl/miracl-corpus" target="_blank" rel="noopener">miracl/miracl-corpus</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">66.2k dl/mo · ♥ 58</div>
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/vankey/RealText-V2" target="_blank" rel="noopener">vankey/RealText-V2</a>
+    
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag ">cc-by-nc-4.0</span></div>
+  </div>
+  <div class="ds-nums">27.5k rows · 44.5k dl/mo · ♥ 8</div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="code">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/mohameddalii/coda-llm-data" target="_blank" rel="noopener">mohameddalii/coda-llm-data</a>
+    
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#code</span></div>
+  </div>
+  <div class="ds-nums">5.2k dl/mo</div>
 </div></div>
 </section>
 </div></main>
@@ -251,6 +277,43 @@
     <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
   </div>
 </footer>
-
+<script>
+(function(){
+  const bar = document.getElementById('detail-filters');
+  if (!bar) return;
+  const rows = Array.from(document.querySelectorAll('.ds-row'));
+  const countEl = document.getElementById('filter-count');
+  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false;
+  function apply(){
+    let shown = 0;
+    rows.forEach(r => {
+      const okProv = prov === 'all' || r.dataset.prov === prov;
+      const okPerm = !permOnly || r.dataset.perm === '1';
+      const okFlag = !flagOnly || r.dataset.flag === '1';
+      const rdoms = (r.dataset.domains || '').split(',').filter(Boolean);
+      const okDom = dom === 'all' || rdoms.includes(dom);
+      const vis = okProv && okPerm && okFlag && okDom;
+      r.hidden = !vis;
+      if (vis) shown++;
+    });
+    if (countEl) countEl.textContent = shown + ' of ' + rows.length + ' datasets shown';
+  }
+  bar.querySelectorAll('[data-f-prov]').forEach(b => b.addEventListener('click', () => {
+    prov = b.dataset.fProv;
+    bar.querySelectorAll('[data-f-prov]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  bar.querySelectorAll('[data-f-dom]').forEach(b => b.addEventListener('click', () => {
+    dom = b.dataset.fDom;
+    bar.querySelectorAll('[data-f-dom]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  const pBtn = document.getElementById('f-perm');
+  if (pBtn) pBtn.addEventListener('click', () => { permOnly = !permOnly; pBtn.classList.toggle('active', permOnly); apply(); });
+  const fBtn = document.getElementById('f-flag');
+  if (fBtn) fBtn.addEventListener('click', () => { flagOnly = !flagOnly; fBtn.classList.toggle('active', flagOnly); apply(); });
+  apply();
+})();
+</script>
 </body>
 </html>

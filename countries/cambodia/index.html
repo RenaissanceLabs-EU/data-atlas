@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cambodia Open AI Data · Open Data Atlas</title>
-<meta name="description" content="Sovereign open AI data readiness for Cambodia: 3.0/6 across the core training pipeline (Khmer).">
+<meta name="description" content="Sovereign open AI data readiness for Cambodia: 2.5/6 overall (2.5/6 native-only) across Khmer.">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -14,10 +14,10 @@
 </header>
 <main><div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Countries / Cambodia</div>
-  <span class="eyebrow">Country Readiness · 3.0 / 6 stages</span>
+  <span class="eyebrow">Country Readiness · 2.5 / 6 overall · 2.5 / 6 native-only</span>
   <h1>Cambodia</h1>
-  <p class="lede">Sovereign open AI data readiness for Cambodia: 3.0/6 across the core training pipeline (Khmer).</p>
-  <div class="labs-row" style="margin-top:16px"><a class="lab-chip" href="/languages/km/"><b>Khmer</b> (3.0/6)</a></div>
+  <p class="lede">Sovereign open AI data readiness for Cambodia: 2.5/6 overall (2.5/6 native-only) across Khmer.</p>
+  <div class="labs-row" style="margin-top:16px"><a class="lab-chip" href="/languages/km/"><b>Khmer</b> (2.5/6)</a></div>
   <div class="scorecard"><div class="sc-item">
   <b>Pretraining</b>
   <span class="sdot s-partial">Partial</span>
@@ -26,7 +26,7 @@
   <span class="sdot s-partial">Partial</span>
 </div><div class="sc-item">
   <b>Preference &amp; DPO</b>
-  <span class="sdot s-partial">Partial</span>
+  <span class="sdot s-missing">Missing</span>
 </div><div class="sc-item">
   <b>Reasoning &amp; RL</b>
   <span class="sdot s-missing">Missing</span>
@@ -39,41 +39,56 @@
 </div></div>
   <section class="gap-box">
   <h2>What’s missing in Cambodia</h2>
-  <ul><li>No strong or partial dedicated Reasoning &amp; RL open data across primary local languages.</li></ul>
+  <ul><li>No strong or partial dedicated Preference &amp; DPO open data across primary local languages.</li><li>No strong or partial dedicated Reasoning &amp; RL open data across primary local languages.</li></ul>
   <a class="btn" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new" target="_blank" rel="noopener">Submit a dataset for Cambodia ↗</a>
 </section>
   
+  <div id="detail-filters" style="background:var(--paper-deep);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 6px">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <span style="font-size:12px;color:var(--ink-soft);font-weight:600;margin-right:2px">Provenance:</span>
+      <button class="pill active" data-f-prov="all" type="button">All</button>
+      <button class="pill" data-f-prov="native" type="button">Native only</button>
+      <button class="pill" data-f-prov="synthetic" type="button">Synthetic</button>
+      <button class="pill" data-f-prov="translated" type="button">Translated</button>
+      <button class="pill" id="f-perm" type="button">Permissive licence</button>
+      <button class="pill" id="f-flag" type="button">Curated flagship</button>
+    </div>
+    <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill active" data-f-dom="all" type="button">All domains</button><button class="pill" data-f-dom="code" type="button">#code</button><button class="pill" data-f-dom="math" type="button">#math</button><button class="pill" data-f-dom="science" type="button">#science</button></div>
+</div>
   <section class="stage-sec" id="stage-pretraining">
   <div class="stage-sec-head">
     <h2>Pretraining</h2>
     <span class="sdot s-partial">Partial</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/allenai/c4" target="_blank" rel="noopener">allenai/c4</a>
     
-    <div class="tags"><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
   </div>
   <div class="ds-nums">1837.7M rows · 774.1k dl/mo · ♥ 705</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/wikimedia/wikipedia" target="_blank" rel="noopener">wikimedia/wikipedia</a>
     
-    <div class="tags"><span class="tag t-perm">cc-by-sa-3.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-3.0</span></div>
   </div>
   <div class="ds-nums">61.6M rows · 343.8k dl/mo · ♥ 1826</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2" target="_blank" rel="noopener">HuggingFaceFW/fineweb-2</a>
     
-    <div class="tags"><span class="tag t-perm">odc-by</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span></div>
   </div>
   <div class="ds-nums">227.9k dl/mo · ♥ 1019</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/finepdfs" target="_blank" rel="noopener">HuggingFaceFW/finepdfs</a>
     
-    <div class="tags"><span class="tag t-perm">odc-by</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span></div>
   </div>
   <div class="ds-nums">476.2M rows · 83.6k dl/mo · ♥ 963</div>
 </div></div>
@@ -82,59 +97,59 @@
     <h2>SFT &amp; Chat</h2>
     <span class="sdot s-partial">Partial</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/aisingapore/SEA-PILE-v1" target="_blank" rel="noopener">aisingapore/SEA-PILE-v1</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai-singapore/" target="_blank" rel="noopener">AI Singapore ↗</a></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai-singapore/" target="_blank" rel="noopener">AI Singapore ↗</a></div>
   </div>
   <div class="ds-nums">635.5M rows · 274 dl/mo · ♥ 18</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="code">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/MBZUAI/Bactrian-X" target="_blank" rel="noopener">MBZUAI/Bactrian-X</a>
     
-    <div class="tags"><span class="tag ">cc-by-nc-4.0</span><span class="tag">#code</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/mbzuai/" target="_blank" rel="noopener">MBZUAI ↗</a></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag ">cc-by-nc-4.0</span><span class="tag">#code</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/mbzuai/" target="_blank" rel="noopener">MBZUAI ↗</a></div>
   </div>
   <div class="ds-nums">2.4k dl/mo · ♥ 126</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/akoksal/muri-it-language-split" target="_blank" rel="noopener">akoksal/muri-it-language-split</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">2.2M rows · 4.7k dl/mo · ♥ 6</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/PaDaS-Lab/webfaq" target="_blank" rel="noopener">PaDaS-Lab/webfaq</a>
     
-    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">96.3M rows · 1.5k dl/mo · ♥ 24</div>
 </div></div>
 </section><section class="stage-sec" id="stage-preference">
   <div class="stage-sec-head">
     <h2>Preference &amp; DPO</h2>
-    <span class="sdot s-partial">Partial</span>
+    <span class="sdot s-missing">Missing</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/tronghuynguyen/ViKm-Rank" target="_blank" rel="noopener">tronghuynguyen/ViKm-Rank</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">2.0k rows · 28 dl/mo</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="synthetic" data-perm="0" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/radm/r1-multilingual-prefs-llama" target="_blank" rel="noopener">radm/r1-multilingual-prefs-llama</a>
     
-    <div class="tags"></div>
+    <div class="tags"><span class="tag ">synthetic</span></div>
   </div>
   <div class="ds-nums">7.2k rows · 40 dl/mo · ♥ 2</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="synthetic" data-perm="0" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/radm/r1-multilingual-prefs" target="_blank" rel="noopener">radm/r1-multilingual-prefs</a>
     
-    <div class="tags"></div>
+    <div class="tags"><span class="tag ">synthetic</span></div>
   </div>
   <div class="ds-nums">7.2k rows · 59 dl/mo · ♥ 1</div>
 </div></div>
@@ -143,100 +158,100 @@
     <h2>Reasoning &amp; RL</h2>
     <span class="sdot s-missing">Missing</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/lightblue/reasoning-multilingual-R1-Llama-70B-train" target="_blank" rel="noopener">lightblue/reasoning-multilingual-R1-Llama-70B-train</a>
-    
-    <div class="tags"><span class="tag t-perm">apache-2.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/lightblue/" target="_blank" rel="noopener">Lightblue ↗</a></div>
-  </div>
-  <div class="ds-nums">2.5k rows · 800 dl/mo · ♥ 36</div>
-</div><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="math">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/danish-foundation-models/multilingual-gsm-symbolic" target="_blank" rel="noopener">danish-foundation-models/multilingual-gsm-symbolic</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span><span class="tag">#math</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/danish-foundation-models/" target="_blank" rel="noopener">Danish Foundation Models ↗</a></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><span class="tag">#math</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/danish-foundation-models/" target="_blank" rel="noopener">Danish Foundation Models ↗</a></div>
   </div>
   <div class="ds-nums">186.6k rows · 3.7k dl/mo · ♥ 4</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/lightblue/reasoning-multilingual-R1-Llama-70B-train" target="_blank" rel="noopener">lightblue/reasoning-multilingual-R1-Llama-70B-train</a>
+    
+    <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/lightblue/" target="_blank" rel="noopener">Lightblue ↗</a></div>
+  </div>
+  <div class="ds-nums">2.5k rows · 800 dl/mo · ♥ 36</div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/Muennighoff/xP3x-sample" target="_blank" rel="noopener">Muennighoff/xP3x-sample</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">2.7k dl/mo · ♥ 4</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/tiny-aya-l2-thinker-multilingual-reasoning" target="_blank" rel="noopener">CohereLabs/tiny-aya-l2-thinker-multilingual-reasoning</a>
+    <a class="ds-title" href="https://huggingface.co/datasets/Saurabh-66/MultiAgent-X" target="_blank" rel="noopener">Saurabh-66/MultiAgent-X</a>
     
-    <div class="tags"><span class="tag ">cc-by-nc-4.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
-  <div class="ds-nums">286.4k rows · 3.8k dl/mo · ♥ 9</div>
+  <div class="ds-nums">10.6k rows · 58 dl/mo · ♥ 3</div>
 </div></div>
 </section><section class="stage-sec" id="stage-speech">
   <div class="stage-sec-head">
     <h2>Speech &amp; Audio</h2>
     <span class="sdot s-strong">Strong</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/google/fleurs" target="_blank" rel="noopener">google/fleurs</a>
     
-    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
+    <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">768.1k rows · 236.3k dl/mo · ♥ 543</div>
-</div><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/sarulab-speech/yodas2_sidon" target="_blank" rel="noopener">sarulab-speech/yodas2_sidon</a>
-    
-    <div class="tags"><span class="tag t-perm">cc-by-3.0</span></div>
-  </div>
-  <div class="ds-nums">1.5M rows · 23.6k dl/mo · ♥ 67</div>
-</div><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/google/xtreme_s" target="_blank" rel="noopener">google/xtreme_s</a>
-    
-    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
-  </div>
-  <div class="ds-nums">20.3k dl/mo · ♥ 73</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/seanghay/km-speech-corpus" target="_blank" rel="noopener">seanghay/km-speech-corpus</a>
     
-    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">14.9k rows · 357 dl/mo · ♥ 10</div>
+</div><div class="ds-row " data-prov="synthetic" data-perm="1" data-flag="0" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/sarulab-speech/yodas2_sidon" target="_blank" rel="noopener">sarulab-speech/yodas2_sidon</a>
+    
+    <div class="tags"><span class="tag ">synthetic</span><span class="tag t-perm">cc-by-3.0</span></div>
+  </div>
+  <div class="ds-nums">1.5M rows · 23.6k dl/mo · ♥ 67</div>
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="science">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/disco-eth/WorldSpeech" target="_blank" rel="noopener">disco-eth/WorldSpeech</a>
+    
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag ">cc-by-nc-4.0</span><span class="tag">#science</span></div>
+  </div>
+  <div class="ds-nums">34.9k dl/mo · ♥ 77</div>
 </div></div>
 </section><section class="stage-sec" id="stage-eval">
   <div class="stage-sec-head">
     <h2>Evaluation</h2>
     <span class="sdot s-partial">Partial</span>
   </div>
-  <div class="ds-list"><div class="ds-row ">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/facebook/belebele" target="_blank" rel="noopener">facebook/belebele</a>
-    
-    <div class="tags"><span class="tag t-perm">cc-by-sa-4.0</span></div>
-  </div>
-  <div class="ds-nums">109.8k rows · 55.0k dl/mo · ♥ 146</div>
-</div><div class="ds-row ">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="math">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/krotreaksmey/khmer-text-book" target="_blank" rel="noopener">krotreaksmey/khmer-text-book</a>
     
-    <div class="tags"><span class="tag t-perm">mit</span><span class="tag">#math</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><span class="tag">#math</span></div>
   </div>
   <div class="ds-nums">900 rows · 5.1k dl/mo</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/facebook/belebele" target="_blank" rel="noopener">facebook/belebele</a>
+    
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-4.0</span></div>
+  </div>
+  <div class="ds-nums">109.8k rows · 55.0k dl/mo · ♥ 146</div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/Qwen/BabelArena" target="_blank" rel="noopener">Qwen/BabelArena</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">24.4k dl/mo · ♥ 10</div>
-</div><div class="ds-row ">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/mteb/amazon_massive_intent" target="_blank" rel="noopener">mteb/amazon_massive_intent</a>
     
-    <div class="tags"><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
+    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
   </div>
   <div class="ds-nums">15.7k dl/mo · ♥ 29</div>
 </div></div>
@@ -248,6 +263,43 @@
     <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
   </div>
 </footer>
-
+<script>
+(function(){
+  const bar = document.getElementById('detail-filters');
+  if (!bar) return;
+  const rows = Array.from(document.querySelectorAll('.ds-row'));
+  const countEl = document.getElementById('filter-count');
+  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false;
+  function apply(){
+    let shown = 0;
+    rows.forEach(r => {
+      const okProv = prov === 'all' || r.dataset.prov === prov;
+      const okPerm = !permOnly || r.dataset.perm === '1';
+      const okFlag = !flagOnly || r.dataset.flag === '1';
+      const rdoms = (r.dataset.domains || '').split(',').filter(Boolean);
+      const okDom = dom === 'all' || rdoms.includes(dom);
+      const vis = okProv && okPerm && okFlag && okDom;
+      r.hidden = !vis;
+      if (vis) shown++;
+    });
+    if (countEl) countEl.textContent = shown + ' of ' + rows.length + ' datasets shown';
+  }
+  bar.querySelectorAll('[data-f-prov]').forEach(b => b.addEventListener('click', () => {
+    prov = b.dataset.fProv;
+    bar.querySelectorAll('[data-f-prov]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  bar.querySelectorAll('[data-f-dom]').forEach(b => b.addEventListener('click', () => {
+    dom = b.dataset.fDom;
+    bar.querySelectorAll('[data-f-dom]').forEach(x => x.classList.toggle('active', x === b));
+    apply();
+  }));
+  const pBtn = document.getElementById('f-perm');
+  if (pBtn) pBtn.addEventListener('click', () => { permOnly = !permOnly; pBtn.classList.toggle('active', permOnly); apply(); });
+  const fBtn = document.getElementById('f-flag');
+  if (fBtn) fBtn.addEventListener('click', () => { flagOnly = !flagOnly; fBtn.classList.toggle('active', flagOnly); apply(); });
+  apply();
+})();
+</script>
 </body>
 </html>
