@@ -26,9 +26,29 @@
   let activeStage = "all";
   let activeLang = "sv";
   let activeDomain = "all";
+  let activeRegion = "world";
   let nativeOnly = false;
   let selectedCid = null;
   let searchTerm = "";
+
+  function syncUrl() {
+    const params = new URLSearchParams();
+    if (selectedCid && atlas.countries[selectedCid]) {
+      params.set("country", atlas.countries[selectedCid].slug);
+    } else if (activeRegion && activeRegion !== "world") {
+      params.set("region", activeRegion);
+    }
+    if (mode === "language") {
+      params.set("mode", "language");
+      params.set("lang", activeLang);
+    }
+    if (activeStage && activeStage !== "all") params.set("stage", activeStage);
+    if (activeDomain && activeDomain !== "all") params.set("tag", activeDomain);
+    if (nativeOnly) params.set("native", "1");
+    const qs = params.toString();
+    const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    history.replaceState(null, "", next);
+  }
 
   const btnCountry = document.getElementById("mode-country");
   const btnLang = document.getElementById("mode-language");
@@ -90,23 +110,31 @@
 
   function resetZoom() {
     selectedCid = null;
+    activeRegion = "world";
     paths.classed("selected", false);
     inspector.hidden = true;
     regionButtons.forEach((b) => b.classList.toggle("active", b.dataset.region === "world"));
     svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+    syncUrl();
   }
 
   function zoomToRegion(key) {
+    activeRegion = key;
+    selectedCid = null;
+    paths.classed("selected", false);
+    inspector.hidden = true;
     regionButtons.forEach((b) => b.classList.toggle("active", b.dataset.region === key));
     const preset = REGIONS[key];
     if (!preset) {
       svg.transition().duration(600).call(zoom.transform, d3.zoomIdentity);
+      syncUrl();
       return;
     }
     const [lon, lat, k] = preset;
     const [x, y] = projection([lon, lat]);
     const t = d3.zoomIdentity.translate(width / 2 - k * x, height / 2 - k * y).scale(k);
     svg.transition().duration(650).call(zoom.transform, t);
+    syncUrl();
   }
 
   function zoomToFeature(feature) {
@@ -251,6 +279,7 @@
           ${labChips ? `<div class="labs-row" style="margin-top:6px">${labChips}</div>` : ""}
         </div>
         <div class="insp-actions">
+          <button class="btn-ghost" id="insp-copy" type="button">Copy link</button>
           <a class="btn" style="margin-top:0" href="/countries/${c.slug}/">Open full country page →</a>
           <button class="btn-ghost" id="insp-close" type="button">Reset zoom ✕</button>
         </div>
@@ -260,6 +289,19 @@
     `;
     inspector.hidden = false;
     document.getElementById("insp-close").addEventListener("click", resetZoom);
+    const copyBtn = document.getElementById("insp-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const shareUrl = window.location.href;
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(() => { copyBtn.textContent = "Copy link"; }, 1800);
+        } catch {
+          window.prompt("Copy link:", shareUrl);
+        }
+      });
+    }
   }
 
   function getLangScore(l) {
@@ -340,9 +382,11 @@
     .on("click", (_, d) => {
       const cid = d.id != null ? String(d.id).padStart(3, "0") : null;
       selectedCid = cid;
+      activeRegion = "world";
       paths.classed("selected", (p) => p === d);
       zoomToFeature(d);
       renderCountryInspector(cid, d.properties.name);
+      syncUrl();
     });
 
   function renderDirectory() {
@@ -405,6 +449,7 @@
     langPicker.hidden = true;
     updateMap();
     renderDirectory();
+    syncUrl();
   });
 
   btnLang.addEventListener("click", () => {
@@ -414,6 +459,7 @@
     langPicker.hidden = false;
     updateMap();
     renderDirectory();
+    syncUrl();
   });
 
   if (btnNative) {
@@ -423,12 +469,14 @@
       updateMap();
       renderDirectory();
       if (selectedCid) renderCountryInspector(selectedCid, "");
+      syncUrl();
     });
   }
 
   langSelect.addEventListener("change", () => {
     activeLang = langSelect.value;
     updateMap();
+    syncUrl();
   });
 
   stageButtons.forEach((b) => {
@@ -437,6 +485,7 @@
       stageButtons.forEach((x) => x.classList.toggle("active", x === b));
       updateMap();
       renderDirectory();
+      syncUrl();
     });
   });
 
@@ -445,6 +494,7 @@
       activeDomain = b.dataset.domain;
       domainButtons.forEach((x) => x.classList.toggle("active", x === b));
       renderDirectory();
+      syncUrl();
     });
   });
 
@@ -453,6 +503,55 @@
     renderDirectory();
   });
 
-  updateMap();
-  renderDirectory();
+  // Restore state from URL query params (e.g. ?country=sweden&stage=reasoning&native=1)
+  function applyInitialParams() {
+    const params = new URLSearchParams(window.location.search);
+    const pStage = params.get("stage");
+    if (pStage && (pStage === "all" || STAGES.some((s) => s.id === pStage))) {
+      activeStage = pStage;
+      stageButtons.forEach((x) => x.classList.toggle("active", x.dataset.stage === activeStage));
+    }
+    const pTag = params.get("tag");
+    if (pTag) {
+      activeDomain = pTag;
+      domainButtons.forEach((x) => x.classList.toggle("active", x.dataset.domain === activeDomain));
+    }
+    if (params.get("native") === "1") {
+      nativeOnly = true;
+      if (btnNative) btnNative.classList.add("active");
+    }
+    const pLang = params.get("lang");
+    if (pLang && atlas.languages[pLang]) {
+      activeLang = pLang;
+      langSelect.value = pLang;
+    }
+    if (params.get("mode") === "language" || (pLang && !params.get("country"))) {
+      mode = "language";
+      btnLang.classList.add("active");
+      btnCountry.classList.remove("active");
+      langPicker.hidden = false;
+    }
+
+    updateMap();
+    renderDirectory();
+
+    const pCountry = params.get("country");
+    const pRegion = params.get("region");
+    if (pCountry) {
+      const match = Object.values(atlas.countries).find((c) => c.slug === pCountry.toLowerCase());
+      if (match) {
+        const feat = countriesGeo.find((f) => f.id != null && String(f.id).padStart(3, "0") === match.iso_num);
+        selectedCid = match.iso_num;
+        if (feat) {
+          paths.classed("selected", (p) => p === feat);
+          zoomToFeature(feat);
+        }
+        renderCountryInspector(match.iso_num, match.name);
+      }
+    } else if (pRegion && REGIONS[pRegion]) {
+      zoomToRegion(pRegion);
+    }
+  }
+
+  applyInitialParams();
 })();
