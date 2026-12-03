@@ -1,0 +1,51 @@
+{
+  "stages": [
+    {
+      "id": "pretraining",
+      "label": "Pretraining",
+      "short": "Pretrain",
+      "description": "Large-scale web, news, books, parliamentary, and domain text corpora for base model pretraining and continual pretraining.",
+      "shapes": ["text"]
+    },
+    {
+      "id": "sft",
+      "label": "SFT & Chat",
+      "short": "SFT / Chat",
+      "description": "Instruction-following, multi-turn conversation, and question-answering datasets for supervised fine-tuning.",
+      "shapes": ["chat", "instruction", "prompt_completion", "qa"]
+    },
+    {
+      "id": "preference",
+      "label": "Preference & DPO",
+      "short": "DPO / RLHF",
+      "description": "Human preference pairs (chosen/rejected), rankings, and reward-modeling data for alignment and DPO.",
+      "shapes": ["preference"]
+    },
+    {
+      "id": "reasoning",
+      "label": "Reasoning & RL",
+      "short": "Reasoning",
+      "description": "Chain-of-thought reasoning traces, math/code verifiable tasks, tool-use dialogues, and agent trajectories.",
+      "shapes": ["reasoning", "trajectory", "tool_use"]
+    },
+    {
+      "id": "speech",
+      "label": "Speech & Audio",
+      "short": "Speech",
+      "description": "Transcribed speech, ASR, TTS, and conversational audio corpora.",
+      "shapes": ["speech", "audio"]
+    },
+    {
+      "id": "eval",
+      "label": "Evaluation",
+      "short": "Eval",
+      "description": "Benchmarks, multiple-choice exams, and diagnostic test suites measuring native linguistic and cultural competence.",
+      "shapes": ["multiple_choice", "classification"]
+    }
+  ],
+  "extra_tags": {
+    "modalities": ["text", "audio", "image", "multimodal", "code"],
+    "domains": ["legal", "medical", "public-sector", "code", "math", "science", "finance", "news", "culture", "education", "safety"],
+    "provenance": ["native-human", "native-curated", "synthetic", "translated"]
+  }
+}

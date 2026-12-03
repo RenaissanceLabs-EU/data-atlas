@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Data Atlas · Open Data Atlas</title>
+<meta name="description" content="World map of open AI training datasets and sovereign data gaps by country, language, and post-training stage.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
+  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+</header>
+<main><section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Renaissance Labs · Sovereign AI Data Map</span>
+    <h1>The world’s open AI data—and what is missing.</h1>
+    <p class="lede">High-quality open datasets organized by <b>country</b>, <b>language</b>, and <b>training stage</b> (pretraining through post-training &amp; RL)—built from 1.15M Hugging Face datasets to spotlight real gaps.</p>
+    <div class="stats-strip">
+      <div class="stat"><b>137</b><span>Countries mapped</span></div>
+      <div class="stat"><b>81</b><span>Languages indexed</span></div>
+      <div class="stat"><b>183,187</b><span>Open datasets analysed</span></div>
+      <div class="stat"><b>27/81</b><span>Languages missing DPO data</span></div>
+      <div class="stat"><b>11/81</b><span>Languages missing Reasoning data</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="map-shell">
+    <div class="controls">
+      <div class="seg" role="tablist" aria-label="Map mode">
+        <button id="mode-country" class="active" type="button">By Country</button>
+        <button id="mode-language" type="button">By Language</button>
+      </div>
+      <div class="stage-bar" role="group" aria-label="Training stage"><button class="pill active" data-stage="all">All Stages</button><button class="pill" data-stage="pretraining">Pretraining</button><button class="pill" data-stage="sft">SFT &amp; Chat</button><button class="pill" data-stage="preference">Preference &amp; DPO</button><button class="pill" data-stage="reasoning">Reasoning &amp; RL</button><button class="pill" data-stage="speech">Speech &amp; Audio</button><button class="pill" data-stage="eval">Evaluation</button></div>
+    </div>
+    <div class="lang-picker" id="lang-picker" hidden>
+      <label for="lang-select"><b>Highlight language:</b></label>
+      <select id="lang-select"></select>
+      <a id="lang-page-link" href="/languages/sv/" style="font-weight:500;color:var(--gold)">Open Swedish page →</a>
+    </div>
+    <div class="region-bar">
+      <div class="region-pills" role="group" aria-label="Zoom to region">
+        <span style="color:var(--ink-soft);font-weight:500;margin-right:4px">Zoom:</span>
+        <button class="pill active" data-region="world" type="button">World</button>
+        <button class="pill" data-region="europe" type="button">Europe</button>
+        <button class="pill" data-region="africa" type="button">Africa</button>
+        <button class="pill" data-region="south-america" type="button">South America</button>
+        <button class="pill" data-region="north-america" type="button">North America</button>
+        <button class="pill" data-region="middle-east" type="button">Middle East</button>
+        <button class="pill" data-region="asia" type="button">Asia</button>
+        <button class="pill" data-region="oceania" type="button">Oceania</button>
+      </div>
+      <span style="font-size:12px;color:var(--ink-soft)">Click a country to zoom &amp; inspect datasets</span>
+    </div>
+    <div class="map-stage" id="map-stage">
+      <div class="zoom-btns" aria-label="Map zoom controls">
+        <button id="zoom-in" type="button" title="Zoom in">+</button>
+        <button id="zoom-out" type="button" title="Zoom out">−</button>
+        <button id="zoom-reset" type="button" title="Reset view">↺</button>
+      </div>
+      <div class="tooltip" id="map-tooltip"></div>
+    </div>
+    <div class="inspector" id="country-inspector" hidden></div>
+    <div class="legend">
+      <div class="legend-items">
+        <span class="sw"><i style="background:#2d6a4f"></i> Strong (5–6/6)</span>
+        <span class="sw"><i style="background:#529471"></i> Good (3.5–4.5/6)</span>
+        <span class="sw"><i style="background:#c9963b"></i> Partial (2–3/6)</span>
+        <span class="sw"><i style="background:#d97562"></i> Sparse / Missing</span>
+        <span class="sw"><i style="background:#ece4d3"></i> Unmapped</span>
+      </div>
+      <span>Click any country to inspect datasets &amp; gaps</span>
+    </div>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Explore &amp; Filter by Tag</span>
+        <h2 id="dir-heading">Countries</h2>
+      </div>
+      <input class="search-input" id="dir-search" type="search" placeholder="Search country or language…">
+    </div>
+    <div class="filters-row"><button class="pill active" data-domain="all">All domains</button><button class="pill" data-domain="legal">#legal</button><button class="pill" data-domain="medical">#medical</button><button class="pill" data-domain="public-sector">#public-sector</button><button class="pill" data-domain="code">#code</button><button class="pill" data-domain="math">#math</button><button class="pill" data-domain="science">#science</button><button class="pill" data-domain="finance">#finance</button><button class="pill" data-domain="news">#news</button><button class="pill" data-domain="culture">#culture</button></div>
+    <div class="grid" id="dir-grid"></div>
+  </div>
+</section></main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot 2026-11-26) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+<script src="/assets/vendor/d3.min.js"></script>
+<script src="/assets/vendor/topojson-client.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

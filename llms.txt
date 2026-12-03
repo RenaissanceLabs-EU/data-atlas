@@ -1,0 +1,85 @@
+# Open Data Atlas (data.renaissancelabs.eu)
+
+World map of open AI training datasets and missing data gaps by country, language, and training stage.
+
+- [Afrikaans](https://data.renaissancelabs.eu/languages/af/): readiness 2.0/6, 471 datasets, missing: preference, reasoning
+- [Amharic](https://data.renaissancelabs.eu/languages/am/): readiness 3.0/6, 739 datasets, missing: preference
+- [Arabic](https://data.renaissancelabs.eu/languages/ar/): readiness 5.5/6, 3900 datasets, missing: none
+- [Azerbaijani](https://data.renaissancelabs.eu/languages/az/): readiness 4.5/6, 465 datasets, missing: none
+- [Bulgarian](https://data.renaissancelabs.eu/languages/bg/): readiness 3.5/6, 827 datasets, missing: none
+- [Bambara](https://data.renaissancelabs.eu/languages/bm/): readiness 2.0/6, 232 datasets, missing: preference, reasoning, eval
+- [Bengali](https://data.renaissancelabs.eu/languages/bn/): readiness 4.0/6, 1678 datasets, missing: none
+- [Catalan](https://data.renaissancelabs.eu/languages/ca/): readiness 4.5/6, 857 datasets, missing: none
+- [Czech](https://data.renaissancelabs.eu/languages/cs/): readiness 3.5/6, 1128 datasets, missing: none
+- [Welsh](https://data.renaissancelabs.eu/languages/cy/): readiness 2.5/6, 434 datasets, missing: preference, reasoning
+- [Danish](https://data.renaissancelabs.eu/languages/da/): readiness 5.0/6, 1155 datasets, missing: none
+- [German](https://data.renaissancelabs.eu/languages/de/): readiness 5.5/6, 5197 datasets, missing: none
+- [Greek](https://data.renaissancelabs.eu/languages/el/): readiness 3.0/6, 1043 datasets, missing: preference
+- [English](https://data.renaissancelabs.eu/languages/en/): readiness 6/6, 125801 datasets, missing: none
+- [Spanish](https://data.renaissancelabs.eu/languages/es/): readiness 5.5/6, 5495 datasets, missing: none
+- [Estonian](https://data.renaissancelabs.eu/languages/et/): readiness 3.0/6, 658 datasets, missing: none
+- [Basque](https://data.renaissancelabs.eu/languages/eu/): readiness 3.5/6, 623 datasets, missing: none
+- [Persian](https://data.renaissancelabs.eu/languages/fa/): readiness 5.0/6, 1627 datasets, missing: none
+- [Finnish](https://data.renaissancelabs.eu/languages/fi/): readiness 3.5/6, 1051 datasets, missing: none
+- [French](https://data.renaissancelabs.eu/languages/fr/): readiness 5.0/6, 7667 datasets, missing: none
+- [Irish](https://data.renaissancelabs.eu/languages/ga/): readiness 2.0/6, 478 datasets, missing: preference, reasoning
+- [Galician](https://data.renaissancelabs.eu/languages/gl/): readiness 3.5/6, 515 datasets, missing: none
+- [Guaraní](https://data.renaissancelabs.eu/languages/gn/): readiness 3.5/6, 181 datasets, missing: preference
+- [Hausa](https://data.renaissancelabs.eu/languages/ha/): readiness 3.0/6, 670 datasets, missing: preference
+- [Hebrew](https://data.renaissancelabs.eu/languages/he/): readiness 3.0/6, 1120 datasets, missing: none
+- [Hindi](https://data.renaissancelabs.eu/languages/hi/): readiness 5.5/6, 2609 datasets, missing: none
+- [Croatian](https://data.renaissancelabs.eu/languages/hr/): readiness 2.5/6, 700 datasets, missing: preference
+- [Hungarian](https://data.renaissancelabs.eu/languages/hu/): readiness 2.5/6, 1009 datasets, missing: preference
+- [Armenian](https://data.renaissancelabs.eu/languages/hy/): readiness 3.0/6, 405 datasets, missing: preference
+- [Indonesian](https://data.renaissancelabs.eu/languages/id/): readiness 4.0/6, 1913 datasets, missing: none
+- [Igbo](https://data.renaissancelabs.eu/languages/ig/): readiness 3.0/6, 533 datasets, missing: none
+- [Icelandic](https://data.renaissancelabs.eu/languages/is/): readiness 3.5/6, 537 datasets, missing: reasoning
+- [Italian](https://data.renaissancelabs.eu/languages/it/): readiness 5.5/6, 2613 datasets, missing: none
+- [Japanese](https://data.renaissancelabs.eu/languages/ja/): readiness 6/6, 3790 datasets, missing: none
+- [Georgian](https://data.renaissancelabs.eu/languages/ka/): readiness 3.5/6, 457 datasets, missing: none
+- [Kazakh](https://data.renaissancelabs.eu/languages/kk/): readiness 3.5/6, 573 datasets, missing: none
+- [Khmer](https://data.renaissancelabs.eu/languages/km/): readiness 3.0/6, 547 datasets, missing: reasoning
+- [Korean](https://data.renaissancelabs.eu/languages/ko/): readiness 6/6, 3097 datasets, missing: none
+- [Luganda](https://data.renaissancelabs.eu/languages/lg/): readiness 3.0/6, 364 datasets, missing: preference
+- [Lithuanian](https://data.renaissancelabs.eu/languages/lt/): readiness 3.5/6, 737 datasets, missing: none
+- [Latvian](https://data.renaissancelabs.eu/languages/lv/): readiness 3.0/6, 615 datasets, missing: preference
+- [Macedonian](https://data.renaissancelabs.eu/languages/mk/): readiness 3.0/6, 442 datasets, missing: preference
+- [Malayalam](https://data.renaissancelabs.eu/languages/ml/): readiness 3.5/6, 833 datasets, missing: preference
+- [Mongolian](https://data.renaissancelabs.eu/languages/mn/): readiness 4.0/6, 321 datasets, missing: none
+- [Marathi](https://data.renaissancelabs.eu/languages/mr/): readiness 3.0/6, 957 datasets, missing: none
+- [Malay](https://data.renaissancelabs.eu/languages/ms/): readiness 3.0/6, 762 datasets, missing: none
+- [Burmese](https://data.renaissancelabs.eu/languages/my/): readiness 3.0/6, 647 datasets, missing: preference
+- [Nepali](https://data.renaissancelabs.eu/languages/ne/): readiness 4.0/6, 700 datasets, missing: none
+- [Dutch](https://data.renaissancelabs.eu/languages/nl/): readiness 4.5/6, 1766 datasets, missing: none
+- [Norwegian](https://data.renaissancelabs.eu/languages/no/): readiness 3.5/6, 879 datasets, missing: none
+- [Oromo](https://data.renaissancelabs.eu/languages/om/): readiness 2.0/6, 263 datasets, missing: preference, reasoning
+- [Polish](https://data.renaissancelabs.eu/languages/pl/): readiness 4.0/6, 1686 datasets, missing: none
+- [Portuguese](https://data.renaissancelabs.eu/languages/pt/): readiness 5.0/6, 3987 datasets, missing: none
+- [Quechua](https://data.renaissancelabs.eu/languages/qu/): readiness 2.5/6, 146 datasets, missing: preference, eval
+- [Romanian](https://data.renaissancelabs.eu/languages/ro/): readiness 3.5/6, 1110 datasets, missing: none
+- [Russian](https://data.renaissancelabs.eu/languages/ru/): readiness 6/6, 4142 datasets, missing: none
+- [Kinyarwanda](https://data.renaissancelabs.eu/languages/rw/): readiness 2.0/6, 342 datasets, missing: preference, reasoning
+- [Sinhala](https://data.renaissancelabs.eu/languages/si/): readiness 3.5/6, 494 datasets, missing: preference
+- [Slovak](https://data.renaissancelabs.eu/languages/sk/): readiness 3.0/6, 757 datasets, missing: preference
+- [Slovenian](https://data.renaissancelabs.eu/languages/sl/): readiness 3.5/6, 704 datasets, missing: none
+- [Somali](https://data.renaissancelabs.eu/languages/so/): readiness 3.5/6, 427 datasets, missing: preference
+- [Albanian](https://data.renaissancelabs.eu/languages/sq/): readiness 2.5/6, 427 datasets, missing: preference
+- [Serbian](https://data.renaissancelabs.eu/languages/sr/): readiness 4.0/6, 727 datasets, missing: none
+- [Swedish](https://data.renaissancelabs.eu/languages/sv/): readiness 4.5/6, 1212 datasets, missing: none
+- [Swahili](https://data.renaissancelabs.eu/languages/sw/): readiness 3.0/6, 1070 datasets, missing: none
+- [Tamil](https://data.renaissancelabs.eu/languages/ta/): readiness 3.5/6, 1260 datasets, missing: none
+- [Telugu](https://data.renaissancelabs.eu/languages/te/): readiness 4.5/6, 1105 datasets, missing: none
+- [Thai](https://data.renaissancelabs.eu/languages/th/): readiness 5.5/6, 1543 datasets, missing: none
+- [Tigrinya](https://data.renaissancelabs.eu/languages/ti/): readiness 3.0/6, 283 datasets, missing: preference, reasoning
+- [Tagalog / Filipino](https://data.renaissancelabs.eu/languages/tl/): readiness 4.0/6, 602 datasets, missing: none
+- [Turkish](https://data.renaissancelabs.eu/languages/tr/): readiness 6/6, 2823 datasets, missing: none
+- [Twi / Akan](https://data.renaissancelabs.eu/languages/tw/): readiness 4.0/6, 445 datasets, missing: none
+- [Ukrainian](https://data.renaissancelabs.eu/languages/uk/): readiness 5.5/6, 1275 datasets, missing: none
+- [Urdu](https://data.renaissancelabs.eu/languages/ur/): readiness 3.5/6, 1086 datasets, missing: none
+- [Uzbek](https://data.renaissancelabs.eu/languages/uz/): readiness 4.5/6, 484 datasets, missing: none
+- [Vietnamese](https://data.renaissancelabs.eu/languages/vi/): readiness 6/6, 2516 datasets, missing: none
+- [Wolof](https://data.renaissancelabs.eu/languages/wo/): readiness 2.5/6, 348 datasets, missing: preference, reasoning
+- [Xhosa](https://data.renaissancelabs.eu/languages/xh/): readiness 2.5/6, 426 datasets, missing: preference, reasoning
+- [Yoruba](https://data.renaissancelabs.eu/languages/yo/): readiness 3.0/6, 723 datasets, missing: none
+- [Chinese](https://data.renaissancelabs.eu/languages/zh/): readiness 6/6, 8660 datasets, missing: none
+- [Zulu](https://data.renaissancelabs.eu/languages/zu/): readiness 3.0/6, 460 datasets, missing: preference

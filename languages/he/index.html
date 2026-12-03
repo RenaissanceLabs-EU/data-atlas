@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hebrew Open AI Data · Open Data Atlas</title>
+<meta name="description" content="Hebrew (עברית, ~9M speakers) has 1,120 indexed open datasets on Hugging Face, with readiness 3.0/6 across the core LLM training stages.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
+  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+</header>
+<main><div class="wrap" style="padding-top:32px">
+  <div class="crumb"><a href="/">Open Data Atlas</a> / Languages / Hebrew</div>
+  <span class="eyebrow">Language · ISO he · ~9M speakers</span>
+  <h1>Hebrew <span style="color:var(--ink-soft);font-size:0.65em">(עברית)</span></h1>
+  <p class="lede">Hebrew (עברית, ~9M speakers) has 1,120 indexed open datasets on Hugging Face, with readiness 3.0/6 across the core LLM training stages.</p>
+  <div class="labs-row" style="margin-top:16px"><a class="lab-chip" href="/countries/israel/">Israel</a></div>
+  <div class="scorecard"><div class="sc-item">
+  <b>Pretraining</b>
+  <span class="sdot s-partial">Partial</span>
+  <small>370 focused · 305 permissive</small>
+</div><div class="sc-item">
+  <b>SFT &amp; Chat</b>
+  <span class="sdot s-partial">Partial</span>
+  <small>18 focused · 7 permissive</small>
+</div><div class="sc-item">
+  <b>Preference &amp; DPO</b>
+  <span class="sdot s-partial">Partial</span>
+  <small>1 focused · 1 permissive</small>
+</div><div class="sc-item">
+  <b>Reasoning &amp; RL</b>
+  <span class="sdot s-partial">Partial</span>
+  <small>11 focused · 7 permissive</small>
+</div><div class="sc-item">
+  <b>Speech &amp; Audio</b>
+  <span class="sdot s-partial">Partial</span>
+  <small>52 focused · 31 permissive</small>
+</div><div class="sc-item">
+  <b>Evaluation</b>
+  <span class="sdot s-partial">Partial</span>
+  <small>52 focused · 43 permissive</small>
+</div></div>
+  
+  <section class="stage-sec" id="stage-pretraining">
+  <div class="stage-sec-head">
+    <h2>Pretraining</h2>
+    <span class="sdot s-partial">Partial · 370 focused</span>
+  </div>
+  <p class="card-meta" style="margin-bottom:12px">Large-scale web, news, books, parliamentary, and domain text corpora for base model pretraining and continual pretraining.</p>
+  <div class="ds-list"><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/allenai/c4" target="_blank" rel="noopener">allenai/c4</a>
+    
+    <div class="tags"><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
+  </div>
+  <div class="ds-nums">1837.7M rows · 774.1k dl/mo · ♥ 705</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/wikimedia/wikipedia" target="_blank" rel="noopener">wikimedia/wikipedia</a>
+    
+    <div class="tags"><span class="tag t-perm">cc-by-sa-3.0</span></div>
+  </div>
+  <div class="ds-nums">61.6M rows · 343.8k dl/mo · ♥ 1826</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2" target="_blank" rel="noopener">HuggingFaceFW/fineweb-2</a>
+    
+    <div class="tags"><span class="tag t-perm">odc-by</span></div>
+  </div>
+  <div class="ds-nums">227.9k dl/mo · ♥ 1019</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/finepdfs" target="_blank" rel="noopener">HuggingFaceFW/finepdfs</a>
+    
+    <div class="tags"><span class="tag t-perm">odc-by</span></div>
+  </div>
+  <div class="ds-nums">476.2M rows · 83.6k dl/mo · ♥ 963</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/HPLT/HPLT2.0_cleaned" target="_blank" rel="noopener">HPLT/HPLT2.0_cleaned</a>
+    
+    <div class="tags"><span class="tag t-perm">cc0-1.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/hplt/" target="_blank" rel="noopener">HPLT ↗</a></div>
+  </div>
+  <div class="ds-nums">111.8k dl/mo · ♥ 55</div>
+</div></div>
+</section><section class="stage-sec" id="stage-sft">
+  <div class="stage-sec-head">
+    <h2>SFT &amp; Chat</h2>
+    <span class="sdot s-partial">Partial · 18 focused</span>
+  </div>
+  <p class="card-meta" style="margin-bottom:12px">Instruction-following, multi-turn conversation, and question-answering datasets for supervised fine-tuning.</p>
+  <div class="ds-list"><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst1" target="_blank" rel="noopener">OpenAssistant/oasst1</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums">88.8k rows · 54.3k dl/mo · ♥ 1634</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst2" target="_blank" rel="noopener">OpenAssistant/oasst2</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums">135.2k rows · 25.9k dl/mo · ♥ 315</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/google/xtreme" target="_blank" rel="noopener">google/xtreme</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums">2.8M rows · 26.7k dl/mo · ♥ 119</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/clips/mqa" target="_blank" rel="noopener">clips/mqa</a>
+    
+    <div class="tags"><span class="tag t-perm">cc0-1.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/clips/" target="_blank" rel="noopener">CLiPS ↗</a></div>
+  </div>
+  <div class="ds-nums">4.6k dl/mo · ♥ 58</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/MBZUAI/Bactrian-X" target="_blank" rel="noopener">MBZUAI/Bactrian-X</a>
+    
+    <div class="tags"><span class="tag ">cc-by-nc-4.0</span><span class="tag">#code</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/mbzuai/" target="_blank" rel="noopener">MBZUAI ↗</a></div>
+  </div>
+  <div class="ds-nums">2.4k dl/mo · ♥ 126</div>
+</div></div>
+</section><section class="stage-sec" id="stage-preference">
+  <div class="stage-sec-head">
+    <h2>Preference &amp; DPO</h2>
+    <span class="sdot s-partial">Partial · 1 focused</span>
+  </div>
+  <p class="card-meta" style="margin-bottom:12px">Human preference pairs (chosen/rejected), rankings, and reward-modeling data for alignment and DPO.</p>
+  <div class="ds-list"><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabsCommunity/multilingual-reward-bench" target="_blank" rel="noopener">CohereLabsCommunity/multilingual-reward-bench</a>
+    
+    <div class="tags"><span class="tag t-perm">odc-by</span></div>
+  </div>
+  <div class="ds-nums">66.8k rows · 1.9k dl/mo · ♥ 37</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/tasksource/oasst1_pairwise_rlhf_reward" target="_blank" rel="noopener">tasksource/oasst1_pairwise_rlhf_reward</a>
+    
+    <div class="tags"></div>
+  </div>
+  <div class="ds-nums">18.9k rows · 208 dl/mo · ♥ 65</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/dtsj89/puki-lines" target="_blank" rel="noopener">dtsj89/puki-lines</a>
+    
+    <div class="tags"><span class="tag t-perm">cc-by-4.0</span><span class="tag">#code</span></div>
+  </div>
+  <div class="ds-nums">154.6k rows · 115 dl/mo</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/tahmedge/MM-JudgeBench" target="_blank" rel="noopener">tahmedge/MM-JudgeBench</a>
+    
+    <div class="tags"></div>
+  </div>
+  <div class="ds-nums">335.0k rows · 5.6k dl/mo · ♥ 1</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/haoranxu/X-ALMA-Preference" target="_blank" rel="noopener">haoranxu/X-ALMA-Preference</a>
+    
+    <div class="tags"><span class="tag t-perm">mit</span></div>
+  </div>
+  <div class="ds-nums">771.8k rows · 955 dl/mo · ♥ 6</div>
+</div></div>
+</section><section class="stage-sec" id="stage-reasoning">
+  <div class="stage-sec-head">
+    <h2>Reasoning &amp; RL</h2>
+    <span class="sdot s-partial">Partial · 11 focused</span>
+  </div>
+  <p class="card-meta" style="margin-bottom:12px">Chain-of-thought reasoning traces, math/code verifiable tasks, tool-use dialogues, and agent trajectories.</p>
+  <div class="ds-list"><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/include-base-44" target="_blank" rel="noopener">CohereLabs/include-base-44</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
+  </div>
+  <div class="ds-nums">24.7k rows · 15.0k dl/mo · ♥ 53</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noopener">mrlbenchmarks/global-piqa-nonparallel</a>
+    
+    <div class="tags"><span class="tag t-perm">cc-by-sa-4.0</span></div>
+  </div>
+  <div class="ds-nums">13.5k rows · 18.3k dl/mo · ♥ 43</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/guychuk/hebrew-hrm-corpus" target="_blank" rel="noopener">guychuk/hebrew-hrm-corpus</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums">2.5k dl/mo</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/lightblue/reasoning-multilingual-R1-Llama-70B-train" target="_blank" rel="noopener">lightblue/reasoning-multilingual-R1-Llama-70B-train</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/lightblue/" target="_blank" rel="noopener">Lightblue ↗</a></div>
+  </div>
+  <div class="ds-nums">2.5k rows · 800 dl/mo · ♥ 36</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-parallel" target="_blank" rel="noopener">mrlbenchmarks/global-piqa-parallel</a>
+    
+    <div class="tags"><span class="tag t-perm">cc-by-sa-4.0</span></div>
+  </div>
+  <div class="ds-nums">13.5k rows · 8.3k dl/mo · ♥ 12</div>
+</div></div>
+</section><section class="stage-sec" id="stage-speech">
+  <div class="stage-sec-head">
+    <h2>Speech &amp; Audio</h2>
+    <span class="sdot s-partial">Partial · 52 focused</span>
+  </div>
+  <p class="card-meta" style="margin-bottom:12px">Transcribed speech, ASR, TTS, and conversational audio corpora.</p>
+  <div class="ds-list"><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/google/fleurs" target="_blank" rel="noopener">google/fleurs</a>
+    
+    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
+  </div>
+  <div class="ds-nums">768.1k rows · 236.3k dl/mo · ♥ 543</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/fsicoli/common_voice_15_0" target="_blank" rel="noopener">fsicoli/common_voice_15_0</a>
+    
+    <div class="tags"><span class="tag t-perm">cc</span></div>
+  </div>
+  <div class="ds-nums">35.4k dl/mo · ♥ 6</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/fsicoli/common_voice_22_0" target="_blank" rel="noopener">fsicoli/common_voice_22_0</a>
+    
+    <div class="tags"><span class="tag t-perm">cc0-1.0</span></div>
+  </div>
+  <div class="ds-nums">33.1k dl/mo · ♥ 21</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/google/xtreme_s" target="_blank" rel="noopener">google/xtreme_s</a>
+    
+    <div class="tags"><span class="tag t-perm">cc-by-4.0</span></div>
+  </div>
+  <div class="ds-nums">20.3k dl/mo · ♥ 73</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/fsicoli/common_voice_17_0" target="_blank" rel="noopener">fsicoli/common_voice_17_0</a>
+    
+    <div class="tags"><span class="tag t-perm">cc0-1.0</span></div>
+  </div>
+  <div class="ds-nums">18.9k dl/mo · ♥ 19</div>
+</div></div>
+</section><section class="stage-sec" id="stage-eval">
+  <div class="stage-sec-head">
+    <h2>Evaluation</h2>
+    <span class="sdot s-partial">Partial · 52 focused</span>
+  </div>
+  <p class="card-meta" style="margin-bottom:12px">Benchmarks, multiple-choice exams, and diagnostic test suites measuring native linguistic and cultural competence.</p>
+  <div class="ds-list"><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/Global-MMLU" target="_blank" rel="noopener">CohereLabs/Global-MMLU</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span><span class="tag">#culture</span></div>
+  </div>
+  <div class="ds-nums">601.7k rows · 66.6k dl/mo · ♥ 169</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/facebook/belebele" target="_blank" rel="noopener">facebook/belebele</a>
+    
+    <div class="tags"><span class="tag t-perm">cc-by-sa-4.0</span></div>
+  </div>
+  <div class="ds-nums">109.8k rows · 55.0k dl/mo · ♥ 146</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/Qwen/BabelArena" target="_blank" rel="noopener">Qwen/BabelArena</a>
+    
+    <div class="tags"><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums">24.4k dl/mo · ♥ 10</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/HPLT/DocHPLT" target="_blank" rel="noopener">HPLT/DocHPLT</a>
+    
+    <div class="tags"><span class="tag t-perm">cc0-1.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/hplt/" target="_blank" rel="noopener">HPLT ↗</a></div>
+  </div>
+  <div class="ds-nums">124.2M rows · 12.5k dl/mo · ♥ 21</div>
+</div><div class="ds-row ">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/occiglot/tokenizer-wiki-bench" target="_blank" rel="noopener">occiglot/tokenizer-wiki-bench</a>
+    
+    <div class="tags"><span class="tag t-perm">mit</span><span class="tag">#culture</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/occiglot/" target="_blank" rel="noopener">Occiglot ↗</a></div>
+  </div>
+  <div class="ds-nums">84.4M rows · 14.2k dl/mo · ♥ 6</div>
+</div></div>
+</section>
+</div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot 2026-11-26) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

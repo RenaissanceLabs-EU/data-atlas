@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Open Data Gaps · Open Data Atlas</title>
+<meta name="description" content="Where high-quality open AI training data is missing across languages and countries.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
+  <nav class="nav"><a href="/" class="">Atlas</a><a href="/gaps/" class="active">Data Gaps</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+</header>
+<main><div class="wrap" style="padding-top:36px">
+  <span class="eyebrow">Global Sovereign Data Gaps</span>
+  <h1>Where open AI data is missing</h1>
+  <p class="lede">Ranked by speaker population × missing post-training stages across 81 indexed languages. Most of the world’s languages still lack dedicated open Preference/DPO and Reasoning datasets.</p>
+  <div class="scorecard"><div class="sc-item">
+  <b>Pretraining</b>
+  <span class="sdot s-strong" style="white-space:nowrap">0/81 missing</span>
+  <small>19 strong</small>
+</div><div class="sc-item">
+  <b>SFT &amp; Chat</b>
+  <span class="sdot s-strong" style="white-space:nowrap">0/81 missing</span>
+  <small>34 strong</small>
+</div><div class="sc-item">
+  <b>Preference &amp; DPO</b>
+  <span class="sdot s-missing" style="white-space:nowrap">27/81 missing</span>
+  <small>28 strong</small>
+</div><div class="sc-item">
+  <b>Reasoning &amp; RL</b>
+  <span class="sdot s-missing" style="white-space:nowrap">11/81 missing</span>
+  <small>24 strong</small>
+</div><div class="sc-item">
+  <b>Speech &amp; Audio</b>
+  <span class="sdot s-strong" style="white-space:nowrap">0/81 missing</span>
+  <small>33 strong</small>
+</div><div class="sc-item">
+  <b>Evaluation</b>
+  <span class="sdot s-missing" style="white-space:nowrap">2/81 missing</span>
+  <small>30 strong</small>
+</div></div>
+  <table class="tbl">
+    <thead><tr><th>Language</th><th>Speakers</th><th>Readiness</th><th>Missing Stages</th><th>HF Datasets</th></tr></thead>
+    <tbody><tr>
+  <td><a href="/languages/ha/"><b>Hausa</b></a> <small style="color:var(--ink-soft)">(Hausa)</small></td>
+  <td>~80M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>670</td>
+</tr><tr>
+  <td><a href="/languages/om/"><b>Oromo</b></a> <small style="color:var(--ink-soft)">(Afaan Oromoo)</small></td>
+  <td>~37M</td>
+  <td>2.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>263</td>
+</tr><tr>
+  <td><a href="/languages/am/"><b>Amharic</b></a> <small style="color:var(--ink-soft)">(አማርኛ)</small></td>
+  <td>~60M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>739</td>
+</tr><tr>
+  <td><a href="/languages/bm/"><b>Bambara</b></a> <small style="color:var(--ink-soft)">(Bamanankan)</small></td>
+  <td>~14M</td>
+  <td>2.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span><span class="sdot s-missing" style="margin-right:4px">Eval</span></td>
+  <td>232</td>
+</tr><tr>
+  <td><a href="/languages/xh/"><b>Xhosa</b></a> <small style="color:var(--ink-soft)">(isiXhosa)</small></td>
+  <td>~19M</td>
+  <td>2.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>426</td>
+</tr><tr>
+  <td><a href="/languages/ml/"><b>Malayalam</b></a> <small style="color:var(--ink-soft)">(മലയാളം)</small></td>
+  <td>~38M</td>
+  <td>3.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>833</td>
+</tr><tr>
+  <td><a href="/languages/af/"><b>Afrikaans</b></a> <small style="color:var(--ink-soft)">(Afrikaans)</small></td>
+  <td>~18M</td>
+  <td>2.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>471</td>
+</tr><tr>
+  <td><a href="/languages/my/"><b>Burmese</b></a> <small style="color:var(--ink-soft)">(မြန်မာဘာသာ)</small></td>
+  <td>~33M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>647</td>
+</tr><tr>
+  <td><a href="/languages/rw/"><b>Kinyarwanda</b></a> <small style="color:var(--ink-soft)">(Ikinyarwanda)</small></td>
+  <td>~15M</td>
+  <td>2.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>342</td>
+</tr><tr>
+  <td><a href="/languages/zu/"><b>Zulu</b></a> <small style="color:var(--ink-soft)">(isiZulu)</small></td>
+  <td>~28M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>460</td>
+</tr><tr>
+  <td><a href="/languages/wo/"><b>Wolof</b></a> <small style="color:var(--ink-soft)">(Wolof)</small></td>
+  <td>~12M</td>
+  <td>2.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>348</td>
+</tr><tr>
+  <td><a href="/languages/so/"><b>Somali</b></a> <small style="color:var(--ink-soft)">(Soomaali)</small></td>
+  <td>~24M</td>
+  <td>3.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>427</td>
+</tr><tr>
+  <td><a href="/languages/km/"><b>Khmer</b></a> <small style="color:var(--ink-soft)">(ខ្មែរ)</small></td>
+  <td>~18M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>547</td>
+</tr><tr>
+  <td><a href="/languages/ti/"><b>Tigrinya</b></a> <small style="color:var(--ink-soft)">(ትግርኛ)</small></td>
+  <td>~9M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>283</td>
+</tr><tr>
+  <td><a href="/languages/si/"><b>Sinhala</b></a> <small style="color:var(--ink-soft)">(සිංහල)</small></td>
+  <td>~17M</td>
+  <td>3.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>494</td>
+</tr><tr>
+  <td><a href="/languages/qu/"><b>Quechua</b></a> <small style="color:var(--ink-soft)">(Runasimi)</small></td>
+  <td>~8M</td>
+  <td>2.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Eval</span></td>
+  <td>146</td>
+</tr><tr>
+  <td><a href="/languages/hu/"><b>Hungarian</b></a> <small style="color:var(--ink-soft)">(Magyar)</small></td>
+  <td>~13M</td>
+  <td>2.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>1,009</td>
+</tr><tr>
+  <td><a href="/languages/el/"><b>Greek</b></a> <small style="color:var(--ink-soft)">(Ελληνικά)</small></td>
+  <td>~13M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>1,043</td>
+</tr><tr>
+  <td><a href="/languages/lg/"><b>Luganda</b></a> <small style="color:var(--ink-soft)">(Luganda)</small></td>
+  <td>~11M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>364</td>
+</tr><tr>
+  <td><a href="/languages/sq/"><b>Albanian</b></a> <small style="color:var(--ink-soft)">(Shqip)</small></td>
+  <td>~7M</td>
+  <td>2.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>427</td>
+</tr><tr>
+  <td><a href="/languages/gn/"><b>Guaraní</b></a> <small style="color:var(--ink-soft)">(Avañe&#x27;ẽ)</small></td>
+  <td>~7M</td>
+  <td>3.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>181</td>
+</tr><tr>
+  <td><a href="/languages/hr/"><b>Croatian</b></a> <small style="color:var(--ink-soft)">(Hrvatski)</small></td>
+  <td>~5.5M</td>
+  <td>2.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>700</td>
+</tr><tr>
+  <td><a href="/languages/sk/"><b>Slovak</b></a> <small style="color:var(--ink-soft)">(Slovenčina)</small></td>
+  <td>~5.5M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>757</td>
+</tr><tr>
+  <td><a href="/languages/hy/"><b>Armenian</b></a> <small style="color:var(--ink-soft)">(Հայերեն)</small></td>
+  <td>~4M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>405</td>
+</tr><tr>
+  <td><a href="/languages/lv/"><b>Latvian</b></a> <small style="color:var(--ink-soft)">(Latviešu)</small></td>
+  <td>~1.8M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>615</td>
+</tr><tr>
+  <td><a href="/languages/mk/"><b>Macedonian</b></a> <small style="color:var(--ink-soft)">(Македонски)</small></td>
+  <td>~1.6M</td>
+  <td>3.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span></td>
+  <td>442</td>
+</tr><tr>
+  <td><a href="/languages/cy/"><b>Welsh</b></a> <small style="color:var(--ink-soft)">(Cymraeg)</small></td>
+  <td>~0.7M</td>
+  <td>2.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>434</td>
+</tr><tr>
+  <td><a href="/languages/ga/"><b>Irish</b></a> <small style="color:var(--ink-soft)">(Gaeilge)</small></td>
+  <td>~0.3M</td>
+  <td>2.0 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">DPO / RLHF</span><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>478</td>
+</tr><tr>
+  <td><a href="/languages/is/"><b>Icelandic</b></a> <small style="color:var(--ink-soft)">(Íslenska)</small></td>
+  <td>~0.4M</td>
+  <td>3.5 / 6</td>
+  <td><span class="sdot s-missing" style="margin-right:4px">Reasoning</span></td>
+  <td>537</td>
+</tr></tbody>
+  </table>
+</div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot 2026-11-26) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

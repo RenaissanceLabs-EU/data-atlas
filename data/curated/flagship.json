@@ -1,0 +1,134 @@
+{
+  "languages": {
+    "sv": {
+      "editorial_summary": "Sweden has strong open pretraining text (HPLT, KB/National Library corpora) and growing Swedish speech and RL environments, but still lacks large native human-written preference/DPO sets and broad public-sector reasoning traces.",
+      "flagship": [
+        {
+          "id": "RenaissanceLabsEU/practice",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "domains": ["public-sector", "code", "education"],
+          "note": "22 deterministic RL environments (2,376 tasks) spanning English and Swedish real-world workflows under MIT."
+        },
+        {
+          "id": "liu-nlp/smol-smoltalk-swedish",
+          "stage": "sft",
+          "provenance": "translated",
+          "domains": ["education"],
+          "note": "Swedish conversational instruction dataset published by Linköping University (LiU NLP)."
+        },
+        {
+          "id": "KBLab/riksdagen-records",
+          "stage": "pretraining",
+          "provenance": "native-human",
+          "domains": ["public-sector", "legal"],
+          "note": "Swedish parliamentary debates and records curated by the National Library of Sweden (KBLab)."
+        },
+        {
+          "id": "BirgerMoell/swedish-medical-benchmark",
+          "url": "https://github.com/BirgerMoell/swedish-medical-benchmark/",
+          "stage": "eval",
+          "provenance": "native-human",
+          "domains": ["medical"],
+          "note": "Swedish medical evaluation benchmark testing clinical reasoning and Swedish medical knowledge."
+        }
+      ],
+      "gaps": [
+        "No large (>20k pairs) native human-written Swedish preference / DPO alignment dataset under a permissive licence.",
+        "Limited native Swedish multi-turn tool-use and public-sector decision reasoning traces.",
+        "Few native Swedish domain benchmarks (law, medicine, municipal administration) that are not translated from English."
+      ]
+    },
+    "pl": {
+      "editorial_summary": "Poland has one of Europe's most vibrant sovereign open-data ecosystems—driven by SpeakLeash, PLLuM, CLARIN-PL, NASK, OPI PIB, and Fabryka AI—with strong pretraining and SFT coverage, though native DPO and agentic RL traces remain thin.",
+      "flagship": [
+        {
+          "id": "SlayerLab/polish-dynaword",
+          "stage": "pretraining",
+          "provenance": "native-curated",
+          "domains": ["news", "culture"],
+          "note": "Curated Polish pretraining corpus released by Fabryka AI."
+        },
+        {
+          "id": "NASK-PIB/a-art-jailbreaks",
+          "stage": "eval",
+          "provenance": "native-curated",
+          "domains": ["safety"],
+          "note": "Polish AI safety and jailbreak evaluation dataset from NASK National Research Institute."
+        },
+        {
+          "id": "machinekind/polish-synthetic-speech-voxcpm2-v2",
+          "stage": "speech",
+          "provenance": "synthetic",
+          "domains": [],
+          "note": "Open Polish speech synthesis dataset from Wrocław's Machinekind collective."
+        }
+      ],
+      "gaps": [
+        "Few large permissive native Polish preference/DPO datasets for post-training alignment.",
+        "Sparse native Polish chain-of-thought reasoning and multi-step tool-use trajectories."
+      ]
+    },
+    "sw": {
+      "editorial_summary": "Swahili (100M+ speakers across East Africa) has foundational open corpora from Masakhane and regional labs, but severe gaps across post-training: almost no native preference/DPO, reasoning, or high-scale conversational speech datasets.",
+      "flagship": [
+        {
+          "id": "masakhane/masakhanews",
+          "stage": "eval",
+          "provenance": "native-human",
+          "domains": ["news"],
+          "note": "Human-annotated news classification benchmark across 16 African languages including Swahili."
+        }
+      ],
+      "gaps": [
+        "No permissive native Swahili preference / DPO dataset.",
+        "No native Swahili reasoning or tool-use trajectory datasets for post-training.",
+        "Limited multi-accent East African conversational ASR/TTS corpora under permissive licences."
+      ]
+    },
+    "pt": {
+      "editorial_summary": "Portuguese (264M+ speakers, anchored by Brazil) has strong pretraining corpora (Corpus Carolina, GigaVerbo) and IR benchmarks (mMARCO from UNICAMP), but needs deeper native Brazilian Portuguese DPO and reasoning datasets.",
+      "flagship": [
+        {
+          "id": "carolina-c4ai/corpus-carolina",
+          "stage": "pretraining",
+          "provenance": "native-human",
+          "domains": ["culture", "news", "legal"],
+          "note": "Open contemporary Brazilian Portuguese corpus with provenance metadata from C4AI USP."
+        },
+        {
+          "id": "unicamp-dl/mmarco",
+          "stage": "eval",
+          "provenance": "translated",
+          "domains": ["science"],
+          "note": "Multilingual MS MARCO passage ranking benchmark from UNICAMP Deep Learning."
+        }
+      ],
+      "gaps": [
+        "Limited large-scale native Brazilian Portuguese preference/DPO datasets (most existing sets are English translations).",
+        "Sparse native Portuguese verifiable reasoning traces (math, law, clinical)."
+      ]
+    },
+    "yo": {
+      "editorial_summary": "Yoruba (47M+ speakers) has pioneering NLP benchmarks from Masakhane and AfriSpeech/NaijaVoices speech efforts, yet lacks open pretraining scale and almost all post-training stages (SFT, DPO, reasoning).",
+      "gaps": [
+        "No large (>1B token) permissive native Yoruba pretraining corpus.",
+        "Missing native Yoruba SFT chat, preference/DPO, and reasoning datasets.",
+        "Need for open diacritic-accurate Yoruba evaluation benchmarks."
+      ]
+    },
+    "am": {
+      "editorial_summary": "Amharic (60M+ speakers in Ethiopia) has emerging community NLP efforts (EthioNLP, Masakhane) but major post-training and speech data shortages.",
+      "gaps": [
+        "No large permissive native Amharic pretraining corpus.",
+        "Missing native Amharic preference/DPO, reasoning, and conversational speech datasets."
+      ]
+    },
+    "bm": {
+      "editorial_summary": "Bambara (14M+ speakers in Mali) has dedicated open speech work led by RobotsMali AI4D Lab, but lacks open text pretraining, SFT, preference, reasoning, and evaluation suites.",
+      "gaps": [
+        "Missing open Bambara text pretraining, SFT/chat, DPO preference, reasoning, and benchmark datasets."
+      ]
+    }
+  }
+}
