@@ -1,7 +1,7 @@
 {
   "languages": {
     "sv": {
-      "editorial_summary": "Sweden has strong open pretraining text (HPLT, KB/National Library corpora), native medical evaluation, and growing Swedish RL environments, but still lacks large native human-written preference/DPO sets and broad public-sector reasoning traces.",
+      "editorial_summary": "Sweden has strong open pretraining corpora (KBLab, HPLT), growing Swedish RL environments (Practice, svenska-rl, european-rl, oellm-math-rlvr), native public-sector decision data (swedish-public-decisions-v1, myndighetsbeslut), SCB-conditioned personas, and Swedish-first evals (SVEA-Eval, Swedish Medical Benchmark)—with large native human-written DPO preference pairs remaining the biggest gap.",
       "flagship": [
         {
           "id": "RenaissanceLabsEU/practice",
@@ -11,6 +11,71 @@
           "license_class": "permissive",
           "domains": ["public-sector", "code", "education"],
           "note": "22 deterministic RL environments (2,376 tasks) spanning English and Swedish real-world workflows under MIT."
+        },
+        {
+          "id": "BirgerMoell/svenska-rl",
+          "url": "https://github.com/BirgerMoell/svenska-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["public-sector", "code"],
+          "note": "Agent-built Swedish verifiable RL environments with reproducible learning evidence."
+        },
+        {
+          "id": "birgermoell/oellm-math-rlvr",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": ["math"],
+          "note": "1M-row Apache-2.0 multilingual math RLVR dataset covering Swedish and European languages."
+        },
+        {
+          "id": "BirgerMoell/european-rl",
+          "url": "https://github.com/BirgerMoell/european-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["public-sector", "office"],
+          "note": "Verifiable RL environments for office, document, and agentic work across the 36 OpenEuroLLM languages including Swedish."
+        },
+        {
+          "id": "RenaissanceLabsEU/swedish-public-decisions-v1",
+          "stage": "sft",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["public-sector", "legal"],
+          "note": "Native Swedish public-agency decisions dataset (alongside birgermoell/myndighetsbeslut, 12.5k decisions)."
+        },
+        {
+          "id": "RenaissanceLabsEU/hemma-sv-sft-v0.2",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["education", "culture"],
+          "note": "Open CC BY 4.0 Swedish supervised fine-tuning dataset from Renaissance Labs."
+        },
+        {
+          "id": "birgermoell/swedish-personas",
+          "stage": "sft",
+          "provenance": "synthetic",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["culture", "public-sector"],
+          "note": "100k SCB-conditioned synthetic Swedish personas with work tasks in Nemotron-Personas format."
+        },
+        {
+          "id": "birgermoell/oellm-dpo-metadataset",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Apache-2.0 European multilingual DPO metadataset covering Swedish and OpenEuroLLM languages."
         },
         {
           "id": "BirgerMoell/swedish-medical-benchmark",
@@ -23,6 +88,16 @@
           "note": "Swedish medical evaluation benchmark testing clinical reasoning and Swedish medical knowledge."
         },
         {
+          "id": "BirgerMoell/svea-eval",
+          "url": "https://github.com/BirgerMoell/svea-eval",
+          "stage": "eval",
+          "provenance": "native-curated",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["culture", "public-sector"],
+          "note": "Swedish-first capability evaluation suite for local and API language models."
+        },
+        {
           "id": "KBLab/riksdagen-records",
           "stage": "pretraining",
           "provenance": "native-human",
@@ -30,21 +105,12 @@
           "license_class": "permissive",
           "domains": ["public-sector", "legal"],
           "note": "Swedish parliamentary debates and records curated by the National Library of Sweden (KBLab)."
-        },
-        {
-          "id": "liu-nlp/smol-smoltalk-swedish",
-          "stage": "sft",
-          "provenance": "translated",
-          "license": "apache-2.0",
-          "license_class": "permissive",
-          "domains": ["education"],
-          "note": "Swedish conversational instruction dataset published by Linköping University (LiU NLP)."
         }
       ],
       "gaps": [
         "No large (>20k pairs) native human-written Swedish preference / DPO alignment dataset under a permissive licence.",
-        "Limited native Swedish multi-turn tool-use and public-sector decision reasoning traces.",
-        "Few native Swedish domain benchmarks (law, municipal administration) that are not translated from English."
+        "Limited native Swedish conversational speech datasets covering regional dialects under CC0/CC-BY.",
+        "Need for broader native Swedish domain benchmarks (law, finance, municipal casework)."
       ]
     },
     "fi": {
@@ -148,6 +214,15 @@
           "license_class": "permissive",
           "domains": [],
           "note": "MIT-licensed Danish speech recognition evaluation benchmark."
+        },
+        {
+          "id": "RenaissanceLabsEU/danish-personas-6m",
+          "stage": "sft",
+          "provenance": "synthetic",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["culture", "public-sector"],
+          "note": "Full-population Danish synthetic personas (6M residents) grounded in live Danmarks Statistik tables."
         }
       ],
       "gaps": [

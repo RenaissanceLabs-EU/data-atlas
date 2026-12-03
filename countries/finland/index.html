@@ -39,7 +39,7 @@
 </div></div>
   <section class="gap-box">
   <h2>What’s missing in Finland</h2>
-  <ul><li>[Swedish] No large (&gt;20k pairs) native human-written Swedish preference / DPO alignment dataset under a permissive licence.</li><li>[Swedish] Limited native Swedish multi-turn tool-use and public-sector decision reasoning traces.</li><li>[Swedish] Few native Swedish domain benchmarks (law, municipal administration) that are not translated from English.</li><li>[Finnish] No large permissive native Finnish preference / DPO dataset.</li><li>[Finnish] Limited native Finnish multi-step reasoning and tool-use trajectories.</li></ul>
+  <ul><li>[Swedish] No large (&gt;20k pairs) native human-written Swedish preference / DPO alignment dataset under a permissive licence.</li><li>[Swedish] Limited native Swedish conversational speech datasets covering regional dialects under CC0/CC-BY.</li><li>[Swedish] Need for broader native Swedish domain benchmarks (law, finance, municipal casework).</li><li>[Finnish] No large permissive native Finnish preference / DPO dataset.</li><li>[Finnish] Limited native Finnish multi-step reasoning and tool-use trajectories.</li></ul>
   <a class="btn" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new" target="_blank" rel="noopener">Submit a dataset for Finland ↗</a>
 </section>
   <section style="margin:24px 0">
@@ -59,7 +59,7 @@
     </div>
     <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill active" data-f-dom="all" type="button">All domains</button><button class="pill" data-f-dom="code" type="button">#code</button><button class="pill" data-f-dom="culture" type="button">#culture</button><button class="pill" data-f-dom="education" type="button">#education</button><button class="pill" data-f-dom="legal" type="button">#legal</button><button class="pill" data-f-dom="math" type="button">#math</button><button class="pill" data-f-dom="medical" type="button">#medical</button><button class="pill" data-f-dom="news" type="button">#news</button><button class="pill" data-f-dom="public-sector" type="button">#public-sector</button><button class="pill" data-f-dom="science" type="button">#science</button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill active" data-f-dom="all" type="button">All domains</button><button class="pill" data-f-dom="code" type="button">#code</button><button class="pill" data-f-dom="culture" type="button">#culture</button><button class="pill" data-f-dom="education" type="button">#education</button><button class="pill" data-f-dom="legal" type="button">#legal</button><button class="pill" data-f-dom="math" type="button">#math</button><button class="pill" data-f-dom="medical" type="button">#medical</button><button class="pill" data-f-dom="news" type="button">#news</button><button class="pill" data-f-dom="office" type="button">#office</button><button class="pill" data-f-dom="public-sector" type="button">#public-sector</button><button class="pill" data-f-dom="science" type="button">#science</button></div>
 </div>
   <section class="stage-sec" id="stage-pretraining">
   <div class="stage-sec-head">
@@ -107,11 +107,25 @@
     <h2>SFT &amp; Chat</h2>
     <span class="sdot s-partial">Partial</span>
   </div>
-  <div class="ds-list"><div class="ds-row flagship" data-prov="translated" data-perm="1" data-flag="1" data-domains="education">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="public-sector,legal">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/liu-nlp/smol-smoltalk-swedish" target="_blank" rel="noopener">liu-nlp/smol-smoltalk-swedish</a>
-    <p class="ds-note">Swedish conversational instruction dataset published by Linköping University (LiU NLP).</p>
-    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span><span class="tag">#education</span></div>
+    <a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/swedish-public-decisions-v1" target="_blank" rel="noopener">RenaissanceLabsEU/swedish-public-decisions-v1</a>
+    <p class="ds-note">Native Swedish public-agency decisions dataset (alongside birgermoell/myndighetsbeslut, 12.5k decisions).</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#public-sector</span><span class="tag">#legal</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="education,culture">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2" target="_blank" rel="noopener">RenaissanceLabsEU/hemma-sv-sft-v0.2</a>
+    <p class="ds-note">Open CC BY 4.0 Swedish supervised fine-tuning dataset from Renaissance Labs.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#education</span><span class="tag">#culture</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row flagship" data-prov="synthetic" data-perm="1" data-flag="1" data-domains="culture,public-sector">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/birgermoell/swedish-personas" target="_blank" rel="noopener">birgermoell/swedish-personas</a>
+    <p class="ds-note">100k SCB-conditioned synthetic Swedish personas with work tasks in Nemotron-Personas format.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag ">synthetic</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#culture</span><span class="tag">#public-sector</span></div>
   </div>
   <div class="ds-nums"></div>
 </div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="education">
@@ -135,27 +149,20 @@
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
   </div>
   <div class="ds-nums">939.3k rows · 33.8k dl/mo · ♥ 288</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/aya_dataset" target="_blank" rel="noopener">CohereLabs/aya_dataset</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
-  </div>
-  <div class="ds-nums">205.6k rows · 27.7k dl/mo · ♥ 384</div>
-</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst2" target="_blank" rel="noopener">OpenAssistant/oasst2</a>
-    
-    <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span></div>
-  </div>
-  <div class="ds-nums">135.2k rows · 25.9k dl/mo · ♥ 315</div>
 </div></div>
 </section><section class="stage-sec" id="stage-preference">
   <div class="stage-sec-head">
     <h2>Preference &amp; DPO</h2>
     <span class="sdot s-partial">Partial</span>
   </div>
-  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="culture">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/birgermoell/oellm-dpo-metadataset" target="_blank" rel="noopener">birgermoell/oellm-dpo-metadataset</a>
+    <p class="ds-note">Apache-2.0 European multilingual DPO metadataset covering Swedish and OpenEuroLLM languages.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">apache-2.0</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="culture">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/liu-nlp/swedish-idioms" target="_blank" rel="noopener">liu-nlp/swedish-idioms</a>
     
@@ -190,13 +197,6 @@
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">16.6k rows · 285 dl/mo</div>
-</div><div class="ds-row " data-prov="translated" data-perm="0" data-flag="0" data-domains="">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/tasksource/oasst1_pairwise_rlhf_reward" target="_blank" rel="noopener">tasksource/oasst1_pairwise_rlhf_reward</a>
-    
-    <div class="tags"><span class="tag ">translated</span></div>
-  </div>
-  <div class="ds-nums">18.9k rows · 208 dl/mo · ♥ 65</div>
 </div></div>
 </section><section class="stage-sec" id="stage-reasoning">
   <div class="stage-sec-head">
@@ -208,6 +208,27 @@
     <a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/practice" target="_blank" rel="noopener">RenaissanceLabsEU/practice</a>
     <p class="ds-note">22 deterministic RL environments (2,376 tasks) spanning English and Swedish real-world workflows under MIT.</p>
     <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">mit</span><span class="tag">#public-sector</span><span class="tag">#code</span><span class="tag">#education</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="public-sector,code">
+  <div>
+    <a class="ds-title" href="https://github.com/BirgerMoell/svenska-rl" target="_blank" rel="noopener">BirgerMoell/svenska-rl</a>
+    <p class="ds-note">Agent-built Swedish verifiable RL environments with reproducible learning evidence.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">mit</span><span class="tag">#public-sector</span><span class="tag">#code</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="math">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/birgermoell/oellm-math-rlvr" target="_blank" rel="noopener">birgermoell/oellm-math-rlvr</a>
+    <p class="ds-note">1M-row Apache-2.0 multilingual math RLVR dataset covering Swedish and European languages.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">apache-2.0</span><span class="tag">#math</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="public-sector,office">
+  <div>
+    <a class="ds-title" href="https://github.com/BirgerMoell/european-rl" target="_blank" rel="noopener">BirgerMoell/european-rl</a>
+    <p class="ds-note">Verifiable RL environments for office, document, and agentic work across the 36 OpenEuroLLM languages including Swedish.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">mit</span><span class="tag">#public-sector</span><span class="tag">#office</span></div>
   </div>
   <div class="ds-nums"></div>
 </div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
@@ -224,27 +245,6 @@
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-4.0</span></div>
   </div>
   <div class="ds-nums">13.5k rows · 8.3k dl/mo · ♥ 12</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="math">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/danish-foundation-models/multilingual-gsm-symbolic" target="_blank" rel="noopener">danish-foundation-models/multilingual-gsm-symbolic</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><span class="tag">#math</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/danish-foundation-models/" target="_blank" rel="noopener">Danish Foundation Models ↗</a></div>
-  </div>
-  <div class="ds-nums">186.6k rows · 3.7k dl/mo · ♥ 4</div>
-</div><div class="ds-row " data-prov="synthetic" data-perm="1" data-flag="0" data-domains="">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/swedish-personas-v2" target="_blank" rel="noopener">RenaissanceLabsEU/swedish-personas-v2</a>
-    
-    <div class="tags"><span class="tag ">synthetic</span><span class="tag t-perm">cc-by-4.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/renaissance-labs/" target="_blank" rel="noopener">Renaissance Labs ↗</a></div>
-  </div>
-  <div class="ds-nums">346.8k rows · 20 dl/mo</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/include-base-44" target="_blank" rel="noopener">CohereLabs/include-base-44</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
-  </div>
-  <div class="ds-nums">24.7k rows · 15.0k dl/mo · ♥ 53</div>
 </div></div>
 </section><section class="stage-sec" id="stage-speech">
   <div class="stage-sec-head">
@@ -306,6 +306,13 @@
     <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">mit</span><span class="tag">#medical</span></div>
   </div>
   <div class="ds-nums"></div>
+</div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="culture,public-sector">
+  <div>
+    <a class="ds-title" href="https://github.com/BirgerMoell/svea-eval" target="_blank" rel="noopener">BirgerMoell/svea-eval</a>
+    <p class="ds-note">Swedish-first capability evaluation suite for local and API language models.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">mit</span><span class="tag">#culture</span><span class="tag">#public-sector</span></div>
+  </div>
+  <div class="ds-nums"></div>
 </div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="culture">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/TurkuNLP/turku_paraphrase_corpus" target="_blank" rel="noopener">TurkuNLP/turku_paraphrase_corpus</a>
@@ -334,13 +341,6 @@
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span><span class="tag">#culture</span></div>
   </div>
   <div class="ds-nums">601.7k rows · 66.6k dl/mo · ♥ 169</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="culture">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/occiglot/tokenizer-wiki-bench" target="_blank" rel="noopener">occiglot/tokenizer-wiki-bench</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><span class="tag">#culture</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/occiglot/" target="_blank" rel="noopener">Occiglot ↗</a></div>
-  </div>
-  <div class="ds-nums">84.4M rows · 14.2k dl/mo · ♥ 6</div>
 </div></div>
 </section>
 </div></main>
