@@ -29,7 +29,7 @@ def fmt_num(n):
     return str(n)
 
 
-def page_shell(title, desc, body, active="map", extra_scripts=""):
+def page_shell(title, desc, body, active="map", extra_scripts="", page_url="/", og_image="home.jpg"):
     nav_items = [
         ("/", "Atlas", "map"),
         ("/gaps/", "Data Gaps", "gaps"),
@@ -43,6 +43,9 @@ def page_shell(title, desc, body, active="map", extra_scripts=""):
         for href, label, key in nav_items
     )
     full_title = "Open Data Atlas · Renaissance Labs" if title == "Open Data Atlas" else f"{title} · Open Data Atlas"
+    og_file = og_image if os.path.exists(os.path.join(ROOT, "assets", "og", og_image)) else "home.jpg"
+    abs_url = f"https://data.renaissancelabs.eu{page_url}"
+    abs_og = f"https://data.renaissancelabs.eu/assets/og/{og_file}"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -50,6 +53,20 @@ def page_shell(title, desc, body, active="map", extra_scripts=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(desc)}">
+<link rel="icon" href="/assets/mark.png" type="image/png">
+<link rel="canonical" href="{esc(abs_url)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Data Atlas">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(abs_url)}">
+<meta property="og:image" content="{esc(abs_og)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(full_title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:image" content="{esc(abs_og)}">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -260,7 +277,7 @@ def build_language_page(lang, curated):
   {render_detail_filter_bar(present_domains)}
   {"".join(stage_secs)}
 </div>"""
-    return page_shell(f"{lang['name']} Open AI Data", summary, body, active="map", extra_scripts=DETAIL_FILTER_JS)
+    return page_shell(f"{lang['name']} Open AI Data", summary, body, active="map", extra_scripts=DETAIL_FILTER_JS, page_url=f"/languages/{code}/", og_image=f"lang-{code}.jpg")
 
 
 def build_country_page(country, curated):
@@ -354,7 +371,7 @@ def build_country_page(country, curated):
   {render_detail_filter_bar(present_domains)}
   {"".join(stage_secs)}
 </div>"""
-    return page_shell(f"{country['name']} Open AI Data", lede, body, active="map", extra_scripts=DETAIL_FILTER_JS)
+    return page_shell(f"{country['name']} Open AI Data", lede, body, active="map", extra_scripts=DETAIL_FILTER_JS, page_url=f"/countries/{country['slug']}/", og_image=f"country-{country['slug']}.jpg")
 
 
 def build_gaps_page():
@@ -397,7 +414,7 @@ def build_gaps_page():
     <tbody>{"".join(rows)}</tbody>
   </table>
 </div>"""
-    return page_shell("Global Open Data Gaps", "Where high-quality open AI training data is missing across languages and countries.", body, active="gaps")
+    return page_shell("Global Open Data Gaps", "Where high-quality open AI training data is missing across languages and countries.", body, active="gaps", page_url="/gaps/", og_image="gaps.jpg")
 
 
 def build_index():
@@ -499,7 +516,7 @@ def build_index():
     scripts = """<script src="/assets/vendor/d3.min.js"></script>
 <script src="/assets/vendor/topojson-client.min.js"></script>
 <script src="/app.js"></script>"""
-    return page_shell("Open Data Atlas", "World map of open AI training datasets and sovereign data gaps by country, language, and post-training stage.", body, active="map", extra_scripts=scripts)
+    return page_shell("Open Data Atlas", "World map of open AI training datasets and sovereign data gaps by country, language, and post-training stage.", body, active="map", extra_scripts=scripts, page_url="/", og_image="home.jpg")
 
 
 def main():

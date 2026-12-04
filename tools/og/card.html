@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>og card</title>
+<style>
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(/assets/fonts/fraunces-latin-opsz-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 100 900; src: url(/assets/fonts/fraunces-latin-ext-opsz-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF; }
+:root { --paper:#fdfaf3; --ink:#1c1a17; --soft:#625b52; --faint:#958c80; --rule:#e6dfd1; --gold:#9a7a48; --land:#efe6d2; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--paper); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1200px; height: 630px; background:
+  radial-gradient(540px 420px at 88% 8%, rgba(246,196,83,.26), transparent 70%),
+  radial-gradient(420px 360px at 4% 100%, rgba(45,106,79,.10), transparent 70%), var(--paper); }
+.frame { position: absolute; inset: 22px; border: 1px solid var(--rule); border-radius: 22px; }
+.left { position: absolute; left: 66px; top: 62px; width: 575px; bottom: 58px; display: flex; flex-direction: column; }
+.eyebrow { font-size: 16px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; line-height: 1.4; }
+h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; letter-spacing: -.02em; line-height: 1.04; font-size: 74px; margin-top: 14px; text-wrap: balance; }
+h1.m { font-size: 58px; }
+h1.s { font-size: 46px; }
+.tag { margin-top: 18px; font-size: 25px; line-height: 1.38; color: var(--soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.pill { font-size: 16px; font-weight: 600; padding: 7px 14px; border-radius: 9px; }
+.s-strong { background: #e6f2ec; color: #2d6a4f; border: 1px solid #b8decb; }
+.s-partial { background: #fbf1df; color: #8c5a12; border: 1px solid #ead2a4; }
+.s-missing { background: #fae8e4; color: #b84a39; border: 1px solid #ecc6be; }
+.stats { display: flex; gap: 36px; margin-top: 28px; }
+.stats b { display: block; font: 400 50px/1 'Fraunces', Georgia, serif; }
+.stats span { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
+.foot { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 19px; color: var(--soft); white-space: nowrap; }
+.foot img { width: 32px; height: 32px; }
+.foot b { color: var(--ink); font-weight: 600; }
+.foot .dom { margin-left: auto; color: var(--faint); }
+.map { position: absolute; right: 56px; top: 96px; width: 470px; height: 438px; border: 1px solid var(--rule); border-radius: 24px; overflow: hidden; background: radial-gradient(80% 80% at 50% 45%, #fffdf8, #f4ede0); box-shadow: 0 24px 64px rgba(60,44,18,.13); }
+.map.wide { top: 140px; width: 495px; height: 340px; }
+.map svg { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="card" id="card"><div class="frame"></div>
+  <div class="left" id="left"></div>
+</div>
+<script src="/assets/vendor/d3.min.js"></script>
+<script src="/assets/vendor/topojson-client.min.js"></script>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  function h(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function el(tag, a, p) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); if (p) p.appendChild(n); return n; }
+  function colorForScore(s) { return s >= 5 ? '#2d6a4f' : s >= 3.5 ? '#529471' : s >= 2 ? '#c9963b' : s >= 0.5 ? '#d9825b' : '#d8c8b6'; }
+  function colorForStatus(st) { return st === 'strong' ? '#2d6a4f' : st === 'partial' ? '#c9963b' : '#d97562'; }
+
+  var q = new URLSearchParams(location.search);
+  var kind = q.get('kind') || 'home'; // home | gaps | country | lang
+  var id = q.get('id') || '';
+
+  Promise.all([
+    fetch('/data/atlas.json').then(function (r) { return r.json(); }),
+    fetch('/assets/vendor/countries-110m.json').then(function (r) { return r.json(); })
+  ]).then(function (res) {
+    var atlas = res[0], world = res[1];
+    var STAGES = atlas.taxonomy.stages;
+    var features = topojson.feature(world, world.objects.countries).features;
+    var left = document.getElementById('left'), card = document.getElementById('card');
+    var isWide = (kind === 'home' || kind === 'gaps' || kind === 'lang');
+    var mapBox = h('div', 'map ' + (isWide ? 'wide' : '')); card.appendChild(mapBox);
+    var W = isWide ? 495 : 470, H = isWide ? 340 : 438;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H }, mapBox);
+
+    if (kind === 'home' || kind === 'gaps') {
+      var proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' });
+      var path = d3.geoPath(proj);
+      features.forEach(function (f) {
+        var cid = f.id != null ? String(f.id).padStart(3, '0') : null;
+        var c = cid ? atlas.countries[cid] : null;
+        var fill = '#ece4d3';
+        if (c && c.primary_languages.length) {
+          fill = kind === 'gaps' ? colorForStatus(c.stages.preference) : colorForScore(c.readiness);
+        }
+        el('path', { d: path(f), fill: fill, stroke: '#fdfaf3', 'stroke-width': 0.55 }, svg);
+      });
+
+      if (kind === 'home') {
+        left.appendChild(h('div', 'eyebrow', 'Open Data Atlas'));
+        left.appendChild(h('h1', 'm', 'The world’s open AI data—and what is missing.'));
+        left.appendChild(h('p', 'tag', 'Sovereign open training datasets by country, language, and post-training stage.'));
+        var mapped = Object.values(atlas.countries).filter(function (c) { return c.primary_languages.length > 0; }).length;
+        var st = h('div', 'stats');
+        [[mapped, 'countries'], [Object.keys(atlas.languages).length, 'languages'], ['6', 'stages']].forEach(function (x) {
+          var d = h('div'); d.appendChild(h('b', null, String(x[0]))); d.appendChild(h('span', null, x[1])); st.appendChild(d);
+        });
+        left.appendChild(st);
+      } else {
+        left.appendChild(h('div', 'eyebrow', 'Global Sovereign Data Gaps'));
+        left.appendChild(h('h1', 'm', 'Where open AI data is missing.'));
+        left.appendChild(h('p', 'tag', 'Most of the world’s languages still lack native Preference/DPO and Reasoning datasets.'));
+        var st = h('div', 'stats');
+        var langs = Object.values(atlas.languages);
+        var prefMiss = langs.filter(function (l) { return l.stages.preference.status === 'missing'; }).length;
+        var reasMiss = langs.filter(function (l) { return l.stages.reasoning.status === 'missing'; }).length;
+        [[prefMiss + '/' + langs.length, 'missing DPO'], [reasMiss + '/' + langs.length, 'missing Reasoning']].forEach(function (x) {
+          var d = h('div'); d.appendChild(h('b', null, String(x[0]))); d.appendChild(h('span', null, x[1])); st.appendChild(d);
+        });
+        left.appendChild(st);
+      }
+    } else if (kind === 'country') {
+      var c = Object.values(atlas.countries).find(function (x) { return x.slug === id; });
+      var feat = c ? features.find(function (f) { return f.id != null && String(f.id).padStart(3, '0') === c.iso_num; }) : null;
+      var proj = feat
+        ? d3.geoNaturalEarth1().fitExtent([[68, 68], [W - 68, H - 68]], feat)
+        : d3.geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' });
+      var path = d3.geoPath(proj);
+      features.forEach(function (f) {
+        var isTarget = feat && f === feat;
+        el('path', {
+          d: path(f),
+          fill: isTarget ? colorForScore(c.readiness) : '#ece4d3',
+          stroke: isTarget ? '#1c1a17' : '#fdfaf3',
+          'stroke-width': isTarget ? 1.8 : 0.7
+        }, svg);
+      });
+      var lnames = c.primary_languages.map(function (lc) { return atlas.languages[lc] ? atlas.languages[lc].name : lc; }).slice(0, 3).join(' · ');
+      left.appendChild(h('div', 'eyebrow', 'Country Readiness · ' + c.readiness + ' / 6 stages'));
+      var n = c.name.length;
+      left.appendChild(h('h1', n > 20 ? 's' : n > 12 ? 'm' : '', c.name));
+      left.appendChild(h('p', 'tag', (lnames ? lnames + ' · ' : '') + (c.labs.length ? c.labs.length + ' open AI labs in Atlas' : 'Sovereign open AI datasets & gaps')));
+      var pills = h('div', 'pills');
+      STAGES.forEach(function (s) {
+        pills.appendChild(h('span', 'pill s-' + c.stages[s.id], s.short));
+      });
+      left.appendChild(pills);
+    } else if (kind === 'lang') {
+      var l = atlas.languages[id];
+      var cset = new Set(l ? l.countries : []);
+      var proj = d3.geoNaturalEarth1().fitExtent([[8, 8], [W - 8, H - 8]], { type: 'Sphere' });
+      var path = d3.geoPath(proj);
+      features.forEach(function (f) {
+        var cid = f.id != null ? String(f.id).padStart(3, '0') : null;
+        var hit = cid && cset.has(cid);
+        el('path', {
+          d: path(f),
+          fill: hit ? colorForScore(l.readiness) : '#ece4d3',
+          stroke: '#fdfaf3',
+          'stroke-width': 0.55
+        }, svg);
+      });
+      left.appendChild(h('div', 'eyebrow', 'Language · ISO ' + l.code.toUpperCase() + ' · ~' + l.speakers_m + 'M speakers · ' + l.readiness + ' / 6'));
+      var n = l.name.length;
+      left.appendChild(h('h1', n > 18 ? 's' : n > 12 ? 'm' : '', l.name));
+      left.appendChild(h('p', 'tag', l.native_name + ' · ' + l.total_datasets.toLocaleString() + ' indexed Hugging Face datasets across ' + l.countries.length + ' countries.'));
+      var pills = h('div', 'pills');
+      STAGES.forEach(function (s) {
+        pills.appendChild(h('span', 'pill s-' + l.stages[s.id].status, s.short));
+      });
+      left.appendChild(pills);
+    }
+
+    var foot = h('div', 'foot');
+    var m = new Image(); m.src = '/assets/mark.png'; foot.appendChild(m);
+    var b = h('span'); b.innerHTML = '<b>Open Data Atlas</b> · Renaissance Labs'; foot.appendChild(b);
+    foot.appendChild(h('span', 'dom', 'data.renaissancelabs.eu'));
+    left.appendChild(foot);
+    document.title = 'ready';
+  });
+})();
+</script>
+</body>
+</html>
