@@ -24,7 +24,7 @@
 <body>
 <header class="bar">
   <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
-  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" class="" target="_blank" rel="noopener">Suggest Dataset ↗</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="/quality/" class="">Quality Rubric</a><a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" class="" target="_blank" rel="noopener">Suggest Dataset ↗</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
 </header>
 <main><div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Languages / Finnish</div>
@@ -76,6 +76,8 @@
       <button class="pill" data-f-prov="translated" type="button">Translated</button>
       <button class="pill" id="f-perm" type="button">Permissive licence</button>
       <button class="pill" id="f-flag" type="button">Curated flagship</button>
+      <button class="pill" id="f-highq" type="button">Quality ≥ 80</button>
+      <button class="pill" id="f-audited" type="button">Audited / Rubric</button>
     </div>
     <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
   </div>
@@ -90,45 +92,93 @@
     </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Large-scale web, news, books, parliamentary, and domain text corpora for base model pretraining and continual pretraining.</p>
-  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/allenai/c4" target="_blank" rel="noopener">allenai/c4</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/allenai/c4" target="_blank" rel="noopener">allenai/c4</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 90</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=allenai%2Fc4&amp;title=%5BQuality%5D+allenai%2Fc4" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
   </div>
   <div class="ds-nums">1837.7M rows · 774.1k dl/mo · ♥ 705</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="78" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/wikimedia/wikipedia" target="_blank" rel="noopener">wikimedia/wikipedia</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/wikimedia/wikipedia" target="_blank" rel="noopener">wikimedia/wikipedia</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">78/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (78/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 76</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=wikimedia%2Fwikipedia&amp;title=%5BQuality%5D+wikimedia%2Fwikipedia" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-3.0</span></div>
   </div>
   <div class="ds-nums">61.6M rows · 343.8k dl/mo · ♥ 1826</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="82" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2" target="_blank" rel="noopener">HuggingFaceFW/fineweb-2</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-2" target="_blank" rel="noopener">HuggingFaceFW/fineweb-2</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; odc-by; automated metadata baseline (sample audit pending)." style="text-decoration:none">82/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; odc-by; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (82/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 72</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=HuggingFaceFW%2Ffineweb-2&amp;title=%5BQuality%5D+HuggingFaceFW%2Ffineweb-2" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span></div>
   </div>
   <div class="ds-nums">227.9k dl/mo · ♥ 1019</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/finepdfs" target="_blank" rel="noopener">HuggingFaceFW/finepdfs</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/HuggingFaceFW/finepdfs" target="_blank" rel="noopener">HuggingFaceFW/finepdfs</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; odc-by; automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; odc-by; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=HuggingFaceFW%2Ffinepdfs&amp;title=%5BQuality%5D+HuggingFaceFW%2Ffinepdfs" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span></div>
   </div>
   <div class="ds-nums">476.2M rows · 83.6k dl/mo · ♥ 963</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="82" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/HPLT/HPLT2.0_cleaned" target="_blank" rel="noopener">HPLT/HPLT2.0_cleaned</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/HPLT/HPLT2.0_cleaned" target="_blank" rel="noopener">HPLT/HPLT2.0_cleaned</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; cc0-1.0; linked lab (HPLT); automated metadata baseline (sample audit pending)." style="text-decoration:none">82/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc0-1.0; linked lab (HPLT); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (82/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 78</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=HPLT%2FHPLT2.0_cleaned&amp;title=%5BQuality%5D+HPLT%2FHPLT2.0_cleaned" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc0-1.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/hplt/" target="_blank" rel="noopener">HPLT ↗</a></div>
   </div>
   <div class="ds-nums">111.8k dl/mo · ♥ 55</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="news">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="79" data-qtier="baseline" data-domains="news">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/legacy-datasets/wikipedia" target="_blank" rel="noopener">legacy-datasets/wikipedia</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/legacy-datasets/wikipedia" target="_blank" rel="noopener">legacy-datasets/wikipedia</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">79/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (79/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 76</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=legacy-datasets%2Fwikipedia&amp;title=%5BQuality%5D+legacy-datasets%2Fwikipedia" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-3.0</span><span class="tag">#news</span></div>
   </div>
   <div class="ds-nums">13.5M rows · 39.5k dl/mo · ♥ 688</div>
@@ -142,52 +192,108 @@
     </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Instruction-following, multi-turn conversation, and question-answering datasets for supervised fine-tuning.</p>
-  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="education">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-qscore="93" data-qtier="audited" data-domains="education">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/LumiOpen/instruction-collection-fin" target="_blank" rel="noopener">LumiOpen/instruction-collection-fin</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/LumiOpen/instruction-collection-fin" target="_blank" rel="noopener">LumiOpen/instruction-collection-fin</a>
+      <a class="q-badge q-a" href="/quality/" title="Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Intact Finnish diacritics (3.8%)." style="text-decoration:none">93/100 · A <span class="q-tier">★ Audited</span></a>
+    </div>
     <p class="ds-note">Apache-2.0 Finnish instruction dataset curated by the LUMI Open / TurkuNLP ecosystem.</p>
+    <p class="q-reason"><b>Quality:</b> Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Intact Finnish diacritics (3.8%).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (93/100 · ★ Audited) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 92</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 96</span><span class="q-dim"><b>Hygiene</b> 98</span><span class="q-dim"><b>Value</b> 92</span><span class="q-dim"><b>Verification</b> 72</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=LumiOpen%2Finstruction-collection-fin&amp;title=%5BQuality%5D+LumiOpen%2Finstruction-collection-fin" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">apache-2.0</span><span class="tag">#education</span></div>
   </div>
   <div class="ds-nums"></div>
-</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="72" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst1" target="_blank" rel="noopener">OpenAssistant/oasst1</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst1" target="_blank" rel="noopener">OpenAssistant/oasst1</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">72/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (72/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 80</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=OpenAssistant%2Foasst1&amp;title=%5BQuality%5D+OpenAssistant%2Foasst1" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">88.8k rows · 54.3k dl/mo · ♥ 1634</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/allenai/tulu-3-sft-mixture" target="_blank" rel="noopener">allenai/tulu-3-sft-mixture</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/allenai/tulu-3-sft-mixture" target="_blank" rel="noopener">allenai/tulu-3-sft-mixture</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 90</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=allenai%2Ftulu-3-sft-mixture&amp;title=%5BQuality%5D+allenai%2Ftulu-3-sft-mixture" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
   </div>
   <div class="ds-nums">939.3k rows · 33.8k dl/mo · ♥ 288</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="science">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/aya_dataset" target="_blank" rel="noopener">CohereLabs/aya_dataset</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/aya_dataset" target="_blank" rel="noopener">CohereLabs/aya_dataset</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; apache-2.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; apache-2.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=CohereLabs%2Faya_dataset&amp;title=%5BQuality%5D+CohereLabs%2Faya_dataset" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
   </div>
   <div class="ds-nums">205.6k rows · 27.7k dl/mo · ♥ 384</div>
-</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-qscore="71" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/mlfoundations/dcvlm-baseline-200b" target="_blank" rel="noopener">mlfoundations/dcvlm-baseline-200b</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/mlfoundations/dcvlm-baseline-200b" target="_blank" rel="noopener">mlfoundations/dcvlm-baseline-200b</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; other; automated metadata baseline (sample audit pending)." style="text-decoration:none">71/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; other; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (71/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 44</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 74</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=mlfoundations%2Fdcvlm-baseline-200b&amp;title=%5BQuality%5D+mlfoundations%2Fdcvlm-baseline-200b" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag ">other</span></div>
   </div>
   <div class="ds-nums">10.0k rows · 96.7k dl/mo · ♥ 9</div>
-</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="73" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst2" target="_blank" rel="noopener">OpenAssistant/oasst2</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/OpenAssistant/oasst2" target="_blank" rel="noopener">OpenAssistant/oasst2</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">73/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (73/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=OpenAssistant%2Foasst2&amp;title=%5BQuality%5D+OpenAssistant%2Foasst2" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">135.2k rows · 25.9k dl/mo · ♥ 315</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT" target="_blank" rel="noopener">allenai/Dolci-Instruct-SFT</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/allenai/Dolci-Instruct-SFT" target="_blank" rel="noopener">allenai/Dolci-Instruct-SFT</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 87</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=allenai%2FDolci-Instruct-SFT&amp;title=%5BQuality%5D+allenai%2FDolci-Instruct-SFT" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">odc-by</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ai2/" target="_blank" rel="noopener">Allen Institute for AI ↗</a></div>
   </div>
   <div class="ds-nums">2.2M rows · 9.1k dl/mo · ♥ 67</div>
@@ -201,45 +307,93 @@
     </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Human preference pairs (chosen/rejected), rankings, and reward-modeling data for alignment and DPO.</p>
-  <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="71" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/jonasaise/dpo-finnish-interpreted" target="_blank" rel="noopener">jonasaise/dpo-finnish-interpreted</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/jonasaise/dpo-finnish-interpreted" target="_blank" rel="noopener">jonasaise/dpo-finnish-interpreted</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); mit; automated metadata baseline (sample audit pending)." style="text-decoration:none">71/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); mit; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (71/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 68</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=jonasaise%2Fdpo-finnish-interpreted&amp;title=%5BQuality%5D+jonasaise%2Fdpo-finnish-interpreted" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">16.6k rows · 285 dl/mo</div>
-</div><div class="ds-row " data-prov="translated" data-perm="0" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="translated" data-perm="0" data-flag="0" data-qscore="61" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/tasksource/oasst1_pairwise_rlhf_reward" target="_blank" rel="noopener">tasksource/oasst1_pairwise_rlhf_reward</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/tasksource/oasst1_pairwise_rlhf_reward" target="_blank" rel="noopener">tasksource/oasst1_pairwise_rlhf_reward</a>
+      <a class="q-badge q-d" href="/quality/" title="Translated (−native provenance); unspecified licence; automated metadata baseline (sample audit pending)." style="text-decoration:none">61/100 · D <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); unspecified licence; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (61/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 44</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 74</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=tasksource%2Foasst1_pairwise_rlhf_reward&amp;title=%5BQuality%5D+tasksource%2Foasst1_pairwise_rlhf_reward" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span></div>
   </div>
   <div class="ds-nums">18.9k rows · 208 dl/mo · ♥ 65</div>
-</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="71" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/Finnish-NLP/ultrafeedback_deepl_sft_dpo_filtered" target="_blank" rel="noopener">Finnish-NLP/ultrafeedback_deepl_sft_dpo_filtered</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/Finnish-NLP/ultrafeedback_deepl_sft_dpo_filtered" target="_blank" rel="noopener">Finnish-NLP/ultrafeedback_deepl_sft_dpo_filtered</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); mit; automated metadata baseline (sample audit pending)." style="text-decoration:none">71/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); mit; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (71/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 64</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=Finnish-NLP%2Fultrafeedback_deepl_sft_dpo_filtered&amp;title=%5BQuality%5D+Finnish-NLP%2Fultrafeedback_deepl_sft_dpo_filtered" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">12.7k rows · 16 dl/mo · ♥ 1</div>
-</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="70" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/LumiOpen/lingsoft-pemt-evals" target="_blank" rel="noopener">LumiOpen/lingsoft-pemt-evals</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/LumiOpen/lingsoft-pemt-evals" target="_blank" rel="noopener">LumiOpen/lingsoft-pemt-evals</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">70/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (70/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 92</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 68</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=LumiOpen%2Flingsoft-pemt-evals&amp;title=%5BQuality%5D+LumiOpen%2Flingsoft-pemt-evals" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">14.7k rows · 207 dl/mo</div>
-</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="72" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/haoranxu/X-ALMA-Preference" target="_blank" rel="noopener">haoranxu/X-ALMA-Preference</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/haoranxu/X-ALMA-Preference" target="_blank" rel="noopener">haoranxu/X-ALMA-Preference</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); mit; automated metadata baseline (sample audit pending)." style="text-decoration:none">72/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); mit; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (72/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 72</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=haoranxu%2FX-ALMA-Preference&amp;title=%5BQuality%5D+haoranxu%2FX-ALMA-Preference" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">mit</span></div>
   </div>
   <div class="ds-nums">771.8k rows · 955 dl/mo · ♥ 6</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="82" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/openeurollm/prelude-reward-modeling" target="_blank" rel="noopener">openeurollm/prelude-reward-modeling</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/openeurollm/prelude-reward-modeling" target="_blank" rel="noopener">openeurollm/prelude-reward-modeling</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; apache-2.0; linked lab (OpenEuroLLM); automated metadata baseline (sample audit pending)." style="text-decoration:none">82/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; apache-2.0; linked lab (OpenEuroLLM); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (82/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 78</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=openeurollm%2Fprelude-reward-modeling&amp;title=%5BQuality%5D+openeurollm%2Fprelude-reward-modeling" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/openeurollm/" target="_blank" rel="noopener">OpenEuroLLM ↗</a></div>
   </div>
   <div class="ds-nums">255.9k rows · 153 dl/mo</div>
@@ -253,45 +407,93 @@
     </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Chain-of-thought reasoning traces, math/code verifiable tasks, tool-use dialogues, and agent trajectories.</p>
-  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
+  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="science">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/include-base-44" target="_blank" rel="noopener">CohereLabs/include-base-44</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/include-base-44" target="_blank" rel="noopener">CohereLabs/include-base-44</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; apache-2.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; apache-2.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 80</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=CohereLabs%2Finclude-base-44&amp;title=%5BQuality%5D+CohereLabs%2Finclude-base-44" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
   </div>
   <div class="ds-nums">24.7k rows · 15.0k dl/mo · ♥ 53</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="78" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noopener">mrlbenchmarks/global-piqa-nonparallel</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-nonparallel" target="_blank" rel="noopener">mrlbenchmarks/global-piqa-nonparallel</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">78/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (78/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 76</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 77</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=mrlbenchmarks%2Fglobal-piqa-nonparallel&amp;title=%5BQuality%5D+mrlbenchmarks%2Fglobal-piqa-nonparallel" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-4.0</span></div>
   </div>
   <div class="ds-nums">13.5k rows · 18.3k dl/mo · ♥ 43</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="77" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-parallel" target="_blank" rel="noopener">mrlbenchmarks/global-piqa-parallel</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/mrlbenchmarks/global-piqa-parallel" target="_blank" rel="noopener">mrlbenchmarks/global-piqa-parallel</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">77/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (77/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 76</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 74</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=mrlbenchmarks%2Fglobal-piqa-parallel&amp;title=%5BQuality%5D+mrlbenchmarks%2Fglobal-piqa-parallel" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-4.0</span></div>
   </div>
   <div class="ds-nums">13.5k rows · 8.3k dl/mo · ♥ 12</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="math">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="math">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/danish-foundation-models/multilingual-gsm-symbolic" target="_blank" rel="noopener">danish-foundation-models/multilingual-gsm-symbolic</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/danish-foundation-models/multilingual-gsm-symbolic" target="_blank" rel="noopener">danish-foundation-models/multilingual-gsm-symbolic</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; mit; linked lab (Danish Foundation Models); automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; mit; linked lab (Danish Foundation Models); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 81</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=danish-foundation-models%2Fmultilingual-gsm-symbolic&amp;title=%5BQuality%5D+danish-foundation-models%2Fmultilingual-gsm-symbolic" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><span class="tag">#math</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/danish-foundation-models/" target="_blank" rel="noopener">Danish Foundation Models ↗</a></div>
   </div>
   <div class="ds-nums">186.6k rows · 3.7k dl/mo · ♥ 4</div>
-</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="math">
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="71" data-qtier="baseline" data-domains="math">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/ellamind/gsm8k-platinum-multilingual" target="_blank" rel="noopener">ellamind/gsm8k-platinum-multilingual</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/ellamind/gsm8k-platinum-multilingual" target="_blank" rel="noopener">ellamind/gsm8k-platinum-multilingual</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); cc-by-4.0; linked lab (ellamind); automated metadata baseline (sample audit pending)." style="text-decoration:none">71/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); cc-by-4.0; linked lab (ellamind); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (71/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 92</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 73</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=ellamind%2Fgsm8k-platinum-multilingual&amp;title=%5BQuality%5D+ellamind%2Fgsm8k-platinum-multilingual" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#math</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ellamind/" target="_blank" rel="noopener">ellamind ↗</a></div>
   </div>
   <div class="ds-nums">3.6k rows · 2.6k dl/mo · ♥ 1</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="82" data-qtier="baseline" data-domains="science">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/include-lite-44" target="_blank" rel="noopener">CohereLabs/include-lite-44</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/CohereLabs/include-lite-44" target="_blank" rel="noopener">CohereLabs/include-lite-44</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; apache-2.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">82/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; apache-2.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (82/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 74</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=CohereLabs%2Finclude-lite-44&amp;title=%5BQuality%5D+CohereLabs%2Finclude-lite-44" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
   </div>
   <div class="ds-nums">11.0k rows · 1.1k dl/mo · ♥ 17</div>
@@ -305,45 +507,93 @@
     </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Transcribed speech, ASR, TTS, and conversational audio corpora.</p>
-  <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-qscore="72" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/google/fleurs" target="_blank" rel="noopener">google/fleurs</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/google/fleurs" target="_blank" rel="noopener">google/fleurs</a>
+      <a class="q-badge q-c" href="/quality/" title="Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">72/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (72/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 55</span><span class="q-dim"><b>License</b> 92</span><span class="q-dim"><b>Linguistic</b> 62</span><span class="q-dim"><b>Hygiene</b> 72</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=google%2Ffleurs&amp;title=%5BQuality%5D+google%2Ffleurs" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">768.1k rows · 236.3k dl/mo · ♥ 543</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="legal,public-sector">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="legal,public-sector">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/facebook/voxpopuli" target="_blank" rel="noopener">facebook/voxpopuli</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/facebook/voxpopuli" target="_blank" rel="noopener">facebook/voxpopuli</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; cc0-1.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc0-1.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=facebook%2Fvoxpopuli&amp;title=%5BQuality%5D+facebook%2Fvoxpopuli" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc0-1.0</span><span class="tag">#legal</span><span class="tag">#public-sector</span></div>
   </div>
   <div class="ds-nums">1.3M rows · 41.5k dl/mo · ♥ 185</div>
-</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-qscore="72" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/disco-eth/EuroSpeech" target="_blank" rel="noopener">disco-eth/EuroSpeech</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/disco-eth/EuroSpeech" target="_blank" rel="noopener">disco-eth/EuroSpeech</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; other; automated metadata baseline (sample audit pending)." style="text-decoration:none">72/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; other; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (72/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 44</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=disco-eth%2FEuroSpeech&amp;title=%5BQuality%5D+disco-eth%2FEuroSpeech" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag ">other</span></div>
   </div>
   <div class="ds-nums">12.3M rows · 75.3k dl/mo · ♥ 107</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="80" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/fsicoli/common_voice_15_0" target="_blank" rel="noopener">fsicoli/common_voice_15_0</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/fsicoli/common_voice_15_0" target="_blank" rel="noopener">fsicoli/common_voice_15_0</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; cc; automated metadata baseline (sample audit pending)." style="text-decoration:none">80/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (80/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 92</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 66</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=fsicoli%2Fcommon_voice_15_0&amp;title=%5BQuality%5D+fsicoli%2Fcommon_voice_15_0" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc</span></div>
   </div>
   <div class="ds-nums">35.4k dl/mo · ♥ 6</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="81" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/fsicoli/common_voice_22_0" target="_blank" rel="noopener">fsicoli/common_voice_22_0</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/fsicoli/common_voice_22_0" target="_blank" rel="noopener">fsicoli/common_voice_22_0</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; cc0-1.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">81/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc0-1.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (81/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 69</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=fsicoli%2Fcommon_voice_22_0&amp;title=%5BQuality%5D+fsicoli%2Fcommon_voice_22_0" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc0-1.0</span></div>
   </div>
   <div class="ds-nums">33.1k dl/mo · ♥ 21</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="81" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/FBK-MT/mosel" target="_blank" rel="noopener">FBK-MT/mosel</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/FBK-MT/mosel" target="_blank" rel="noopener">FBK-MT/mosel</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; cc-by-4.0; linked lab (FBK Machine Translation Unit); automated metadata baseline (sample audit pending)." style="text-decoration:none">81/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc-by-4.0; linked lab (FBK Machine Translation Unit); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (81/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 92</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 75</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=FBK-MT%2Fmosel&amp;title=%5BQuality%5D+FBK-MT%2Fmosel" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-4.0</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/fbk-machine-translation-unit/" target="_blank" rel="noopener">FBK Machine Translation Unit ↗</a></div>
   </div>
   <div class="ds-nums">7.5k dl/mo · ♥ 94</div>
@@ -357,59 +607,123 @@
     </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Benchmarks, multiple-choice exams, and diagnostic test suites measuring native linguistic and cultural competence.</p>
-  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="culture">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-qscore="86" data-qtier="rubric" data-domains="culture">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/TurkuNLP/turku_paraphrase_corpus" target="_blank" rel="noopener">TurkuNLP/turku_paraphrase_corpus</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/TurkuNLP/turku_paraphrase_corpus" target="_blank" rel="noopener">TurkuNLP/turku_paraphrase_corpus</a>
+      <a class="q-badge q-b" href="/quality/" title="Native human-written; cc-by-sa-4.0; expert rubric verified." style="text-decoration:none">86/100 · B <span class="q-tier">✓ Rubric</span></a>
+    </div>
     <p class="ds-note">Human-annotated Finnish paraphrase corpus from TurkuNLP.</p>
+    <p class="q-reason"><b>Quality:</b> Native human-written; cc-by-sa-4.0; expert rubric verified.</p>
+    <details class="q-details">
+      <summary>Quality breakdown (86/100 · ✓ Rubric) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 98</span><span class="q-dim"><b>License</b> 76</span><span class="q-dim"><b>Linguistic</b> 88</span><span class="q-dim"><b>Hygiene</b> 86</span><span class="q-dim"><b>Value</b> 96</span><span class="q-dim"><b>Verification</b> 64</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=TurkuNLP%2Fturku_paraphrase_corpus&amp;title=%5BQuality%5D+TurkuNLP%2Fturku_paraphrase_corpus" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">cc-by-sa-4.0</span><span class="tag">#culture</span></div>
   </div>
   <div class="ds-nums"></div>
-</div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="news">
+</div><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-qscore="91" data-qtier="rubric" data-domains="news">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/mpsilfve/finer" target="_blank" rel="noopener">mpsilfve/finer</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/mpsilfve/finer" target="_blank" rel="noopener">mpsilfve/finer</a>
+      <a class="q-badge q-a" href="/quality/" title="Native human-written; mit; expert rubric verified." style="text-decoration:none">91/100 · A <span class="q-tier">✓ Rubric</span></a>
+    </div>
     <p class="ds-note">Open MIT-licensed Finnish named entity recognition benchmark.</p>
+    <p class="q-reason"><b>Quality:</b> Native human-written; mit; expert rubric verified.</p>
+    <details class="q-details">
+      <summary>Quality breakdown (91/100 · ✓ Rubric) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 98</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 88</span><span class="q-dim"><b>Hygiene</b> 86</span><span class="q-dim"><b>Value</b> 96</span><span class="q-dim"><b>Verification</b> 64</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=mpsilfve%2Ffiner&amp;title=%5BQuality%5D+mpsilfve%2Ffiner" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">mit</span><span class="tag">#news</span></div>
   </div>
   <div class="ds-nums"></div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="82" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/miracl/miracl-corpus" target="_blank" rel="noopener">miracl/miracl-corpus</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/miracl/miracl-corpus" target="_blank" rel="noopener">miracl/miracl-corpus</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; apache-2.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">82/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; apache-2.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (82/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 72</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=miracl%2Fmiracl-corpus&amp;title=%5BQuality%5D+miracl%2Fmiracl-corpus" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
   </div>
   <div class="ds-nums">66.2k dl/mo · ♥ 58</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="science">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="82" data-qtier="baseline" data-domains="science">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/miracl/miracl" target="_blank" rel="noopener">miracl/miracl</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/miracl/miracl" target="_blank" rel="noopener">miracl/miracl</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; apache-2.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">82/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; apache-2.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (82/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 72</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=miracl%2Fmiracl&amp;title=%5BQuality%5D+miracl%2Fmiracl" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span><span class="tag">#science</span></div>
   </div>
   <div class="ds-nums">50.6k dl/mo · ♥ 87</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="78" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/facebook/belebele" target="_blank" rel="noopener">facebook/belebele</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/facebook/belebele" target="_blank" rel="noopener">facebook/belebele</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending)." style="text-decoration:none">78/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (78/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 76</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=facebook%2Fbelebele&amp;title=%5BQuality%5D+facebook%2Fbelebele" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-4.0</span></div>
   </div>
   <div class="ds-nums">109.8k rows · 55.0k dl/mo · ♥ 146</div>
-</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-qscore="70" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/mlfoundations/dcvlm_pool_large" target="_blank" rel="noopener">mlfoundations/dcvlm_pool_large</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/mlfoundations/dcvlm_pool_large" target="_blank" rel="noopener">mlfoundations/dcvlm_pool_large</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; other; automated metadata baseline (sample audit pending)." style="text-decoration:none">70/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; other; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (70/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 44</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 66</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=mlfoundations%2Fdcvlm_pool_large&amp;title=%5BQuality%5D+mlfoundations%2Fdcvlm_pool_large" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag ">other</span></div>
   </div>
   <div class="ds-nums">125.9k dl/mo · ♥ 3</div>
-</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-domains="">
+</div><div class="ds-row " data-prov="native" data-perm="0" data-flag="0" data-qscore="70" data-qtier="baseline" data-domains="">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/mlfoundations/dcvlm_pool_medium" target="_blank" rel="noopener">mlfoundations/dcvlm_pool_medium</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/mlfoundations/dcvlm_pool_medium" target="_blank" rel="noopener">mlfoundations/dcvlm_pool_medium</a>
+      <a class="q-badge q-c" href="/quality/" title="Native metadata; other; automated metadata baseline (sample audit pending)." style="text-decoration:none">70/100 · C <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; other; automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (70/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 44</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 78</span><span class="q-dim"><b>Verification</b> 66</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=mlfoundations%2Fdcvlm_pool_medium&amp;title=%5BQuality%5D+mlfoundations%2Fdcvlm_pool_medium" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag ">other</span></div>
   </div>
   <div class="ds-nums">57.4k dl/mo</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="culture">
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-qscore="83" data-qtier="baseline" data-domains="culture">
   <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/occiglot/tokenizer-wiki-bench" target="_blank" rel="noopener">occiglot/tokenizer-wiki-bench</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="https://huggingface.co/datasets/occiglot/tokenizer-wiki-bench" target="_blank" rel="noopener">occiglot/tokenizer-wiki-bench</a>
+      <a class="q-badge q-b" href="/quality/" title="Native metadata; mit; linked lab (Occiglot); automated metadata baseline (sample audit pending)." style="text-decoration:none">83/100 · B <span class="q-tier">· Baseline</span></a>
+    </div>
     
+    <p class="q-reason"><b>Quality:</b> Native metadata; mit; linked lab (Occiglot); automated metadata baseline (sample audit pending).</p>
+    <details class="q-details">
+      <summary>Quality breakdown (83/100 · · Baseline) ▾</summary>
+      <div class="q-dims"><span class="q-dim"><b>Provenance</b> 80</span><span class="q-dim"><b>License</b> 98</span><span class="q-dim"><b>Linguistic</b> 78</span><span class="q-dim"><b>Hygiene</b> 76</span><span class="q-dim"><b>Value</b> 84</span><span class="q-dim"><b>Verification</b> 84</span> <a class="q-dim" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml&amp;dataset-id=occiglot%2Ftokenizer-wiki-bench&amp;title=%5BQuality%5D+occiglot%2Ftokenizer-wiki-bench" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><span class="tag">#culture</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/occiglot/" target="_blank" rel="noopener">Occiglot ↗</a></div>
   </div>
   <div class="ds-nums">84.4M rows · 14.2k dl/mo · ♥ 6</div>
@@ -428,16 +742,18 @@
   if (!bar) return;
   const rows = Array.from(document.querySelectorAll('.ds-row'));
   const countEl = document.getElementById('filter-count');
-  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false;
+  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false, highQOnly = false, auditedOnly = false;
   function apply(){
     let shown = 0;
     rows.forEach(r => {
       const okProv = prov === 'all' || r.dataset.prov === prov;
       const okPerm = !permOnly || r.dataset.perm === '1';
       const okFlag = !flagOnly || r.dataset.flag === '1';
+      const okHighQ = !highQOnly || Number(r.dataset.qscore || 0) >= 80;
+      const okAud = !auditedOnly || (r.dataset.qtier === 'audited' || r.dataset.qtier === 'rubric');
       const rdoms = (r.dataset.domains || '').split(',').filter(Boolean);
       const okDom = dom === 'all' || rdoms.includes(dom);
-      const vis = okProv && okPerm && okFlag && okDom;
+      const vis = okProv && okPerm && okFlag && okHighQ && okAud && okDom;
       r.hidden = !vis;
       if (vis) shown++;
     });
@@ -457,6 +773,10 @@
   if (pBtn) pBtn.addEventListener('click', () => { permOnly = !permOnly; pBtn.classList.toggle('active', permOnly); apply(); });
   const fBtn = document.getElementById('f-flag');
   if (fBtn) fBtn.addEventListener('click', () => { flagOnly = !flagOnly; fBtn.classList.toggle('active', flagOnly); apply(); });
+  const qBtn = document.getElementById('f-highq');
+  if (qBtn) qBtn.addEventListener('click', () => { highQOnly = !highQOnly; qBtn.classList.toggle('active', highQOnly); apply(); });
+  const aBtn = document.getElementById('f-audited');
+  if (aBtn) aBtn.addEventListener('click', () => { auditedOnly = !auditedOnly; aBtn.classList.toggle('active', auditedOnly); apply(); });
   apply();
 })();
 </script>

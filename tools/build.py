@@ -45,6 +45,113 @@ TAXONOMY = json.load(open(os.path.join(ROOT, "data", "taxonomy.json"), encoding=
 MINED = json.load(open(os.path.join(ROOT, "data", "mined.json"), encoding="utf-8"))
 CURATED_PATH = os.path.join(ROOT, "data", "curated", "flagship.json")
 CURATED = json.load(open(CURATED_PATH, encoding="utf-8")) if os.path.exists(CURATED_PATH) else {"languages": {}}
+RUBRIC_PATH = os.path.join(ROOT, "data", "quality", "rubric.json")
+RUBRIC = json.load(open(RUBRIC_PATH, encoding="utf-8")) if os.path.exists(RUBRIC_PATH) else {"dimensions": [], "language_rules": {}, "references": []}
+SCORES_PATH = os.path.join(ROOT, "data", "quality", "scores.json")
+QUALITY_SCORES = json.load(open(SCORES_PATH, encoding="utf-8")).get("scores", {}) if os.path.exists(SCORES_PATH) else {}
+
+
+def issue_quality_url(dataset_id="", lang_hint=""):
+    params = {"template": "quality-audit.yml"}
+    if dataset_id:
+        params["dataset-id"] = dataset_id
+        params["title"] = f"[Quality] {dataset_id}"
+    if lang_hint:
+        params["language"] = lang_hint
+    return f"{REPO_URL}/issues/new?{urllib.parse.urlencode(params)}"
+
+
+def q_grade(score):
+    if score >= 90:
+        return "A"
+    if score >= 80:
+        return "B"
+    if score >= 70:
+        return "C"
+    if score >= 55:
+        return "D"
+    return "F"
+
+
+def get_dataset_quality(d, is_flagship=False):
+    """Return audited/rubric score from data/quality/scores.json, or deterministic metadata baseline."""
+    ds_id = d["id"]
+    if ds_id in QUALITY_SCORES:
+        return QUALITY_SCORES[ds_id]
+
+    prov = (d.get("provenance") or "native").lower()
+    p_score = 98 if prov == "native-human" else (92 if prov == "native-curated" else (80 if prov == "native" else (68 if prov == "synthetic" else 55)))
+
+    lic_cls = (d.get("license_class") or "none").lower()
+    lic = (d.get("license") or "").lower()
+    l_score = 98 if lic in ("cc0-1.0", "mit", "apache-2.0", "odc-by") else (92 if lic_cls == "permissive" else (76 if lic_cls == "sharealike" else (54 if lic_cls == "noncommercial" else 44)))
+
+    ling_score = 78 if prov.startswith("native") else (70 if prov == "synthetic" else 62)
+    hyg_score = 76 if prov.startswith("native") else 72
+    doms = d.get("domains") or []
+    val_score = 78 + (6 if doms else 0) + (6 if is_flagship else 0)
+
+    v_score = 56
+    rows_n = int(d.get("rows") or 0)
+    dls = int(d.get("downloads") or 0)
+    likes = int(d.get("likes") or 0)
+    if rows_n >= 100_000:
+        v_score += 12
+    elif rows_n >= 10_000:
+        v_score += 8
+    elif rows_n >= 1_000:
+        v_score += 4
+    if dls >= 10_000:
+        v_score += 10
+    elif dls >= 1_000:
+        v_score += 7
+    elif dls >= 100:
+        v_score += 4
+    if likes >= 50:
+        v_score += 6
+    elif likes >= 10:
+        v_score += 3
+    if d.get("lab_id"):
+        v_score += 6
+    if is_flagship:
+        v_score += 6
+    v_score = min(100, v_score)
+
+    dims = {
+        "provenance": p_score,
+        "license": l_score,
+        "linguistic": ling_score,
+        "hygiene": hyg_score,
+        "value": min(96, val_score),
+        "verification": v_score,
+    }
+    score = int(round(
+        dims["provenance"] * 0.25 + dims["license"] * 0.20 + dims["linguistic"] * 0.20 +
+        dims["hygiene"] * 0.15 + dims["value"] * 0.10 + dims["verification"] * 0.10
+    ))
+    parts = []
+    if prov == "translated":
+        parts.append("Translated (−native provenance)")
+    elif prov == "synthetic":
+        parts.append("Synthetic generation")
+    elif prov in ("native-human", "native-curated"):
+        parts.append("Native curated")
+    else:
+        parts.append("Native metadata")
+    if lic and lic not in ("unknown", "none"):
+        parts.append(lic)
+    else:
+        parts.append("unspecified licence")
+    if d.get("lab_name"):
+        parts.append(f"linked lab ({d['lab_name']})")
+    parts.append("automated metadata baseline (sample audit pending)")
+    return {
+        "score": score,
+        "grade": q_grade(score),
+        "tier": "baseline",
+        "reason": "; ".join(parts) + ".",
+        "dimensions": dims,
+    }
 
 STAGES = TAXONOMY["stages"]
 STAGE_MAP = {s["id"]: s for s in STAGES}
@@ -68,6 +175,7 @@ def page_shell(title, desc, body, active="map", extra_scripts="", page_url="/", 
     nav_items = [
         ("/", "Atlas", "map"),
         ("/gaps/", "Data Gaps", "gaps"),
+        ("/quality/", "Quality Rubric", "quality"),
         (issue_add_url(), "Suggest Dataset ↗", "contribute"),
         ("https://labs.renaissancelabs.eu/", "Labs Atlas ↗", "labs"),
         ("https://renaissancelabs.eu/", "Renaissance Labs ↗", "main"),
@@ -154,10 +262,31 @@ def render_dataset_row(d, is_flagship=False):
     if d.get("likes"):
         nums.append(f"♥ {d['likes']}")
     note_html = f'<p class="ds-note">{esc(d["note"])}</p>' if d.get("note") else ""
-    return f"""<div class="ds-row {"flagship" if is_flagship else ""}" data-prov="{esc(prov_bucket)}" data-perm="{is_perm}" data-flag="{"1" if is_flagship else "0"}" data-domains="{esc(",".join(doms))}">
+    q = get_dataset_quality(d, is_flagship=is_flagship)
+    q_score = int(q.get("score", 70))
+    q_gr = q.get("grade", q_grade(q_score))
+    q_tier = q.get("tier", "baseline")
+    q_cls = "q-a" if q_score >= 90 else ("q-b" if q_score >= 80 else ("q-c" if q_score >= 70 else "q-d"))
+    tier_lbl = "★ Audited" if q_tier == "audited" else ("✓ Rubric" if q_tier == "rubric" else "· Baseline")
+    dims = q.get("dimensions") or {}
+    dim_chips = "".join(
+        f'<span class="q-dim"><b>{k.title()}</b> {v}</span>'
+        for k, v in dims.items()
+    )
+    audit_link = issue_quality_url(dataset_id=d["id"])
+    q_details = f"""<details class="q-details">
+      <summary>Quality breakdown ({q_score}/100 · {tier_lbl}) ▾</summary>
+      <div class="q-dims">{dim_chips} <a class="q-dim" href="{esc(audit_link)}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+    </details>"""
+    return f"""<div class="ds-row {"flagship" if is_flagship else ""}" data-prov="{esc(prov_bucket)}" data-perm="{is_perm}" data-flag="{"1" if is_flagship else "0"}" data-qscore="{q_score}" data-qtier="{esc(q_tier)}" data-domains="{esc(",".join(doms))}">
   <div>
-    <a class="ds-title" href="{url}" target="_blank" rel="noopener">{esc(d["id"])}</a>
+    <div class="ds-head-line">
+      <a class="ds-title" href="{url}" target="_blank" rel="noopener">{esc(d["id"])}</a>
+      <a class="q-badge {q_cls}" href="/quality/" title="{esc(q.get("reason", ""))}" style="text-decoration:none">{q_score}/100 · {esc(q_gr)} <span class="q-tier">{tier_lbl}</span></a>
+    </div>
     {note_html}
+    <p class="q-reason"><b>Quality:</b> {esc(q.get("reason", ""))}</p>
+    {q_details}
     <div class="tags">{"".join(tags)}</div>
   </div>
   <div class="ds-nums">{" · ".join(nums)}</div>
@@ -170,16 +299,18 @@ DETAIL_FILTER_JS = """<script>
   if (!bar) return;
   const rows = Array.from(document.querySelectorAll('.ds-row'));
   const countEl = document.getElementById('filter-count');
-  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false;
+  let prov = 'all', dom = 'all', permOnly = false, flagOnly = false, highQOnly = false, auditedOnly = false;
   function apply(){
     let shown = 0;
     rows.forEach(r => {
       const okProv = prov === 'all' || r.dataset.prov === prov;
       const okPerm = !permOnly || r.dataset.perm === '1';
       const okFlag = !flagOnly || r.dataset.flag === '1';
+      const okHighQ = !highQOnly || Number(r.dataset.qscore || 0) >= 80;
+      const okAud = !auditedOnly || (r.dataset.qtier === 'audited' || r.dataset.qtier === 'rubric');
       const rdoms = (r.dataset.domains || '').split(',').filter(Boolean);
       const okDom = dom === 'all' || rdoms.includes(dom);
-      const vis = okProv && okPerm && okFlag && okDom;
+      const vis = okProv && okPerm && okFlag && okHighQ && okAud && okDom;
       r.hidden = !vis;
       if (vis) shown++;
     });
@@ -199,6 +330,10 @@ DETAIL_FILTER_JS = """<script>
   if (pBtn) pBtn.addEventListener('click', () => { permOnly = !permOnly; pBtn.classList.toggle('active', permOnly); apply(); });
   const fBtn = document.getElementById('f-flag');
   if (fBtn) fBtn.addEventListener('click', () => { flagOnly = !flagOnly; fBtn.classList.toggle('active', flagOnly); apply(); });
+  const qBtn = document.getElementById('f-highq');
+  if (qBtn) qBtn.addEventListener('click', () => { highQOnly = !highQOnly; qBtn.classList.toggle('active', highQOnly); apply(); });
+  const aBtn = document.getElementById('f-audited');
+  if (aBtn) aBtn.addEventListener('click', () => { auditedOnly = !auditedOnly; aBtn.classList.toggle('active', auditedOnly); apply(); });
   apply();
 })();
 </script>"""
@@ -219,6 +354,8 @@ def render_detail_filter_bar(present_domains):
       <button class="pill" data-f-prov="translated" type="button">Translated</button>
       <button class="pill" id="f-perm" type="button">Permissive licence</button>
       <button class="pill" id="f-flag" type="button">Curated flagship</button>
+      <button class="pill" id="f-highq" type="button">Quality ≥ 80</button>
+      <button class="pill" id="f-audited" type="button">Audited / Rubric</button>
     </div>
     <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
   </div>
@@ -502,6 +639,151 @@ def build_gaps_page():
     return page_shell("Global Open Data Gaps", "Where high-quality open AI training data is missing across languages and countries.", body, active="gaps", page_url="/gaps/", og_image="gaps.jpg")
 
 
+def build_quality_page():
+    dims = RUBRIC.get("dimensions", [])
+    refs = RUBRIC.get("references", [])
+    lrules = RUBRIC.get("language_rules", {})
+
+    dim_cards = "".join(
+        f"""<div class="sc-item">
+  <b>{esc(d["label"])}</b>
+  <span class="sdot s-strong">{int(round(d["weight"] * 100))}% weight</span>
+  <small>{esc(d["description"])}</small>
+</div>"""
+        for d in dims
+    )
+
+    ref_items = "".join(
+        f'<li><a href="{esc(r["url"])}" target="_blank" rel="noopener"><b>{esc(r["name"])} ↗</b></a> — {esc(r["role"])}</li>'
+        for r in refs
+    )
+
+    # Audited & Rubric-scored leaderboard
+    scored_list = sorted(
+        QUALITY_SCORES.values(),
+        key=lambda x: (x.get("tier") == "audited", x.get("score", 0)),
+        reverse=True,
+    )
+    audited_n = sum(1 for x in scored_list if x.get("tier") == "audited")
+    rubric_n = sum(1 for x in scored_list if x.get("tier") == "rubric")
+
+    score_rows = []
+    for item in scored_list:
+        sc = int(item.get("score", 0))
+        gr = item.get("grade", q_grade(sc))
+        tier = item.get("tier", "rubric")
+        q_cls = "q-a" if sc >= 90 else ("q-b" if sc >= 80 else ("q-c" if sc >= 70 else "q-d"))
+        tier_lbl = "★ Audited" if tier == "audited" else "✓ Rubric"
+        lcode = item.get("lang", "")
+        lname = MINED["languages"].get(lcode, {}).get("name", lcode)
+        ds_url = f"https://huggingface.co/datasets/{item['id']}"
+        score_rows.append(f"""<tr>
+  <td><a class="ds-title" href="{esc(ds_url)}" target="_blank" rel="noopener">{esc(item["id"])}</a></td>
+  <td><a href="/languages/{esc(lcode)}/">{esc(lname)}</a></td>
+  <td><span class="tag">{esc(item.get("stage", ""))}</span></td>
+  <td><span class="q-badge {q_cls}">{sc}/100 · {esc(gr)} <span class="q-tier">{tier_lbl}</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">{esc(item.get("reason", ""))}</td>
+</tr>""")
+
+    # Per-language linguistic & grammatical rubric cards
+    lang_cards = []
+    for code, rule in sorted(lrules.items(), key=lambda kv: kv[1].get("name", kv[0])):
+        diac = " ".join(rule.get("required_diacritics") or []) or "N/A (script-level checks)"
+        checks_li = "".join(f"<li>{esc(c)}</li>" for c in (rule.get("grammar_checks") or []))
+        lang_cards.append(f"""<div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/{esc(code)}/" style="text-decoration:none">{esc(rule["name"])} <small style="color:var(--ink-soft)">({esc(code)})</small></a></h3>
+    <span class="tag">{esc(rule.get("script", "Latin"))}</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>{esc(diac)}</code></p>
+  <ul>{checks_li}</ul>
+</div>""")
+
+    body = f"""<div class="wrap" style="padding-top:36px">
+  <span class="eyebrow">Open Data Quality Rubric · v{esc(RUBRIC.get("version", "1.0"))}</span>
+  <h1>Transparent Dataset Quality Scoring</h1>
+  <p class="lede">Every dataset on Open Data Atlas receives a transparent <b>0–100 quality score</b>, letter grade (<b>A–F</b>), evidence tier (<b>Audited</b>, <b>Rubric</b>, or <b>Baseline</b>), and a clear written reason—combining automated structural checks, per-language linguistic rules, and multi-dimensional rubric review.</p>
+
+  <div class="stats-strip" style="margin:20px 0 26px">
+    <div class="stat"><b>{audited_n}</b><span>Live sample-audited datasets</span></div>
+    <div class="stat"><b>{rubric_n}</b><span>Expert rubric-scored flagships</span></div>
+    <div class="stat"><b>{len(lrules)}</b><span>Language grammar rubrics</span></div>
+    <div class="stat"><b>6</b><span>Weighted quality dimensions</span></div>
+  </div>
+
+  <div class="gap-box" style="background:var(--paper-deep);border-color:var(--rule);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+    <div style="max-width:660px">
+      <h2 style="color:var(--ink);margin-bottom:4px">Available as an installable Agent Skill</h2>
+      <p class="card-meta" style="margin:0">Run the exact same per-language linguistic &amp; rubric quality checker locally or in Claude Code / Codex / Antigravity via the <b>multilingual-dataset-quality</b> skill on <a href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener">skills.renaissancelabs.eu ↗</a>.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn" style="margin-top:0" href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener">Open Skill on skills.renaissancelabs.eu ↗</a>
+      <a class="btn-ghost" href="{esc(issue_quality_url())}" target="_blank" rel="noopener">+ Submit a quality audit ↗</a>
+    </div>
+  </div>
+
+  <section style="margin:28px 0">
+    <span class="eyebrow">Scoring Dimensions (0–100)</span>
+    <h2>How scores are calculated</h2>
+    <div class="scorecard">{dim_cards}</div>
+  </section>
+
+  <section style="margin:28px 0">
+    <span class="eyebrow">3-Layer Quality Control Protocol</span>
+    <h2>Structural · ISO 2859-1 Batch Sampling · Entropic &amp; Perplexity Diagnostics</h2>
+    <div class="grid">
+      <div class="rubric-card">
+        <h3>1. Pharmaceutical Batch Sampling (ISO 2859-1)</h3>
+        <p class="card-meta">Sample size scales proportionally with dataset lot size (N rows) using ISO 2859-1 General Level II seeded random sampling (AQL 1.0% Critical / 2.5% Major), issuing explicit GMP batch states: <b>RELEASED</b>, <b>QUARANTINE</b>, or <b>REJECTED</b>.</p>
+      </div>
+      <div class="rubric-card">
+        <h3>2. Entropic &amp; Perplexity Signals</h3>
+        <p class="card-meta">Measures character &amp; word Shannon entropy, holdout bigram pseudo-perplexity &amp; outlier rates, per-document vs joint-batch zlib bits-per-byte (cross-doc redundancy / template collapse), Zipf power-law slope (&alpha;), and distinct-2 diversity.</p>
+      </div>
+      <div class="rubric-card">
+        <h3>3. Per-Language Linguistic Rubrics</h3>
+        <p class="card-meta">Runs COMPLIN-inspired script purity, diacritic preservation, native function-word density, and anti-translationese checks across 27 languages, paired with structured manual grammar checklists.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin:28px 0">
+    <span class="eyebrow">Prior Art &amp; Methodology</span>
+    <h2>Grounded in open evaluation standards</h2>
+    <div class="rubric-card">
+      <ul>
+        <li><a href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener"><b>Renaissance Labs multilingual-dataset-quality skill ↗</b></a> — Standalone skill implementing this 6-dimension rubric, live HF sample auditing, and 27 per-language linguistic rule profiles.</li>
+        {ref_items}
+      </ul>
+    </div>
+  </section>
+
+  <section style="margin:32px 0">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Audited &amp; Rubric-Scored Datasets</span>
+        <h2>Evaluated Flagship Receipts ({len(scored_list)})</h2>
+      </div>
+      <a class="btn-ghost" href="{esc(issue_quality_url())}" target="_blank" rel="noopener">+ Audit another dataset ↗</a>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>Dataset</th><th>Language</th><th>Stage</th><th>Score</th><th>Reason</th></tr></thead>
+        <tbody>{"".join(score_rows)}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="margin:36px 0">
+    <span class="eyebrow">COMPLIN-Inspired Linguistic Checks</span>
+    <h2>Per-Language Grammatical &amp; Orthographic Rules ({len(lrules)} languages)</h2>
+    <p class="card-meta" style="margin-bottom:16px">Each language defines script purity, diacritic preservation thresholds, native function-word density, grammatical checks, and anti-translationese markers.</p>
+    <div class="grid">{"".join(lang_cards)}</div>
+  </section>
+</div>"""
+    return page_shell("Dataset Quality Rubric", "Transparent 0–100 dataset quality scoring rubric with per-language grammatical checks, Renaissance Labs dataset-quality receipts, and audited flagship scores.", body, active="quality", page_url="/quality/", og_image="home.jpg")
+
+
 def build_index():
     langs = MINED["languages"]
     countries = MINED["countries"]
@@ -676,12 +958,15 @@ def main():
     with open(os.path.join(ROOT, "data", "atlas.json"), "w", encoding="utf-8") as f:
         json.dump(atlas_client, f, ensure_ascii=False)
 
-    # Index & Gaps
+    # Index, Gaps & Quality
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index())
     os.makedirs(os.path.join(ROOT, "gaps"), exist_ok=True)
     with open(os.path.join(ROOT, "gaps", "index.html"), "w", encoding="utf-8") as f:
         f.write(build_gaps_page())
+    os.makedirs(os.path.join(ROOT, "quality"), exist_ok=True)
+    with open(os.path.join(ROOT, "quality", "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_quality_page())
 
     # Language pages
     curated_langs = CURATED.get("languages", {})
@@ -701,14 +986,15 @@ def main():
     # Export datasets.csv (curated + top mined per language/stage)
     with open(os.path.join(ROOT, "datasets.csv"), "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["language", "language_name", "stage", "dataset_id", "license", "license_class", "rows", "downloads", "likes", "domains", "lab_id"])
+        w.writerow(["language", "language_name", "stage", "dataset_id", "license", "license_class", "rows", "downloads", "likes", "domains", "lab_id", "quality_score", "quality_grade", "quality_tier", "quality_reason"])
         for code, lang in sorted(MINED["languages"].items()):
             for s in STAGES:
                 for ds in lang["stages"][s["id"]]["datasets"][:3]:
-                    w.writerow([code, lang["name"], s["id"], ds["id"], ds["license"], ds["license_class"], ds["rows"], ds["downloads"], ds["likes"], ";".join(ds["domains"]), ds["lab_id"] or ""])
+                    q = get_dataset_quality(ds, is_flagship=(ds["id"] in QUALITY_SCORES))
+                    w.writerow([code, lang["name"], s["id"], ds["id"], ds["license"], ds["license_class"], ds["rows"], ds["downloads"], ds["likes"], ";".join(ds["domains"]), ds["lab_id"] or "", q["score"], q["grade"], q["tier"], q["reason"]])
 
     # Export llms.txt & sitemap.xml
-    urls = ["https://data.renaissancelabs.eu/", "https://data.renaissancelabs.eu/gaps/"]
+    urls = ["https://data.renaissancelabs.eu/", "https://data.renaissancelabs.eu/gaps/", "https://data.renaissancelabs.eu/quality/"]
     llms = ["# Open Data Atlas (data.renaissancelabs.eu)", "", "World map of open AI training datasets and missing data gaps by country, language, and training stage.", ""]
     for code, lang in sorted(MINED["languages"].items()):
         u = f"https://data.renaissancelabs.eu/languages/{code}/"

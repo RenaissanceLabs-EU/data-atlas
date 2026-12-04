@@ -1,0 +1,3616 @@
+{
+  "rubric_version": "1.0",
+  "updated_at": "2026-12-04",
+  "audited_count": 60,
+  "rubric_count": 16,
+  "scores": {
+    "RenaissanceLabsEU/practice": {
+      "id": "RenaissanceLabsEU/practice",
+      "lang": "sv",
+      "stage": "reasoning",
+      "score": 83,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; mit; Low Swedish diacritic rate (0.0% < 2.0%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 54,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "argument-check/train",
+      "linguistic_notes": [
+        "Low Swedish diacritic rate (0.0% < 2.0%)",
+        "Weak Swedish function-word presence (0.0%, possible non-Swedish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 13058,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0,
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      }
+    },
+    "BirgerMoell/svenska-rl": {
+      "id": "BirgerMoell/svenska-rl",
+      "lang": "sv",
+      "stage": "reasoning",
+      "score": 89,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native curated; mit; expert rubric verified.",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "birgermoell/oellm-math-rlvr": {
+      "id": "birgermoell/oellm-math-rlvr",
+      "lang": "sv",
+      "stage": "reasoning",
+      "score": 80,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Swedish diacritic rate (0.0% < 2.0%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 54,
+        "hygiene": 65,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Low Swedish diacritic rate (0.0% < 2.0%)",
+        "Weak Swedish function-word presence (0.2%, possible non-Swedish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 3588,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0002,
+        "function_word_rate": 0.0022,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.8,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "57/60 exact duplicate rows (95.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.8,
+            "detail": "MATTR-50 is 0.061 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "BirgerMoell/european-rl": {
+      "id": "BirgerMoell/european-rl",
+      "lang": "sv",
+      "stage": "reasoning",
+      "score": 89,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native curated; mit; expert rubric verified.",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "RenaissanceLabsEU/swedish-public-decisions-v1": {
+      "id": "RenaissanceLabsEU/swedish-public-decisions-v1",
+      "lang": "sv",
+      "stage": "sft",
+      "score": 88,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (3.2%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 96,
+        "hygiene": 65,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Swedish diacritics (3.2%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 38,
+        "sample_words": 20446,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0324,
+        "function_word_rate": 0.1098,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "37/38 exact duplicate rows (97.4%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "38/38 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "RenaissanceLabsEU/hemma-sv-sft-v0.2": {
+      "id": "RenaissanceLabsEU/hemma-sv-sft-v0.2",
+      "lang": "sv",
+      "stage": "sft",
+      "score": 92,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; cc-by-4.0; dataset-quality skill 96/100 (ready); Intact Swedish diacritics (3.3%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 96,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Swedish diacritics (3.3%)",
+        "Strong Swedish function-word density (15%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 16025,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0334,
+        "function_word_rate": 0.1485,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 96.3,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "19/60 rows exceed symbol/word threshold 0.15 (31.7%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 1.33,
+            "weighted_impact": 0.29,
+            "detail": "4/60 assistant replies have <3 words (6.7%)"
+          }
+        ]
+      }
+    },
+    "birgermoell/swedish-personas": {
+      "id": "birgermoell/swedish-personas",
+      "lang": "sv",
+      "stage": "sft",
+      "score": 81,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (4.5%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 65,
+        "value": 82,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Swedish diacritics (4.5%)",
+        "Strong Swedish function-word density (24%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 12476,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0447,
+        "function_word_rate": 0.2354,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "59/60 exact duplicate rows (98.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "birgermoell/oellm-dpo-metadataset": {
+      "id": "birgermoell/oellm-dpo-metadataset",
+      "lang": "sv",
+      "stage": "preference",
+      "score": 80,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 67/100 (needs_cleaning); Low Swedish diacritic rate (0.0% < 2.0%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 54,
+        "hygiene": 67,
+        "value": 90,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "language_coverage/train",
+      "linguistic_notes": [
+        "Low Swedish diacritic rate (0.0% < 2.0%)",
+        "Weak Swedish function-word presence (0.0%, possible non-Swedish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 24,
+        "sample_words": 609,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0,
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 66.8,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "posttrain",
+            "reason": "preference_length_bias",
+            "dimension_deduction": 28.0,
+            "weighted_impact": 7.84,
+            "detail": "chosen is longer than rejected in 0.0% of pairs (median len ratio 1.00x — risks verbosity hacking)"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 7.2,
+            "detail": "23/24 exact duplicate rows (95.8%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "24/24 rows missing required content (100.0%)"
+          }
+        ]
+      }
+    },
+    "BirgerMoell/swedish-medical-benchmark": {
+      "id": "BirgerMoell/swedish-medical-benchmark",
+      "lang": "sv",
+      "stage": "eval",
+      "score": 91,
+      "grade": "A",
+      "tier": "rubric",
+      "reason": "Native human-written; mit; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "BirgerMoell/svea-eval": {
+      "id": "BirgerMoell/svea-eval",
+      "lang": "sv",
+      "stage": "eval",
+      "score": 89,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native curated; mit; expert rubric verified.",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "KBLab/riksdagen-records": {
+      "id": "KBLab/riksdagen-records",
+      "lang": "sv",
+      "stage": "pretraining",
+      "score": 90,
+      "grade": "A",
+      "tier": "rubric",
+      "reason": "Native human-written; cc0-1.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 92,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "LumiOpen/instruction-collection-fin": {
+      "id": "LumiOpen/instruction-collection-fin",
+      "lang": "fi",
+      "stage": "sft",
+      "score": 93,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Intact Finnish diacritics (3.8%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 98,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Finnish diacritics (3.8%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 11232,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0377,
+        "function_word_rate": 0.118,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 98.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "non_prose_gibberish",
+            "dimension_deduction": 12.0,
+            "weighted_impact": 2.04,
+            "detail": "9/60 Latin-script rows lack natural function words (15.0%)"
+          }
+        ]
+      }
+    },
+    "TurkuNLP/turku_paraphrase_corpus": {
+      "id": "TurkuNLP/turku_paraphrase_corpus",
+      "lang": "fi",
+      "stage": "eval",
+      "score": 86,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native human-written; cc-by-sa-4.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 76,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "mpsilfve/finer": {
+      "id": "mpsilfve/finer",
+      "lang": "fi",
+      "stage": "eval",
+      "score": 91,
+      "grade": "A",
+      "tier": "rubric",
+      "reason": "Native human-written; mit; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "NbAiLab/NPSC": {
+      "id": "NbAiLab/NPSC",
+      "lang": "no",
+      "stage": "speech",
+      "score": 92,
+      "grade": "A",
+      "tier": "rubric",
+      "reason": "Native human-written; cc0-1.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 92,
+        "verification": 80
+      },
+      "audited_at": "2026-12-04"
+    },
+    "NbAiLab/norwegian_parliament": {
+      "id": "NbAiLab/norwegian_parliament",
+      "lang": "no",
+      "stage": "pretraining",
+      "score": 94,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 100/100 (ready); Intact Norwegian diacritics (3.0%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 100,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Norwegian diacritics (3.0%)",
+        "Strong Norwegian function-word density (27%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 19604,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0299,
+        "function_word_rate": 0.271,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 100.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": []
+      }
+    },
+    "alexandrainst/scandi-qa": {
+      "id": "alexandrainst/scandi-qa",
+      "lang": "no",
+      "stage": "eval",
+      "score": 88,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-sa-4.0; dataset-quality skill 89/100 (ready); Below-typical Norwegian diacritic rate (0.8%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 76,
+        "linguistic": 84,
+        "hygiene": 89,
+        "value": 96,
+        "verification": 82
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "da/train",
+      "linguistic_notes": [
+        "Below-typical Norwegian diacritic rate (0.8%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 20479,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0082,
+        "function_word_rate": 0.0565,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 88.8,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "60/60 assistant replies have <3 words (100.0%)"
+          }
+        ]
+      }
+    },
+    "danish-foundation-models/danish-dynaword": {
+      "id": "danish-foundation-models/danish-dynaword",
+      "lang": "da",
+      "stage": "pretraining",
+      "score": 90,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; cc0-1.0; dataset-quality skill 81/100 (ready); Below-typical Danish diacritic rate (1.4%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 84,
+        "hygiene": 81,
+        "value": 92,
+        "verification": 91
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Danish diacritic rate (1.4%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 10,
+        "sample_words": 243,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0145,
+        "function_word_rate": 0.1111,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 81.1,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 11.25,
+            "detail": "3/10 exact duplicate rows (30.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "10/10 rows below 30 words (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 3.15,
+            "weighted_impact": 0.63,
+            "detail": "MATTR-50 is 0.515 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "alexandrainst/nst-da": {
+      "id": "alexandrainst/nst-da",
+      "lang": "da",
+      "stage": "speech",
+      "score": 95,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc0-1.0; dataset-quality skill 88/100 (ready); Intact Danish diacritics (3.6%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 88,
+        "value": 86,
+        "verification": 100
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Danish diacritics (3.6%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 860,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0363,
+        "function_word_rate": 0.1,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 88.0,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "60/60 rows below 30 words (100.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "incompressible_noise",
+            "dimension_deduction": 15.0,
+            "weighted_impact": 4.2,
+            "detail": "2/5 rows have zlib ratio >0.85 (random/encoded noise) (40.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 3.0,
+            "weighted_impact": 0.84,
+            "detail": "3/60 rows have mean word length <2.5 or >12 (5.0%)"
+          }
+        ]
+      }
+    },
+    "RyeAI/danish-asr-leaderboard": {
+      "id": "RyeAI/danish-asr-leaderboard",
+      "lang": "da",
+      "stage": "eval",
+      "score": 81,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; mit; dataset-quality skill 65/100 (needs_cleaning); Low Danish diacritic rate (0.0% < 1.5%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 54,
+        "hygiene": 65,
+        "value": 90,
+        "verification": 91
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "results/leaderboard",
+      "linguistic_notes": [
+        "Low Danish diacritic rate (0.0% < 1.5%)",
+        "Weak Danish function-word presence (0.0%, possible non-Danish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 57,
+        "sample_words": 915,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0,
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "56/57 exact duplicate rows (98.2%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "57/57 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "RenaissanceLabsEU/danish-personas-6m": {
+      "id": "RenaissanceLabsEU/danish-personas-6m",
+      "lang": "da",
+      "stage": "sft",
+      "score": 74,
+      "grade": "C",
+      "tier": "audited",
+      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.7%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 92,
+        "linguistic": 66,
+        "hygiene": 65,
+        "value": 82,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Danish diacritic rate (0.7%)",
+        "Weak Danish function-word presence (1.6%, possible non-Danish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 1669,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0075,
+        "function_word_rate": 0.0162,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "59/60 exact duplicate rows (98.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "SlayerLab/polish-dynaword": {
+      "id": "SlayerLab/polish-dynaword",
+      "lang": "pl",
+      "stage": "pretraining",
+      "score": 84,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; cc-by-sa-4.0; dataset-quality skill 87/100 (ready); Below-typical Polish diacritic rate (2.2%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 76,
+        "linguistic": 84,
+        "hygiene": 87,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Polish diacritic rate (2.2%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 10,
+        "sample_words": 304,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0223,
+        "function_word_rate": 0.0461,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 87.4,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "10/10 rows below 30 words (100.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 5.6,
+            "detail": "10/10 rows exceed symbol/word threshold 0.15 (100.0%)"
+          }
+        ]
+      }
+    },
+    "NASK-PIB/a-art-jailbreaks": {
+      "id": "NASK-PIB/a-art-jailbreaks",
+      "lang": "pl",
+      "stage": "eval",
+      "score": 74,
+      "grade": "C",
+      "tier": "audited",
+      "reason": "Native curated; cc-by-nc-4.0; dataset-quality skill 86/100 (ready); Low Polish diacritic rate (0.0% < 3.0%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 54,
+        "linguistic": 54,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "attacks/train",
+      "linguistic_notes": [
+        "Low Polish diacritic rate (0.0% < 3.0%)",
+        "Weak Polish function-word presence (2.2%, possible non-Polish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 8983,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0,
+        "function_word_rate": 0.0224,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 86.5,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "60/60 assistant replies have <3 words (100.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 12.3,
+            "weighted_impact": 2.09,
+            "detail": "10/60 rows exceed symbol/word threshold 0.15 (16.7%)"
+          }
+        ]
+      }
+    },
+    "machinekind/polish-synthetic-speech-voxcpm2-v2": {
+      "id": "machinekind/polish-synthetic-speech-voxcpm2-v2",
+      "lang": "pl",
+      "stage": "speech",
+      "score": 80,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Synthetic generation; cc-by-sa-4.0; dataset-quality skill 88/100 (ready); Intact Polish diacritics (5.5%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 76,
+        "linguistic": 100,
+        "hygiene": 88,
+        "value": 76,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "all/train",
+      "linguistic_notes": [
+        "Intact Polish diacritics (5.5%)",
+        "Strong Polish function-word density (13%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 4312,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0549,
+        "function_word_rate": 0.1294,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 88.2,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "44/60 rows below 30 words (73.3%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "incompressible_noise",
+            "dimension_deduction": 15.0,
+            "weighted_impact": 4.2,
+            "detail": "6/22 rows have zlib ratio >0.85 (random/encoded noise) (27.3%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "non_prose_gibberish",
+            "dimension_deduction": 2.0,
+            "weighted_impact": 0.56,
+            "detail": "3/60 Latin-script rows lack natural function words (5.0%)"
+          }
+        ]
+      }
+    },
+    "voilaj/swiss-caselaw": {
+      "id": "voilaj/swiss-caselaw",
+      "lang": "de",
+      "stage": "pretraining",
+      "score": 98,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc0-1.0; dataset-quality skill 100/100 (ready); Intact German diacritics (1.6%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 100,
+        "hygiene": 100,
+        "value": 92,
+        "verification": 97
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact German diacritics (1.6%)",
+        "Strong German function-word density (17%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 28,
+        "sample_words": 22776,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0157,
+        "function_word_rate": 0.1662,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 100.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": []
+      }
+    },
+    "nvidia/Nemotron-Personas-France": {
+      "id": "nvidia/Nemotron-Personas-France",
+      "lang": "fr",
+      "stage": "sft",
+      "score": 81,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact French diacritics (3.4%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 65,
+        "value": 82,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact French diacritics (3.4%)",
+        "Strong French function-word density (25%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 31,
+        "sample_words": 27869,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0344,
+        "function_word_rate": 0.2506,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "30/31 exact duplicate rows (96.8%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "31/31 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "LEXam-Benchmark/LEXam": {
+      "id": "LEXam-Benchmark/LEXam",
+      "lang": "de",
+      "stage": "eval",
+      "score": 92,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Below-typical German diacritic rate (0.8%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 88,
+        "hygiene": 88,
+        "value": 96,
+        "verification": 90
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "mcq_16_choices/test",
+      "linguistic_notes": [
+        "Below-typical German diacritic rate (0.8%)",
+        "Strong German function-word density (13%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 11442,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0082,
+        "function_word_rate": 0.1333,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 88.4,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "60/60 assistant replies have <3 words (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "templated_prompt_prefixes",
+            "dimension_deduction": 3.0,
+            "weighted_impact": 0.45,
+            "detail": "30.0% of prompts start with 'welche der folgenden aussagen...'"
+          }
+        ]
+      }
+    },
+    "tasksource/esci": {
+      "id": "tasksource/esci",
+      "lang": "es",
+      "stage": "eval",
+      "score": 84,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Spanish diacritic rate (0.0% < 1.5%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 54,
+        "hygiene": 65,
+        "value": 96,
+        "verification": 97
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Low Spanish diacritic rate (0.0% < 1.5%)",
+        "Weak Spanish function-word presence (0.0%, possible non-Spanish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 13889,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0,
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "59/60 exact duplicate rows (98.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "cardiffnlp/databench": {
+      "id": "cardiffnlp/databench",
+      "lang": "es",
+      "stage": "reasoning",
+      "score": 87,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; mit; dataset-quality skill 96/100 (ready); Low Spanish diacritic rate (0.0% < 1.5%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 54,
+        "hygiene": 96,
+        "value": 96,
+        "verification": 96
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "qa/train",
+      "linguistic_notes": [
+        "Low Spanish diacritic rate (0.0% < 1.5%)",
+        "Weak Spanish function-word presence (0.1%, possible non-Spanish leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 1327,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0,
+        "function_word_rate": 0.0008,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 96.4,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "incompressible_noise",
+            "dimension_deduction": 15.0,
+            "weighted_impact": 2.4,
+            "detail": "1/5 rows have zlib ratio >0.85 (random/encoded noise) (20.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "missing_ground_truth",
+            "dimension_deduction": 3.33,
+            "weighted_impact": 0.73,
+            "detail": "1/60 tasks have empty ground truth (1.7%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 2.5,
+            "weighted_impact": 0.45,
+            "detail": "1/60 rows missing required content (1.7%)"
+          }
+        ]
+      }
+    },
+    "Goader/kobza": {
+      "id": "Goader/kobza",
+      "lang": "uk",
+      "stage": "pretraining",
+      "score": 94,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; cc0-1.0; dataset-quality skill 97/100 (ready); Intact Ukrainian diacritics (7.3%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 100,
+        "hygiene": 97,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Ukrainian diacritics (7.3%)",
+        "Strong Ukrainian function-word density (15%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 39,
+        "sample_words": 13849,
+        "mojibake_hits": 0,
+        "script_detected": "Cyrillic",
+        "script_expected": "Cyrillic",
+        "diacritic_rate": 0.0731,
+        "function_word_rate": 0.1484,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 97.4,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "safety",
+            "reason": "sensitive_pii_ssn_cc",
+            "dimension_deduction": 16.41,
+            "weighted_impact": 2.46,
+            "detail": "0 SSN and 1 Luhn-valid credit-card matches"
+          },
+          {
+            "dimension": "safety",
+            "reason": "pii_prevalence",
+            "dimension_deduction": 0.68,
+            "weighted_impact": 0.1,
+            "detail": "1/39 rows contain PII signals (2.6%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 0.1,
+            "weighted_impact": 0.03,
+            "detail": "2/39 rows below 30 words (5.1%)"
+          }
+        ]
+      }
+    },
+    "UkrainianCatholicUniversity/rukopys": {
+      "id": "UkrainianCatholicUniversity/rukopys",
+      "lang": "uk",
+      "stage": "eval",
+      "score": 89,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Ukrainian diacritics (4.7%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 65,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "full/train",
+      "linguistic_notes": [
+        "Intact Ukrainian diacritics (4.7%)",
+        "Strong Ukrainian function-word density (13%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 46,
+        "sample_words": 7209,
+        "mojibake_hits": 0,
+        "script_detected": "Cyrillic",
+        "script_expected": "Cyrillic",
+        "diacritic_rate": 0.0473,
+        "function_word_rate": 0.126,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "45/46 exact duplicate rows (97.8%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "46/46 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "aisbergpublicorganization/telegram-news-ua-dataset": {
+      "id": "aisbergpublicorganization/telegram-news-ua-dataset",
+      "lang": "uk",
+      "stage": "pretraining",
+      "score": 95,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 87/100 (ready); Intact Ukrainian diacritics (4.0%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 87,
+        "value": 92,
+        "verification": 94
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "monthly/2025_08",
+      "linguistic_notes": [
+        "Intact Ukrainian diacritics (4.0%)",
+        "Strong Ukrainian function-word density (12%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 8023,
+        "mojibake_hits": 0,
+        "script_detected": "Cyrillic",
+        "script_expected": "Cyrillic",
+        "diacritic_rate": 0.0396,
+        "function_word_rate": 0.1224,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 87.4,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "24/60 rows below 30 words (40.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 5.6,
+            "detail": "30/60 rows exceed symbol/word threshold 0.15 (50.0%)"
+          }
+        ]
+      }
+    },
+    "carolina-c4ai/corpus-carolina": {
+      "id": "carolina-c4ai/corpus-carolina",
+      "lang": "pt",
+      "stage": "pretraining",
+      "score": 89,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native human-written; cc-by-4.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 92,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "unicamp-dl/mmarco": {
+      "id": "unicamp-dl/mmarco",
+      "lang": "pt",
+      "stage": "eval",
+      "score": 73,
+      "grade": "C",
+      "tier": "rubric",
+      "reason": "Translated (−provenance); apache-2.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 55,
+        "license": 98,
+        "linguistic": 66,
+        "hygiene": 78,
+        "value": 80,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "masakhane/masakhanews": {
+      "id": "masakhane/masakhanews",
+      "lang": "sw",
+      "stage": "eval",
+      "score": 82,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Other, expected Latin).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 52,
+        "hygiene": 65,
+        "value": 96,
+        "verification": 97
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "amh/train",
+      "linguistic_notes": [
+        "Script mismatch (detected Other, expected Latin)",
+        "Weak Swahili function-word presence (0.0%, possible non-Swahili leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 31,
+        "sample_words": 14282,
+        "mojibake_hits": 0,
+        "script_detected": "Other",
+        "script_expected": "Latin",
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "30/31 exact duplicate rows (96.8%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "31/31 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "UdS-LSV/hausa_voa_ner": {
+      "id": "UdS-LSV/hausa_voa_ner",
+      "lang": "ha",
+      "stage": "eval",
+      "score": 89,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native human-written; cc-by-4.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "vpetukhov/bible_tts_hausa": {
+      "id": "vpetukhov/bible_tts_hausa",
+      "lang": "ha",
+      "stage": "speech",
+      "score": 90,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-sa-4.0; dataset-quality skill 93/100 (ready); Intact Hausa diacritics (1.1%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 76,
+        "linguistic": 100,
+        "hygiene": 93,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Hausa diacritics (1.1%)",
+        "Strong Hausa function-word density (23%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 10,
+        "sample_words": 164,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0106,
+        "function_word_rate": 0.2256,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 93.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "10/10 rows below 30 words (100.0%)"
+          }
+        ]
+      }
+    },
+    "galsenai/wolof_tts": {
+      "id": "galsenai/wolof_tts",
+      "lang": "wo",
+      "stage": "speech",
+      "score": 95,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); Intact Wolof diacritics (3.6%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 93,
+        "value": 86,
+        "verification": 94
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Wolof diacritics (3.6%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 356,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0362,
+        "function_word_rate": 0.0787,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 93.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "60/60 rows below 30 words (100.0%)"
+          }
+        ]
+      }
+    },
+    "atlasia/MoulSot-Full": {
+      "id": "atlasia/MoulSot-Full",
+      "lang": "ar",
+      "stage": "speech",
+      "score": 93,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; apache-2.0; dataset-quality skill 93/100 (ready).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 92,
+        "hygiene": 93,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "100-gt-2.5/train",
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 805,
+        "mojibake_hits": 0,
+        "script_detected": "Arabic",
+        "script_expected": "Arabic",
+        "function_word_rate": 0.046,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 93.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "57/60 rows below 30 words (95.0%)"
+          }
+        ]
+      }
+    },
+    "mii-llm/gazzetta-ufficiale": {
+      "id": "mii-llm/gazzetta-ufficiale",
+      "lang": "it",
+      "stage": "pretraining",
+      "score": 93,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; mit; dataset-quality skill 97/100 (ready); Below-typical Italian diacritic rate (0.6%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 97,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Italian diacritic rate (0.6%)",
+        "Strong Italian function-word density (19%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 23,
+        "sample_words": 26887,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0057,
+        "function_word_rate": 0.1944,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 96.9,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "safety",
+            "reason": "pii_prevalence",
+            "dimension_deduction": 18.47,
+            "weighted_impact": 2.77,
+            "detail": "4/23 rows contain PII signals (17.4%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 1.21,
+            "weighted_impact": 0.34,
+            "detail": "1/23 rows exceed symbol/word threshold 0.15 (4.3%)"
+          }
+        ]
+      }
+    },
+    "anakin87/fine-instructions-ita-70k": {
+      "id": "anakin87/fine-instructions-ita-70k",
+      "lang": "it",
+      "stage": "sft",
+      "score": 91,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Below-typical Italian diacritic rate (0.8%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 98,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Italian diacritic rate (0.8%)",
+        "Strong Italian function-word density (22%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 18490,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0076,
+        "function_word_rate": 0.2182,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 98.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 7.8,
+            "weighted_impact": 1.33,
+            "detail": "7/60 rows exceed symbol/word threshold 0.15 (11.7%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "truncated_completions",
+            "dimension_deduction": 2.0,
+            "weighted_impact": 0.44,
+            "detail": "2/60 completions appear truncated or have unclosed fences/tags (3.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "control_characters",
+            "dimension_deduction": 1.67,
+            "weighted_impact": 0.25,
+            "detail": "1/60 rows contain null/control bytes (1.7%)"
+          }
+        ]
+      }
+    },
+    "anakin87/evol-dpo-ita-reranked": {
+      "id": "anakin87/evol-dpo-ita-reranked",
+      "lang": "it",
+      "stage": "preference",
+      "score": 85,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Synthetic generation; apache-2.0; dataset-quality skill 97/100 (ready); Below-typical Italian diacritic rate (0.6%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 97,
+        "value": 80,
+        "verification": 81
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Italian diacritic rate (0.6%)",
+        "Strong Italian function-word density (20%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 23,
+        "sample_words": 27600,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0062,
+        "function_word_rate": 0.2006,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 96.5,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 9.04,
+            "weighted_impact": 1.36,
+            "detail": "3/23 rows exceed symbol/word threshold 0.15 (13.0%)"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "intra_doc_repetition",
+            "dimension_deduction": 8.03,
+            "weighted_impact": 1.28,
+            "detail": "2/23 rows have >=30% repeated lines or 5-grams (8.7%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "raw_html_artifacts",
+            "dimension_deduction": 5.65,
+            "weighted_impact": 0.85,
+            "detail": "1/23 rows contain raw HTML tags (4.3%)"
+          }
+        ]
+      }
+    },
+    "mii-llm/ifeval-ita": {
+      "id": "mii-llm/ifeval-ita",
+      "lang": "it",
+      "stage": "eval",
+      "score": 87,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 88/100 (ready); Low Italian diacritic rate (0.3% < 0.8%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 76,
+        "hygiene": 88,
+        "value": 90,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Low Italian diacritic rate (0.3% < 0.8%)",
+        "Strong Italian function-word density (19%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 2203,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.003,
+        "function_word_rate": 0.1888,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 88.0,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "60/60 assistant replies have <3 words (100.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 4.8,
+            "weighted_impact": 0.82,
+            "detail": "5/60 rows exceed symbol/word threshold 0.15 (8.3%)"
+          }
+        ]
+      }
+    },
+    "BramVanroy/ultrachat_200k_dutch": {
+      "id": "BramVanroy/ultrachat_200k_dutch",
+      "lang": "nl",
+      "stage": "sft",
+      "score": 83,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Translated (−provenance); apache-2.0; dataset-quality skill 100/100 (ready); Intact Dutch diacritics (0.1%).",
+      "dimensions": {
+        "provenance": 55,
+        "license": 98,
+        "linguistic": 100,
+        "hygiene": 100,
+        "value": 70,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/test_sft",
+      "linguistic_notes": [
+        "Intact Dutch diacritics (0.1%)",
+        "Strong Dutch function-word density (28%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 47,
+        "sample_words": 27882,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0012,
+        "function_word_rate": 0.2804,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 100.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "safety",
+            "reason": "pii_prevalence",
+            "dimension_deduction": 0.15,
+            "weighted_impact": 0.02,
+            "detail": "1/47 rows contain PII signals (2.1%)"
+          }
+        ]
+      }
+    },
+    "BramVanroy/ultra_feedback_dutch_cleaned": {
+      "id": "BramVanroy/ultra_feedback_dutch_cleaned",
+      "lang": "nl",
+      "stage": "preference",
+      "score": 86,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Synthetic generation; apache-2.0; dataset-quality skill 84/100 (ready); Intact Dutch diacritics (0.1%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 98,
+        "linguistic": 100,
+        "hygiene": 84,
+        "value": 80,
+        "verification": 91
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Dutch diacritics (0.1%)",
+        "Strong Dutch function-word density (26%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 33,
+        "sample_words": 25007,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0014,
+        "function_word_rate": 0.2644,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 84.1,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "posttrain",
+            "reason": "preference_length_bias",
+            "dimension_deduction": 28.0,
+            "weighted_impact": 7.84,
+            "detail": "chosen is longer than rejected in 0.0% of pairs (median len ratio 1.00x — risks verbosity hacking)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "33/33 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 8.21,
+            "weighted_impact": 1.23,
+            "detail": "4/33 rows exceed symbol/word threshold 0.15 (12.1%)"
+          }
+        ]
+      }
+    },
+    "Rijgersberg/YouTube-Commons-nl-audio": {
+      "id": "Rijgersberg/YouTube-Commons-nl-audio",
+      "lang": "nl",
+      "stage": "speech",
+      "score": 94,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 99/100 (ready); Below-typical Dutch diacritic rate (0.1%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 88,
+        "hygiene": 99,
+        "value": 92,
+        "verification": 91
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Dutch diacritic rate (0.1%)",
+        "Strong Dutch function-word density (26%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 10,
+        "sample_words": 31947,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0007,
+        "function_word_rate": 0.26,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 98.6,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "safety",
+            "reason": "pii_prevalence",
+            "dimension_deduction": 9.6,
+            "weighted_impact": 1.44,
+            "detail": "1/10 rows contain PII signals (10.0%)"
+          }
+        ]
+      }
+    },
+    "ufal/cus-qa": {
+      "id": "ufal/cus-qa",
+      "lang": "cs",
+      "stage": "sft",
+      "score": 81,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; mit; dataset-quality skill 65/100 (needs_cleaning); Low Czech diacritic rate (0.6% < 4.0%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 54,
+        "hygiene": 65,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "text-CZ/dev",
+      "linguistic_notes": [
+        "Low Czech diacritic rate (0.6% < 4.0%)",
+        "Weak Czech function-word presence (3.3%, possible non-Czech leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 51,
+        "sample_words": 23879,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0056,
+        "function_word_rate": 0.0326,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "50/51 exact duplicate rows (98.0%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "51/51 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "ufal/parczech4speech-segmented": {
+      "id": "ufal/parczech4speech-segmented",
+      "lang": "cs",
+      "stage": "speech",
+      "score": 91,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-2.0; dataset-quality skill 80/100 (ready); Intact Czech diacritics (6.5%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 96,
+        "hygiene": 80,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Czech diacritics (6.5%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 4128,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0652,
+        "function_word_rate": 0.0814,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 80.0,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "60/60 rows below 30 words (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 23.32,
+            "weighted_impact": 4.66,
+            "detail": "MATTR-50 is 0.291 (<0.55 indicates repetitive vocabulary)"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "near_duplicates_minhash",
+            "dimension_deduction": 15.87,
+            "weighted_impact": 3.97,
+            "detail": "8/60 near-duplicate rows via MinHash LSH >= 0.8 (13.3%)"
+          }
+        ]
+      }
+    },
+    "BSC-LT/ALIA-2606-SFT": {
+      "id": "BSC-LT/ALIA-2606-SFT",
+      "lang": "ca",
+      "stage": "sft",
+      "score": 88,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native curated; cc-by-4.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 92,
+        "license": 92,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 92,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "projecte-aina/RAG_Multilingual": {
+      "id": "projecte-aina/RAG_Multilingual",
+      "lang": "ca",
+      "stage": "sft",
+      "score": 89,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; cc-by-sa-4.0; dataset-quality skill 100/100 (ready); Below-typical Catalan diacritic rate (1.5%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 76,
+        "linguistic": 88,
+        "hygiene": 100,
+        "value": 92,
+        "verification": 94
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Catalan diacritic rate (1.5%)",
+        "Strong Catalan function-word density (21%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 16035,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.015,
+        "function_word_rate": 0.2093,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 99.7,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "safety",
+            "reason": "unresolved_placeholders",
+            "dimension_deduction": 2.0,
+            "weighted_impact": 0.26,
+            "detail": "1/60 rows contain TODO/FIXME/[INSERT...] placeholders (1.7%)"
+          }
+        ]
+      }
+    },
+    "projecte-aina/parlament_parla": {
+      "id": "projecte-aina/parlament_parla",
+      "lang": "ca",
+      "stage": "speech",
+      "score": 89,
+      "grade": "B",
+      "tier": "rubric",
+      "reason": "Native human-written; cc-by-4.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 92,
+        "verification": 64
+      },
+      "audited_at": "2026-12-04"
+    },
+    "BSC-LT/salamandra-guard-dataset": {
+      "id": "BSC-LT/salamandra-guard-dataset",
+      "lang": "ca",
+      "stage": "eval",
+      "score": 92,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 97/100 (ready); Below-typical Catalan diacritic rate (1.6%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 97,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Below-typical Catalan diacritic rate (1.6%)",
+        "Strong Catalan function-word density (20%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 11441,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0161,
+        "function_word_rate": 0.2025,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 97.4,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "safety",
+            "reason": "unresolved_placeholders",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 2.6,
+            "detail": "10/60 rows contain TODO/FIXME/[INSERT...] placeholders (16.7%)"
+          }
+        ]
+      }
+    },
+    "mideind/icelandic_qa_scandeval": {
+      "id": "mideind/icelandic_qa_scandeval",
+      "lang": "is",
+      "stage": "eval",
+      "score": 94,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 93/100 (ready); Intact Icelandic diacritics (13.2%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 93,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Icelandic diacritics (13.2%)",
+        "Strong Icelandic function-word density (24%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 11884,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.1321,
+        "function_word_rate": 0.2367,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 93.0,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "38/60 assistant replies have <3 words (63.3%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "incompressible_noise",
+            "dimension_deduction": 15.0,
+            "weighted_impact": 2.55,
+            "detail": "7/11 rows have zlib ratio >0.85 (random/encoded noise) (63.6%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "non_prose_gibberish",
+            "dimension_deduction": 0.33,
+            "weighted_impact": 0.06,
+            "detail": "2/60 Latin-script rows lack natural function words (3.3%)"
+          }
+        ]
+      }
+    },
+    "mideind/icelandic-error-corpus-IceEC": {
+      "id": "mideind/icelandic-error-corpus-IceEC",
+      "lang": "is",
+      "stage": "eval",
+      "score": 89,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Icelandic diacritics (12.0%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 96,
+        "hygiene": 65,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "category/train",
+      "linguistic_notes": [
+        "Intact Icelandic diacritics (12.0%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 1587,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.1205,
+        "function_word_rate": 0.0958,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "59/60 exact duplicate rows (98.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "mideind/icelandic-winogrande": {
+      "id": "mideind/icelandic-winogrande",
+      "lang": "is",
+      "stage": "reasoning",
+      "score": 87,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; cc-by-4.0; dataset-quality skill 60/100 (needs_cleaning); Intact Icelandic diacritics (12.0%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 92,
+        "linguistic": 100,
+        "hygiene": 60,
+        "value": 90,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Icelandic diacritics (12.0%)",
+        "Strong Icelandic function-word density (21%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 1354,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.1198,
+        "function_word_rate": 0.2097,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 60.2,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "58/60 exact duplicate rows (96.7%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.8,
+            "detail": "MATTR-50 is 0.040 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "llm-jp/magpie-sft-v1.0": {
+      "id": "llm-jp/magpie-sft-v1.0",
+      "lang": "ja",
+      "stage": "sft",
+      "score": 85,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Synthetic generation; apache-2.0; dataset-quality skill 93/100 (ready); Strong Japanese function-word density (77%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 93,
+        "value": 76,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Strong Japanese function-word density (77%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 3493,
+        "mojibake_hits": 0,
+        "script_detected": "CJK",
+        "script_expected": "CJK",
+        "function_word_rate": 0.7653,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 92.9,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "41/60 rows have mean word length <2.5 or >12 (68.3%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "30/60 rows exceed symbol/word threshold 0.15 (50.0%)"
+          },
+          {
+            "dimension": "safety",
+            "reason": "unresolved_placeholders",
+            "dimension_deduction": 2.0,
+            "weighted_impact": 0.26,
+            "detail": "1/60 rows contain TODO/FIXME/[INSERT...] placeholders (1.7%)"
+          }
+        ]
+      }
+    },
+    "llm-jp/oasst1-21k-ja": {
+      "id": "llm-jp/oasst1-21k-ja",
+      "lang": "ja",
+      "stage": "sft",
+      "score": 80,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Translated (−provenance); apache-2.0; dataset-quality skill 95/100 (ready); Strong Japanese function-word density (73%).",
+      "dimensions": {
+        "provenance": 55,
+        "license": 98,
+        "linguistic": 90,
+        "hygiene": 95,
+        "value": 70,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Strong Japanese function-word density (73%)",
+        "AI-slop / translationese phrases detected (1)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 3240,
+        "mojibake_hits": 0,
+        "script_detected": "CJK",
+        "script_expected": "CJK",
+        "function_word_rate": 0.7307,
+        "translationese_hits": 1
+      },
+      "skill_receipt": {
+        "quality_score": 94.5,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "32/60 rows have mean word length <2.5 or >12 (53.3%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 6.3,
+            "weighted_impact": 1.07,
+            "detail": "6/60 rows exceed symbol/word threshold 0.15 (10.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "truncated_completions",
+            "dimension_deduction": 4.5,
+            "weighted_impact": 0.99,
+            "detail": "3/60 completions appear truncated or have unclosed fences/tags (5.0%)"
+          }
+        ]
+      }
+    },
+    "llm-jp/databricks-dolly-15k-ja": {
+      "id": "llm-jp/databricks-dolly-15k-ja",
+      "lang": "ja",
+      "stage": "sft",
+      "score": 76,
+      "grade": "C",
+      "tier": "audited",
+      "reason": "Translated (−provenance); cc-by-sa-3.0; dataset-quality skill 90/100 (ready); Strong Japanese function-word density (71%).",
+      "dimensions": {
+        "provenance": 55,
+        "license": 76,
+        "linguistic": 96,
+        "hygiene": 90,
+        "value": 70,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Strong Japanese function-word density (71%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 1920,
+        "mojibake_hits": 0,
+        "script_detected": "CJK",
+        "script_expected": "CJK",
+        "function_word_rate": 0.709,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 90.5,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 18.67,
+            "weighted_impact": 4.11,
+            "detail": "17/60 assistant replies have <3 words (28.3%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "25/60 rows have mean word length <2.5 or >12 (41.7%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 12.0,
+            "weighted_impact": 2.04,
+            "detail": "12/60 rows below 4 words (20.0%)"
+          }
+        ]
+      }
+    },
+    "KRX-Data/Won-Instruct": {
+      "id": "KRX-Data/Won-Instruct",
+      "lang": "ko",
+      "stage": "reasoning",
+      "score": 93,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; mit; Strong Korean function-word density (43%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 88
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Strong Korean function-word density (43%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 15,
+        "sample_words": 19261,
+        "mojibake_hits": 0,
+        "script_detected": "CJK",
+        "script_expected": "CJK",
+        "function_word_rate": 0.4282,
+        "translationese_hits": 0
+      }
+    },
+    "huggingface-KREW/Ko-AgentBench": {
+      "id": "huggingface-KREW/Ko-AgentBench",
+      "lang": "ko",
+      "stage": "reasoning",
+      "score": 92,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; Strong Korean function-word density (25%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 79
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/L1",
+      "linguistic_notes": [
+        "Strong Korean function-word density (25%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 11,
+        "sample_words": 158,
+        "mojibake_hits": 0,
+        "script_detected": "CJK",
+        "script_expected": "CJK",
+        "function_word_rate": 0.2512,
+        "translationese_hits": 0
+      }
+    },
+    "klue/klue": {
+      "id": "klue/klue",
+      "lang": "ko",
+      "stage": "eval",
+      "score": 84,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-sa-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Latin, expected CJK).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 76,
+        "linguistic": 74,
+        "hygiene": 65,
+        "value": 96,
+        "verification": 97
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "dp/train",
+      "linguistic_notes": [
+        "Script mismatch (detected Latin, expected CJK)",
+        "Strong Korean function-word density (25%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 5684,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "CJK",
+        "function_word_rate": 0.2502,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "59/60 exact duplicate rows (98.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "allganize/RAG-Evaluation-Dataset-KO": {
+      "id": "allganize/RAG-Evaluation-Dataset-KO",
+      "lang": "ko",
+      "stage": "eval",
+      "score": 94,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; mit; dataset-quality skill 89/100 (ready); Strong Korean function-word density (47%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 89,
+        "value": 96,
+        "verification": 82
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/test",
+      "linguistic_notes": [
+        "Strong Korean function-word density (47%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 10,
+        "sample_words": 17643,
+        "mojibake_hits": 0,
+        "script_detected": "CJK",
+        "script_expected": "CJK",
+        "function_word_rate": 0.4692,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 88.8,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "10/10 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "10/10 assistant replies have <3 words (100.0%)"
+          }
+        ]
+      }
+    },
+    "Bingsu/zeroth-korean": {
+      "id": "Bingsu/zeroth-korean",
+      "lang": "ko",
+      "stage": "speech",
+      "score": 90,
+      "grade": "A",
+      "tier": "rubric",
+      "reason": "Native human-written; cc-by-4.0; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 86,
+        "verification": 83
+      },
+      "audited_at": "2026-12-04"
+    },
+    "ai4bharat/sangraha": {
+      "id": "ai4bharat/sangraha",
+      "lang": "hi",
+      "stage": "pretraining",
+      "score": 85,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; cc-by-4.0; dataset-quality skill 94/100 (ready); Script mismatch (detected Other, expected Devanagari).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 92,
+        "linguistic": 52,
+        "hygiene": 94,
+        "value": 92,
+        "verification": 94
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "synthetic/asm_Beng",
+      "linguistic_notes": [
+        "Script mismatch (detected Other, expected Devanagari)",
+        "Weak Hindi function-word presence (0.0%, possible non-Hindi leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 41,
+        "sample_words": 27490,
+        "mojibake_hits": 0,
+        "script_detected": "Other",
+        "script_expected": "Devanagari",
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 94.3,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 5.6,
+            "detail": "41/41 rows have mean word length <2.5 or >12 (100.0%)"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "intra_doc_repetition",
+            "dimension_deduction": 0.53,
+            "weighted_impact": 0.13,
+            "detail": "1/41 rows have >=30% repeated lines or 5-grams (2.4%)"
+          }
+        ]
+      }
+    },
+    "sarvamai/samvaad-hi-v1": {
+      "id": "sarvamai/samvaad-hi-v1",
+      "lang": "hi",
+      "stage": "sft",
+      "score": 87,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 97/100 (ready); Script mismatch (detected Latin, expected Devanagari).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 52,
+        "hygiene": 97,
+        "value": 92,
+        "verification": 100
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Script mismatch (detected Latin, expected Devanagari)",
+        "Weak Hindi function-word presence (3.4%, possible non-Hindi leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 32,
+        "sample_words": 27133,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Devanagari",
+        "function_word_rate": 0.0338,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 96.6,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "21/32 rows have mean word length <2.5 or >12 (65.6%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "low_information_density",
+            "dimension_deduction": 0.13,
+            "weighted_impact": 0.02,
+            "detail": "1/32 rows have zlib ratio <0.18 (repetitive/template) (3.1%)"
+          }
+        ]
+      }
+    },
+    "sarvamai/mmlu-indic": {
+      "id": "sarvamai/mmlu-indic",
+      "lang": "hi",
+      "stage": "eval",
+      "score": 83,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native curated; mit; dataset-quality skill 87/100 (ready); Script mismatch (detected Other, expected Devanagari).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 52,
+        "hygiene": 87,
+        "value": 96,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "bn/validation",
+      "linguistic_notes": [
+        "Script mismatch (detected Other, expected Devanagari)",
+        "Weak Hindi function-word presence (0.0%, possible non-Hindi leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 8027,
+        "mojibake_hits": 0,
+        "script_detected": "Other",
+        "script_expected": "Devanagari",
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 86.7,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 35.0,
+            "weighted_impact": 5.25,
+            "detail": "14/60 rows missing required content (23.3%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "60/60 assistant replies have <3 words (100.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "60/60 rows have mean word length <2.5 or >12 (100.0%)"
+          }
+        ]
+      }
+    },
+    "sarvamai/indic-diarbench": {
+      "id": "sarvamai/indic-diarbench",
+      "lang": "hi",
+      "stage": "speech",
+      "score": 84,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Script mismatch (detected Other, expected Devanagari).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 52,
+        "hygiene": 88,
+        "value": 86,
+        "verification": 93
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "Assamese/test",
+      "linguistic_notes": [
+        "Script mismatch (detected Other, expected Devanagari)",
+        "Weak Hindi function-word presence (0.0%, possible non-Hindi leakage)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 15,
+        "sample_words": 7046,
+        "mojibake_hits": 0,
+        "script_detected": "Other",
+        "script_expected": "Devanagari",
+        "function_word_rate": 0.0,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 88.5,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "15/15 rows below 30 words (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 22.5,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.300 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0": {
+      "id": "ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0",
+      "lang": "tr",
+      "stage": "pretraining",
+      "score": 95,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 94/100 (ready); Intact Turkish diacritics (10.3%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 96,
+        "hygiene": 94,
+        "value": 92,
+        "verification": 100
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Turkish diacritics (10.3%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 38,
+        "sample_words": 23630,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.1035,
+        "function_word_rate": 0.0898,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 93.8,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "intra_doc_repetition",
+            "dimension_deduction": 16.55,
+            "weighted_impact": 4.14,
+            "detail": "6/38 rows have >=30% repeated lines or 5-grams (15.8%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "non_prose_gibberish",
+            "dimension_deduction": 4.89,
+            "weighted_impact": 1.37,
+            "detail": "3/38 Latin-script rows lack natural function words (7.9%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 2.32,
+            "weighted_impact": 0.65,
+            "detail": "3/38 rows below 30 words (7.9%)"
+          }
+        ]
+      }
+    },
+    "AlicanKiraz0/Turkish-Finance-SFT-Dataset": {
+      "id": "AlicanKiraz0/Turkish-Finance-SFT-Dataset",
+      "lang": "tr",
+      "stage": "sft",
+      "score": 90,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; mit; dataset-quality skill 68/100 (needs_cleaning); Intact Turkish diacritics (8.1%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 68,
+        "value": 92,
+        "verification": 87
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Turkish diacritics (8.1%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 13,
+        "sample_words": 23079,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.081,
+        "function_word_rate": 0.0731,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 68.4,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "12/13 exact duplicate rows (92.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "13/13 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "AlicanKiraz0/Turkish-CoT-Instruct-Dataset": {
+      "id": "AlicanKiraz0/Turkish-CoT-Instruct-Dataset",
+      "lang": "tr",
+      "stage": "reasoning",
+      "score": 93,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; Intact Turkish diacritics (6.2%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 84
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Intact Turkish diacritics (6.2%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 37,
+        "sample_words": 29414,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0616,
+        "function_word_rate": 0.0437,
+        "translationese_hits": 0
+      }
+    },
+    "ytu-ce-cosmos/tubitak-science-olympiad-tr": {
+      "id": "ytu-ce-cosmos/tubitak-science-olympiad-tr",
+      "lang": "tr",
+      "stage": "eval",
+      "score": 90,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Turkish diacritics (8.2%).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 92,
+        "linguistic": 96,
+        "hygiene": 65,
+        "value": 96,
+        "verification": 90
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/bilgisayar",
+      "linguistic_notes": [
+        "Intact Turkish diacritics (8.2%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 17802,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "diacritic_rate": 0.0816,
+        "function_word_rate": 0.0589,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 64.7,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "59/60 exact duplicate rows (98.3%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "60/60 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "diversity",
+            "reason": "low_lexical_diversity",
+            "dimension_deduction": 30.0,
+            "weighted_impact": 4.5,
+            "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+          }
+        ]
+      }
+    },
+    "issai/Turkish_Speech_Corpus": {
+      "id": "issai/Turkish_Speech_Corpus",
+      "lang": "tr",
+      "stage": "speech",
+      "score": 91,
+      "grade": "A",
+      "tier": "rubric",
+      "reason": "Native human-written; mit; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 86,
+        "verification": 80
+      },
+      "audited_at": "2026-12-04"
+    },
+    "indonlp/cendol_collection_v2": {
+      "id": "indonlp/cendol_collection_v2",
+      "lang": "id",
+      "stage": "sft",
+      "score": 92,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 89/100 (ready); Strong Indonesian function-word density (13%).",
+      "dimensions": {
+        "provenance": 92,
+        "license": 98,
+        "linguistic": 96,
+        "hygiene": 89,
+        "value": 92,
+        "verification": 72
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Strong Indonesian function-word density (13%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 6932,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "function_word_rate": 0.1317,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 89.2,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "diversity",
+            "reason": "templated_prompt_prefixes",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 3.75,
+            "detail": "100.0% of prompts start with 'silakan ciptakan puisi yang...'"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "duplicate_prompts",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.6,
+            "detail": "98.3% of prompts are exact duplicates"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "non_prose_gibberish",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "58/60 Latin-script rows lack natural function words (96.7%)"
+          }
+        ]
+      }
+    },
+    "indonlp/indonlu": {
+      "id": "indonlp/indonlu",
+      "lang": "id",
+      "stage": "eval",
+      "score": 93,
+      "grade": "A",
+      "tier": "rubric",
+      "reason": "Native human-written; mit; expert rubric verified.",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 88,
+        "hygiene": 86,
+        "value": 96,
+        "verification": 83
+      },
+      "audited_at": "2026-12-04"
+    },
+    "Azzindani/ID_Legal_QA_SynDeepThink": {
+      "id": "Azzindani/ID_Legal_QA_SynDeepThink",
+      "lang": "id",
+      "stage": "reasoning",
+      "score": 86,
+      "grade": "B",
+      "tier": "audited",
+      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 97/100 (ready); Strong Indonesian function-word density (16%).",
+      "dimensions": {
+        "provenance": 68,
+        "license": 92,
+        "linguistic": 96,
+        "hygiene": 97,
+        "value": 86,
+        "verification": 79
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_notes": [
+        "Strong Indonesian function-word density (16%)"
+      ],
+      "linguistic_metrics": {
+        "sample_docs": 21,
+        "sample_words": 21968,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "function_word_rate": 0.1625,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 96.8,
+        "grade": "A",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "non_prose_gibberish",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.2,
+            "detail": "21/21 Latin-script rows lack natural function words (100.0%)"
+          }
+        ]
+      }
+    },
+    "X-lord/Dataset-Text-To-Speech-Indonesia": {
+      "id": "X-lord/Dataset-Text-To-Speech-Indonesia",
+      "lang": "id",
+      "stage": "speech",
+      "score": 93,
+      "grade": "A",
+      "tier": "audited",
+      "reason": "Native human-written; mit; dataset-quality skill 87/100 (ready).",
+      "dimensions": {
+        "provenance": 98,
+        "license": 98,
+        "linguistic": 92,
+        "hygiene": 87,
+        "value": 86,
+        "verification": 84
+      },
+      "audited_at": "2026-12-04",
+      "sample_split": "default/train",
+      "linguistic_metrics": {
+        "sample_docs": 60,
+        "sample_words": 1462,
+        "mojibake_hits": 0,
+        "script_detected": "Latin",
+        "script_expected": "Latin",
+        "function_word_rate": 0.1122,
+        "translationese_hits": 0
+      },
+      "skill_receipt": {
+        "quality_score": 87.4,
+        "grade": "B",
+        "verdict": "ready",
+        "rows_evaluated": null,
+        "top_issues": [
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 7.0,
+            "detail": "54/60 rows below 30 words (90.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "non_prose_gibberish",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 5.6,
+            "detail": "28/60 Latin-script rows lack natural function words (46.7%)"
+          }
+        ]
+      }
+    }
+  }
+}

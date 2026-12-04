@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dataset Quality Rubric · Open Data Atlas</title>
+<meta name="description" content="Transparent 0–100 dataset quality scoring rubric with per-language grammatical checks, Renaissance Labs dataset-quality receipts, and audited flagship scores.">
+<link rel="icon" href="/assets/mark.png" type="image/png">
+<link rel="canonical" href="https://data.renaissancelabs.eu/quality/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Open Data Atlas">
+<meta property="og:title" content="Dataset Quality Rubric · Open Data Atlas">
+<meta property="og:description" content="Transparent 0–100 dataset quality scoring rubric with per-language grammatical checks, Renaissance Labs dataset-quality receipts, and audited flagship scores.">
+<meta property="og:url" content="https://data.renaissancelabs.eu/quality/">
+<meta property="og:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dataset Quality Rubric · Open Data Atlas">
+<meta name="twitter:description" content="Transparent 0–100 dataset quality scoring rubric with per-language grammatical checks, Renaissance Labs dataset-quality receipts, and audited flagship scores.">
+<meta name="twitter:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
+  <nav class="nav"><a href="/" class="">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="/quality/" class="active">Quality Rubric</a><a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" class="" target="_blank" rel="noopener">Suggest Dataset ↗</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+</header>
+<main><div class="wrap" style="padding-top:36px">
+  <span class="eyebrow">Open Data Quality Rubric · v1.0</span>
+  <h1>Transparent Dataset Quality Scoring</h1>
+  <p class="lede">Every dataset on Open Data Atlas receives a transparent <b>0–100 quality score</b>, letter grade (<b>A–F</b>), evidence tier (<b>Audited</b>, <b>Rubric</b>, or <b>Baseline</b>), and a clear written reason—combining automated structural checks, per-language linguistic rules, and multi-dimensional rubric review.</p>
+
+  <div class="stats-strip" style="margin:20px 0 26px">
+    <div class="stat"><b>60</b><span>Live sample-audited datasets</span></div>
+    <div class="stat"><b>16</b><span>Expert rubric-scored flagships</span></div>
+    <div class="stat"><b>27</b><span>Language grammar rubrics</span></div>
+    <div class="stat"><b>6</b><span>Weighted quality dimensions</span></div>
+  </div>
+
+  <div class="gap-box" style="background:var(--paper-deep);border-color:var(--rule);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+    <div style="max-width:660px">
+      <h2 style="color:var(--ink);margin-bottom:4px">Available as an installable Agent Skill</h2>
+      <p class="card-meta" style="margin:0">Run the exact same per-language linguistic &amp; rubric quality checker locally or in Claude Code / Codex / Antigravity via the <b>multilingual-dataset-quality</b> skill on <a href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener">skills.renaissancelabs.eu ↗</a>.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn" style="margin-top:0" href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener">Open Skill on skills.renaissancelabs.eu ↗</a>
+      <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml" target="_blank" rel="noopener">+ Submit a quality audit ↗</a>
+    </div>
+  </div>
+
+  <section style="margin:28px 0">
+    <span class="eyebrow">Scoring Dimensions (0–100)</span>
+    <h2>How scores are calculated</h2>
+    <div class="scorecard"><div class="sc-item">
+  <b>Provenance &amp; Native Authenticity</b>
+  <span class="sdot s-strong">25% weight</span>
+  <small>Distinguishes native human-written and native-curated data from synthetic generations and machine-translated corpora (which introduce translationese and English cultural bias).</small>
+</div><div class="sc-item">
+  <b>Licence &amp; Openness</b>
+  <span class="sdot s-strong">20% weight</span>
+  <small>Prioritizes clear, permissive open licences (CC0, MIT, Apache-2.0, CC-BY, ODC-BY) over sharealike, non-commercial, or unspecified terms.</small>
+</div><div class="sc-item">
+  <b>Linguistic &amp; Grammatical Quality</b>
+  <span class="sdot s-strong">20% weight</span>
+  <small>Language-specific orthographic, diacritic, morphological, script-purity, and syntactic naturalness checks inspired by COMPLIN.</small>
+</div><div class="sc-item">
+  <b>Hygiene, Dedup &amp; Safety</b>
+  <span class="sdot s-strong">15% weight</span>
+  <small>Schema integrity, exact &amp; MinHash LSH deduplication, Gopher/FineWeb heuristics, zlib information density, and PII/secret hygiene from the dataset-quality skill.</small>
+</div><div class="sc-item">
+  <b>Content &amp; Educational Value</b>
+  <span class="sdot s-strong">10% weight</span>
+  <small>Information density, educational/reasoning utility, domain specificity, and regional relevance inspired by OpenEuroLLM propella-annotations.</small>
+</div><div class="sc-item">
+  <b>Scale &amp; Community Verification</b>
+  <span class="sdot s-strong">10% weight</span>
+  <small>Dataset scale, community adoption (downloads/likes), institutional lab provenance, and whether a direct sample audit has been executed.</small>
+</div></div>
+  </section>
+
+  <section style="margin:28px 0">
+    <span class="eyebrow">3-Layer Quality Control Protocol</span>
+    <h2>Structural · ISO 2859-1 Batch Sampling · Entropic &amp; Perplexity Diagnostics</h2>
+    <div class="grid">
+      <div class="rubric-card">
+        <h3>1. Pharmaceutical Batch Sampling (ISO 2859-1)</h3>
+        <p class="card-meta">Sample size scales proportionally with dataset lot size (N rows) using ISO 2859-1 General Level II seeded random sampling (AQL 1.0% Critical / 2.5% Major), issuing explicit GMP batch states: <b>RELEASED</b>, <b>QUARANTINE</b>, or <b>REJECTED</b>.</p>
+      </div>
+      <div class="rubric-card">
+        <h3>2. Entropic &amp; Perplexity Signals</h3>
+        <p class="card-meta">Measures character &amp; word Shannon entropy, holdout bigram pseudo-perplexity &amp; outlier rates, per-document vs joint-batch zlib bits-per-byte (cross-doc redundancy / template collapse), Zipf power-law slope (&alpha;), and distinct-2 diversity.</p>
+      </div>
+      <div class="rubric-card">
+        <h3>3. Per-Language Linguistic Rubrics</h3>
+        <p class="card-meta">Runs COMPLIN-inspired script purity, diacritic preservation, native function-word density, and anti-translationese checks across 27 languages, paired with structured manual grammar checklists.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin:28px 0">
+    <span class="eyebrow">Prior Art &amp; Methodology</span>
+    <h2>Grounded in open evaluation standards</h2>
+    <div class="rubric-card">
+      <ul>
+        <li><a href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener"><b>Renaissance Labs multilingual-dataset-quality skill ↗</b></a> — Standalone skill implementing this 6-dimension rubric, live HF sample auditing, and 27 per-language linguistic rule profiles.</li>
+        <li><a href="https://skills.renaissancelabs.eu/skill/dataset-quality/" target="_blank" rel="noopener"><b>Renaissance Labs dataset-quality skill ↗</b></a> — Deterministic 0–100 structural, deduplication (exact + MinHash LSH), Gopher/FineWeb heuristics, zlib density, diversity, PII/secret safety, and post-training diagnostics.</li><li><a href="https://github.com/BirgerMoell/complin" target="_blank" rel="noopener"><b>COMPLIN ↗</b></a> — Computational linguistics workbench combining deterministic morphological, orthographic, and readability tools with rubric-guided linguistic verification.</li><li><a href="https://huggingface.co/datasets/openeurollm/propella-annotations" target="_blank" rel="noopener"><b>OpenEuroLLM propella-annotations ↗</b></a> — Multi-dimensional document quality ontology (content integrity, information density, educational value, reasoning indicators, safety/PII, and geographic relevance).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="margin:32px 0">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Audited &amp; Rubric-Scored Datasets</span>
+        <h2>Evaluated Flagship Receipts (76)</h2>
+      </div>
+      <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=quality-audit.yml" target="_blank" rel="noopener">+ Audit another dataset ↗</a>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>Dataset</th><th>Language</th><th>Stage</th><th>Score</th><th>Reason</th></tr></thead>
+        <tbody><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/voilaj/swiss-caselaw" target="_blank" rel="noopener">voilaj/swiss-caselaw</a></td>
+  <td><a href="/languages/de/">German</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">98/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc0-1.0; dataset-quality skill 100/100 (ready); Intact German diacritics (1.6%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/alexandrainst/nst-da" target="_blank" rel="noopener">alexandrainst/nst-da</a></td>
+  <td><a href="/languages/da/">Danish</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">95/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc0-1.0; dataset-quality skill 88/100 (ready); Intact Danish diacritics (3.6%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/aisbergpublicorganization/telegram-news-ua-dataset" target="_blank" rel="noopener">aisbergpublicorganization/telegram-news-ua-dataset</a></td>
+  <td><a href="/languages/uk/">Ukrainian</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">95/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 87/100 (ready); Intact Ukrainian diacritics (4.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/galsenai/wolof_tts" target="_blank" rel="noopener">galsenai/wolof_tts</a></td>
+  <td><a href="/languages/wo/">Wolof</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">95/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); Intact Wolof diacritics (3.6%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0" target="_blank" rel="noopener">ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0</a></td>
+  <td><a href="/languages/tr/">Turkish</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">95/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 94/100 (ready); Intact Turkish diacritics (10.3%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/NbAiLab/norwegian_parliament" target="_blank" rel="noopener">NbAiLab/norwegian_parliament</a></td>
+  <td><a href="/languages/no/">Norwegian</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">94/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 100/100 (ready); Intact Norwegian diacritics (3.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/Goader/kobza" target="_blank" rel="noopener">Goader/kobza</a></td>
+  <td><a href="/languages/uk/">Ukrainian</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">94/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc0-1.0; dataset-quality skill 97/100 (ready); Intact Ukrainian diacritics (7.3%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/Rijgersberg/YouTube-Commons-nl-audio" target="_blank" rel="noopener">Rijgersberg/YouTube-Commons-nl-audio</a></td>
+  <td><a href="/languages/nl/">Dutch</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">94/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 99/100 (ready); Below-typical Dutch diacritic rate (0.1%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/mideind/icelandic_qa_scandeval" target="_blank" rel="noopener">mideind/icelandic_qa_scandeval</a></td>
+  <td><a href="/languages/is/">Icelandic</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">94/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 93/100 (ready); Intact Icelandic diacritics (13.2%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/allganize/RAG-Evaluation-Dataset-KO" target="_blank" rel="noopener">allganize/RAG-Evaluation-Dataset-KO</a></td>
+  <td><a href="/languages/ko/">Korean</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">94/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; dataset-quality skill 89/100 (ready); Strong Korean function-word density (47%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/LumiOpen/instruction-collection-fin" target="_blank" rel="noopener">LumiOpen/instruction-collection-fin</a></td>
+  <td><a href="/languages/fi/">Finnish</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-a">93/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Intact Finnish diacritics (3.8%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/atlasia/MoulSot-Full" target="_blank" rel="noopener">atlasia/MoulSot-Full</a></td>
+  <td><a href="/languages/ar/">Arabic</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">93/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; apache-2.0; dataset-quality skill 93/100 (ready).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/mii-llm/gazzetta-ufficiale" target="_blank" rel="noopener">mii-llm/gazzetta-ufficiale</a></td>
+  <td><a href="/languages/it/">Italian</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">93/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; dataset-quality skill 97/100 (ready); Below-typical Italian diacritic rate (0.6%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/KRX-Data/Won-Instruct" target="_blank" rel="noopener">KRX-Data/Won-Instruct</a></td>
+  <td><a href="/languages/ko/">Korean</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-a">93/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; Strong Korean function-word density (43%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/AlicanKiraz0/Turkish-CoT-Instruct-Dataset" target="_blank" rel="noopener">AlicanKiraz0/Turkish-CoT-Instruct-Dataset</a></td>
+  <td><a href="/languages/tr/">Turkish</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-a">93/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; Intact Turkish diacritics (6.2%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/X-lord/Dataset-Text-To-Speech-Indonesia" target="_blank" rel="noopener">X-lord/Dataset-Text-To-Speech-Indonesia</a></td>
+  <td><a href="/languages/id/">Indonesian</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">93/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; dataset-quality skill 87/100 (ready).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2" target="_blank" rel="noopener">RenaissanceLabsEU/hemma-sv-sft-v0.2</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-a">92/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc-by-4.0; dataset-quality skill 96/100 (ready); Intact Swedish diacritics (3.3%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/LEXam-Benchmark/LEXam" target="_blank" rel="noopener">LEXam-Benchmark/LEXam</a></td>
+  <td><a href="/languages/de/">German</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">92/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Below-typical German diacritic rate (0.8%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BSC-LT/salamandra-guard-dataset" target="_blank" rel="noopener">BSC-LT/salamandra-guard-dataset</a></td>
+  <td><a href="/languages/ca/">Catalan</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">92/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 97/100 (ready); Below-typical Catalan diacritic rate (1.6%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/huggingface-KREW/Ko-AgentBench" target="_blank" rel="noopener">huggingface-KREW/Ko-AgentBench</a></td>
+  <td><a href="/languages/ko/">Korean</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-a">92/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; Strong Korean function-word density (25%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/indonlp/cendol_collection_v2" target="_blank" rel="noopener">indonlp/cendol_collection_v2</a></td>
+  <td><a href="/languages/id/">Indonesian</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-a">92/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 89/100 (ready); Strong Indonesian function-word density (13%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/anakin87/fine-instructions-ita-70k" target="_blank" rel="noopener">anakin87/fine-instructions-ita-70k</a></td>
+  <td><a href="/languages/it/">Italian</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-a">91/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Below-typical Italian diacritic rate (0.8%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/ufal/parczech4speech-segmented" target="_blank" rel="noopener">ufal/parczech4speech-segmented</a></td>
+  <td><a href="/languages/cs/">Czech</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">91/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-2.0; dataset-quality skill 80/100 (ready); Intact Czech diacritics (6.5%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/danish-foundation-models/danish-dynaword" target="_blank" rel="noopener">danish-foundation-models/danish-dynaword</a></td>
+  <td><a href="/languages/da/">Danish</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">90/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc0-1.0; dataset-quality skill 81/100 (ready); Below-typical Danish diacritic rate (1.4%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/vpetukhov/bible_tts_hausa" target="_blank" rel="noopener">vpetukhov/bible_tts_hausa</a></td>
+  <td><a href="/languages/ha/">Hausa</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">90/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-sa-4.0; dataset-quality skill 93/100 (ready); Intact Hausa diacritics (1.1%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/AlicanKiraz0/Turkish-Finance-SFT-Dataset" target="_blank" rel="noopener">AlicanKiraz0/Turkish-Finance-SFT-Dataset</a></td>
+  <td><a href="/languages/tr/">Turkish</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-a">90/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; dataset-quality skill 68/100 (needs_cleaning); Intact Turkish diacritics (8.1%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/ytu-ce-cosmos/tubitak-science-olympiad-tr" target="_blank" rel="noopener">ytu-ce-cosmos/tubitak-science-olympiad-tr</a></td>
+  <td><a href="/languages/tr/">Turkish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">90/100 · A <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Turkish diacritics (8.2%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/UkrainianCatholicUniversity/rukopys" target="_blank" rel="noopener">UkrainianCatholicUniversity/rukopys</a></td>
+  <td><a href="/languages/uk/">Ukrainian</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Ukrainian diacritics (4.7%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/projecte-aina/RAG_Multilingual" target="_blank" rel="noopener">projecte-aina/RAG_Multilingual</a></td>
+  <td><a href="/languages/ca/">Catalan</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc-by-sa-4.0; dataset-quality skill 100/100 (ready); Below-typical Catalan diacritic rate (1.5%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/mideind/icelandic-error-corpus-IceEC" target="_blank" rel="noopener">mideind/icelandic-error-corpus-IceEC</a></td>
+  <td><a href="/languages/is/">Icelandic</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Icelandic diacritics (12.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/swedish-public-decisions-v1" target="_blank" rel="noopener">RenaissanceLabsEU/swedish-public-decisions-v1</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">88/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (3.2%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/alexandrainst/scandi-qa" target="_blank" rel="noopener">alexandrainst/scandi-qa</a></td>
+  <td><a href="/languages/no/">Norwegian</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">88/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-sa-4.0; dataset-quality skill 89/100 (ready); Below-typical Norwegian diacritic rate (0.8%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/cardiffnlp/databench" target="_blank" rel="noopener">cardiffnlp/databench</a></td>
+  <td><a href="/languages/es/">Spanish</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-b">87/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; dataset-quality skill 96/100 (ready); Low Spanish diacritic rate (0.0% &lt; 1.5%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/mii-llm/ifeval-ita" target="_blank" rel="noopener">mii-llm/ifeval-ita</a></td>
+  <td><a href="/languages/it/">Italian</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">87/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 88/100 (ready); Low Italian diacritic rate (0.3% &lt; 0.8%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/mideind/icelandic-winogrande" target="_blank" rel="noopener">mideind/icelandic-winogrande</a></td>
+  <td><a href="/languages/is/">Icelandic</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-b">87/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc-by-4.0; dataset-quality skill 60/100 (needs_cleaning); Intact Icelandic diacritics (12.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/sarvamai/samvaad-hi-v1" target="_blank" rel="noopener">sarvamai/samvaad-hi-v1</a></td>
+  <td><a href="/languages/hi/">Hindi</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">87/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 97/100 (ready); Script mismatch (detected Latin, expected Devanagari).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BramVanroy/ultra_feedback_dutch_cleaned" target="_blank" rel="noopener">BramVanroy/ultra_feedback_dutch_cleaned</a></td>
+  <td><a href="/languages/nl/">Dutch</a></td>
+  <td><span class="tag">preference</span></td>
+  <td><span class="q-badge q-b">86/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; apache-2.0; dataset-quality skill 84/100 (ready); Intact Dutch diacritics (0.1%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/Azzindani/ID_Legal_QA_SynDeepThink" target="_blank" rel="noopener">Azzindani/ID_Legal_QA_SynDeepThink</a></td>
+  <td><a href="/languages/id/">Indonesian</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-b">86/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; cc-by-4.0; dataset-quality skill 97/100 (ready); Strong Indonesian function-word density (16%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/anakin87/evol-dpo-ita-reranked" target="_blank" rel="noopener">anakin87/evol-dpo-ita-reranked</a></td>
+  <td><a href="/languages/it/">Italian</a></td>
+  <td><span class="tag">preference</span></td>
+  <td><span class="q-badge q-b">85/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; apache-2.0; dataset-quality skill 97/100 (ready); Below-typical Italian diacritic rate (0.6%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/llm-jp/magpie-sft-v1.0" target="_blank" rel="noopener">llm-jp/magpie-sft-v1.0</a></td>
+  <td><a href="/languages/ja/">Japanese</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">85/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; apache-2.0; dataset-quality skill 93/100 (ready); Strong Japanese function-word density (77%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/ai4bharat/sangraha" target="_blank" rel="noopener">ai4bharat/sangraha</a></td>
+  <td><a href="/languages/hi/">Hindi</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-b">85/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc-by-4.0; dataset-quality skill 94/100 (ready); Script mismatch (detected Other, expected Devanagari).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/SlayerLab/polish-dynaword" target="_blank" rel="noopener">SlayerLab/polish-dynaword</a></td>
+  <td><a href="/languages/pl/">Polish</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-b">84/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc-by-sa-4.0; dataset-quality skill 87/100 (ready); Below-typical Polish diacritic rate (2.2%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/tasksource/esci" target="_blank" rel="noopener">tasksource/esci</a></td>
+  <td><a href="/languages/es/">Spanish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">84/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Spanish diacritic rate (0.0% &lt; 1.5%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/klue/klue" target="_blank" rel="noopener">klue/klue</a></td>
+  <td><a href="/languages/ko/">Korean</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">84/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-sa-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Latin, expected CJK).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/sarvamai/indic-diarbench" target="_blank" rel="noopener">sarvamai/indic-diarbench</a></td>
+  <td><a href="/languages/hi/">Hindi</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-b">84/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Script mismatch (detected Other, expected Devanagari).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/practice" target="_blank" rel="noopener">RenaissanceLabsEU/practice</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-b">83/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BramVanroy/ultrachat_200k_dutch" target="_blank" rel="noopener">BramVanroy/ultrachat_200k_dutch</a></td>
+  <td><a href="/languages/nl/">Dutch</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">83/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Translated (−provenance); apache-2.0; dataset-quality skill 100/100 (ready); Intact Dutch diacritics (0.1%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/sarvamai/mmlu-indic" target="_blank" rel="noopener">sarvamai/mmlu-indic</a></td>
+  <td><a href="/languages/hi/">Hindi</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">83/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; dataset-quality skill 87/100 (ready); Script mismatch (detected Other, expected Devanagari).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/masakhane/masakhanews" target="_blank" rel="noopener">masakhane/masakhanews</a></td>
+  <td><a href="/languages/sw/">Swahili</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">82/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Other, expected Latin).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/birgermoell/swedish-personas" target="_blank" rel="noopener">birgermoell/swedish-personas</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">81/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (4.5%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/RyeAI/danish-asr-leaderboard" target="_blank" rel="noopener">RyeAI/danish-asr-leaderboard</a></td>
+  <td><a href="/languages/da/">Danish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">81/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; dataset-quality skill 65/100 (needs_cleaning); Low Danish diacritic rate (0.0% &lt; 1.5%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/nvidia/Nemotron-Personas-France" target="_blank" rel="noopener">nvidia/Nemotron-Personas-France</a></td>
+  <td><a href="/languages/fr/">French</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">81/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact French diacritics (3.4%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/ufal/cus-qa" target="_blank" rel="noopener">ufal/cus-qa</a></td>
+  <td><a href="/languages/cs/">Czech</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">81/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; dataset-quality skill 65/100 (needs_cleaning); Low Czech diacritic rate (0.6% &lt; 4.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/birgermoell/oellm-math-rlvr" target="_blank" rel="noopener">birgermoell/oellm-math-rlvr</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-b">80/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Swedish diacritic rate (0.0% &lt; 2.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/birgermoell/oellm-dpo-metadataset" target="_blank" rel="noopener">birgermoell/oellm-dpo-metadataset</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">preference</span></td>
+  <td><span class="q-badge q-b">80/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; apache-2.0; dataset-quality skill 67/100 (needs_cleaning); Low Swedish diacritic rate (0.0% &lt; 2.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/machinekind/polish-synthetic-speech-voxcpm2-v2" target="_blank" rel="noopener">machinekind/polish-synthetic-speech-voxcpm2-v2</a></td>
+  <td><a href="/languages/pl/">Polish</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-b">80/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; cc-by-sa-4.0; dataset-quality skill 88/100 (ready); Intact Polish diacritics (5.5%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/llm-jp/oasst1-21k-ja" target="_blank" rel="noopener">llm-jp/oasst1-21k-ja</a></td>
+  <td><a href="/languages/ja/">Japanese</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">80/100 · B <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Translated (−provenance); apache-2.0; dataset-quality skill 95/100 (ready); Strong Japanese function-word density (73%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/llm-jp/databricks-dolly-15k-ja" target="_blank" rel="noopener">llm-jp/databricks-dolly-15k-ja</a></td>
+  <td><a href="/languages/ja/">Japanese</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-c">76/100 · C <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Translated (−provenance); cc-by-sa-3.0; dataset-quality skill 90/100 (ready); Strong Japanese function-word density (71%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/RenaissanceLabsEU/danish-personas-6m" target="_blank" rel="noopener">RenaissanceLabsEU/danish-personas-6m</a></td>
+  <td><a href="/languages/da/">Danish</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-c">74/100 · C <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.7%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/NASK-PIB/a-art-jailbreaks" target="_blank" rel="noopener">NASK-PIB/a-art-jailbreaks</a></td>
+  <td><a href="/languages/pl/">Polish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-c">74/100 · C <span class="q-tier">★ Audited</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc-by-nc-4.0; dataset-quality skill 86/100 (ready); Low Polish diacritic rate (0.0% &lt; 3.0%).</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/indonlp/indonlu" target="_blank" rel="noopener">indonlp/indonlu</a></td>
+  <td><a href="/languages/id/">Indonesian</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">93/100 · A <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/NbAiLab/NPSC" target="_blank" rel="noopener">NbAiLab/NPSC</a></td>
+  <td><a href="/languages/no/">Norwegian</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">92/100 · A <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc0-1.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BirgerMoell/swedish-medical-benchmark" target="_blank" rel="noopener">BirgerMoell/swedish-medical-benchmark</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">91/100 · A <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/mpsilfve/finer" target="_blank" rel="noopener">mpsilfve/finer</a></td>
+  <td><a href="/languages/fi/">Finnish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-a">91/100 · A <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/issai/Turkish_Speech_Corpus" target="_blank" rel="noopener">issai/Turkish_Speech_Corpus</a></td>
+  <td><a href="/languages/tr/">Turkish</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">91/100 · A <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; mit; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/KBLab/riksdagen-records" target="_blank" rel="noopener">KBLab/riksdagen-records</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-a">90/100 · A <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc0-1.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/Bingsu/zeroth-korean" target="_blank" rel="noopener">Bingsu/zeroth-korean</a></td>
+  <td><a href="/languages/ko/">Korean</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-a">90/100 · A <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BirgerMoell/svenska-rl" target="_blank" rel="noopener">BirgerMoell/svenska-rl</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BirgerMoell/european-rl" target="_blank" rel="noopener">BirgerMoell/european-rl</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">reasoning</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BirgerMoell/svea-eval" target="_blank" rel="noopener">BirgerMoell/svea-eval</a></td>
+  <td><a href="/languages/sv/">Swedish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; mit; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/carolina-c4ai/corpus-carolina" target="_blank" rel="noopener">carolina-c4ai/corpus-carolina</a></td>
+  <td><a href="/languages/pt/">Portuguese</a></td>
+  <td><span class="tag">pretraining</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/UdS-LSV/hausa_voa_ner" target="_blank" rel="noopener">UdS-LSV/hausa_voa_ner</a></td>
+  <td><a href="/languages/ha/">Hausa</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/projecte-aina/parlament_parla" target="_blank" rel="noopener">projecte-aina/parlament_parla</a></td>
+  <td><a href="/languages/ca/">Catalan</a></td>
+  <td><span class="tag">speech</span></td>
+  <td><span class="q-badge q-b">89/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-4.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/BSC-LT/ALIA-2606-SFT" target="_blank" rel="noopener">BSC-LT/ALIA-2606-SFT</a></td>
+  <td><a href="/languages/ca/">Catalan</a></td>
+  <td><span class="tag">sft</span></td>
+  <td><span class="q-badge q-b">88/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native curated; cc-by-4.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/TurkuNLP/turku_paraphrase_corpus" target="_blank" rel="noopener">TurkuNLP/turku_paraphrase_corpus</a></td>
+  <td><a href="/languages/fi/">Finnish</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-b">86/100 · B <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Native human-written; cc-by-sa-4.0; expert rubric verified.</td>
+</tr><tr>
+  <td><a class="ds-title" href="https://huggingface.co/datasets/unicamp-dl/mmarco" target="_blank" rel="noopener">unicamp-dl/mmarco</a></td>
+  <td><a href="/languages/pt/">Portuguese</a></td>
+  <td><span class="tag">eval</span></td>
+  <td><span class="q-badge q-c">73/100 · C <span class="q-tier">✓ Rubric</span></span></td>
+  <td style="font-size:13px;color:var(--ink-soft)">Translated (−provenance); apache-2.0; expert rubric verified.</td>
+</tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section style="margin:36px 0">
+    <span class="eyebrow">COMPLIN-Inspired Linguistic Checks</span>
+    <h2>Per-Language Grammatical &amp; Orthographic Rules (27 languages)</h2>
+    <p class="card-meta" style="margin-bottom:16px">Each language defines script purity, diacritic preservation thresholds, native function-word density, grammatical checks, and anti-translationese markers.</p>
+    <div class="grid"><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/am/" style="text-decoration:none">Amharic <small style="color:var(--ink-soft)">(am)</small></a></h3>
+    <span class="tag">Other</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>N/A (script-level checks)</code></p>
+  <ul><li>Clean Ethiopic (Ge&#x27;ez) Unicode script (U+1200–U+137F) with Ethiopic punctuation (።/፣).</li><li>Natural SOV word order and Amharic verbal morphology.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/ar/" style="text-decoration:none">Arabic <small style="color:var(--ink-soft)">(ar)</small></a></h3>
+    <span class="tag">Arabic</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>N/A (script-level checks)</code></p>
+  <ul><li>Clean Arabic Unicode shaping (no isolated presentation forms U+FB50–U+FEFF or reversed RTL strings).</li><li>Clear separation/labelling of Modern Standard Arabic (MSA) vs regional dialects (Darija, Levantine, Gulf, Egyptian).</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/bm/" style="text-decoration:none">Bambara <small style="color:var(--ink-soft)">(bm)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ɛ ɔ ɲ ŋ</code></p>
+  <ul><li>Preservation of Bambara open vowels and nasals (ɛ/ɔ/ɲ/ŋ) in standard Malian orthography.</li><li>Natural SOV + predicate marker (bɛ/tɛ/ye/ka) syntax.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/ca/" style="text-decoration:none">Catalan <small style="color:var(--ink-soft)">(ca)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>à é è í ï ó ò ú ü ç ·</code></p>
+  <ul><li>Intact Catalan diacritics, cedilla (ç), and ela geminada (l·l) — distinct from Spanish.</li><li>Correct Catalan weak pronouns (pronoms febles) and apostrophe contractions.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/cs/" style="text-decoration:none">Czech <small style="color:var(--ink-soft)">(cs)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>á č ď é ě í ň ó ř š ť ú ů ý ž</code></p>
+  <ul><li>Intact Czech háček and čárka diacritics (č/ř/š/ž/ě/ů/á/í/ý) — zero tolerance for ASCII stripping.</li><li>Accurate 7-case inflection and clitic second-position placement (Wackernagel&#x27;s law).</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/da/" style="text-decoration:none">Danish <small style="color:var(--ink-soft)">(da)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>æ ø å</code></p>
+  <ul><li>Distinction from Norwegian Bokmål (Danish soft consonants b/d/g, af vs av, ikke/et).</li><li>V2 word order, intact æ/ø/å diacritics, and standard Danish compound formation.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/nl/" style="text-decoration:none">Dutch <small style="color:var(--ink-soft)">(nl)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ë é ï ö</code></p>
+  <ul><li>V2 main-clause order and verb-final subordinate clauses; correct de/het gender agreement.</li><li>Proper Dutch closed compound nouns (avoid English-style space-splitting).</li><li>Correct trema (ë/ï) and ij/ei orthography.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/fi/" style="text-decoration:none">Finnish <small style="color:var(--ink-soft)">(fi)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ä ö</code></p>
+  <ul><li>Vowel harmony (front ä/ö/y vs back a/o/u) preserved across agglutinative case suffixes.</li><li>Natural 15-case inflectional morphology without English prepositional calques.</li><li>Intact ä/ö diacritics and double-consonant/vowel quantity distinctions.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/fr/" style="text-decoration:none">French <small style="color:var(--ink-soft)">(fr)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>é è ê à ç ù ô</code></p>
+  <ul><li>Intact French accents (é/è/ê/à/ç/ô/î/û) — penalize accent-stripped text.</li><li>Gender/number agreement across determiners, nouns, and adjectives.</li><li>Natural French syntax and punctuation conventions without English passive calques.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/de/" style="text-decoration:none">German <small style="color:var(--ink-soft)">(de)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ä ö ü ß</code></p>
+  <ul><li>Consistent German noun capitalization (Großschreibung).</li><li>Verb-second (V2) main clauses and verb-final subordinate clauses (Nebensätze).</li><li>Intact ä/ö/ü/ß orthography and accurate case agreement (Nominativ/Akkusativ/Dativ/Genitiv).</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/ha/" style="text-decoration:none">Hausa <small style="color:var(--ink-soft)">(ha)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ɓ ɗ ƙ ƴ</code></p>
+  <ul><li>Preservation of Hausa hooked letters (ɓ/ɗ/ƙ/ƴ) in Boko orthography where applicable.</li><li>Natural Hausa tense-aspect-mood (TAM) markers and grammatical gender agreement.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/hi/" style="text-decoration:none">Hindi <small style="color:var(--ink-soft)">(hi)</small></a></h3>
+    <span class="tag">Devanagari</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>N/A (script-level checks)</code></p>
+  <ul><li>Clean Devanagari script (Unicode U+0900–U+097F; avoid unintended Romanized Hinglish in formal Hindi).</li><li>Correct matra/virama composition and postpositional SOV syntax.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/is/" style="text-decoration:none">Icelandic <small style="color:var(--ink-soft)">(is)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>þ ð á é í ó ú ý æ ö</code></p>
+  <ul><li>Preservation of Icelandic-specific characters þ/ð and acute vowels (á/é/í/ó/ú/ý/æ/ö).</li><li>Accurate four-case inflection (nominative/accusative/dative/genitive) and grammatical gender.</li><li>Idiomatic Icelandic vocabulary rather than raw English loanword calques.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/id/" style="text-decoration:none">Indonesian <small style="color:var(--ink-soft)">(id)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>N/A (script-level checks)</code></p>
+  <ul><li>Natural Indonesian affixation (meN-/ber-/di-/-kan/-an) and EYD/PUEBI orthography.</li><li>Distinction from Malay where domain-specific legal/public-sector terminology matters.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/it/" style="text-decoration:none">Italian <small style="color:var(--ink-soft)">(it)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>à è é ì ò ù</code></p>
+  <ul><li>Correct grave/acute final accents (è/é/perché/città/più) and apostrophe elisions (l&#x27;acqua, un&#x27;altra).</li><li>Natural Italian articulated prepositions (del, nel, sul) and subjunctive usage.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/ja/" style="text-decoration:none">Japanese <small style="color:var(--ink-soft)">(ja)</small></a></h3>
+    <span class="tag">CJK</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>N/A (script-level checks)</code></p>
+  <ul><li>Natural Kanji + Hiragana + Katakana mix (avoid broken half-width katakana or Chinese-only text).</li><li>Consistent politeness register (desu/masu vs plain form) within a response.</li><li>Correct particle usage (は/が/を/に/で) without literal English pronoun overuse.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/ko/" style="text-decoration:none">Korean <small style="color:var(--ink-soft)">(ko)</small></a></h3>
+    <span class="tag">CJK</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>N/A (script-level checks)</code></p>
+  <ul><li>Intact composed Hangul syllables (no decomposed Jamo corruption or encoding artifacts).</li><li>Natural spacing (띄어쓰기), particle attachment, and consistent honorific register (해요체/합쇼체).</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/no/" style="text-decoration:none">Norwegian <small style="color:var(--ink-soft)">(no)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>æ ø å</code></p>
+  <ul><li>Consistent Bokmål or Nynorsk orthography (avoid unintended Danish/Swedish mixing within documents).</li><li>V2 main-clause word order and intact æ/ø/å diacritics.</li><li>Proper Norwegian compound nouns (no særskriving).</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/pl/" style="text-decoration:none">Polish <small style="color:var(--ink-soft)">(pl)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ą ć ę ł ń ó ś ź ż</code></p>
+  <ul><li>Intact Polish diacritics (ą/ć/ę/ł/ń/ó/ś/ź/ż) — high penalty for ASCII-stripped Polish.</li><li>Accurate 7-case nominal declension and perfective/imperfective verb aspect.</li><li>Natural Polish punctuation (commas before że/który/aby).</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/pt/" style="text-decoration:none">Portuguese <small style="color:var(--ink-soft)">(pt)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ã õ ç á é í ó ú ê â</code></p>
+  <ul><li>Intact Portuguese nasal vowels (ã/õ), cedilla (ç), and acute/circumflex accents.</li><li>Clear distinction between Brazilian (pt-BR) and European (pt-PT) registers where relevant.</li><li>Natural clitic placement and verb conjugation.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/es/" style="text-decoration:none">Spanish <small style="color:var(--ink-soft)">(es)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>á é í ó ú ñ</code></p>
+  <ul><li>Intact Spanish diacritics (á/é/í/ó/ú/ñ) and inverted punctuation (¿/¡) where appropriate.</li><li>Accurate ser/estar, subjunctive mood, and gender/number agreement.</li><li>Regional register awareness (Spain vs Latin American varieties).</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/sw/" style="text-decoration:none">Swahili <small style="color:var(--ink-soft)">(sw)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>N/A (script-level checks)</code></p>
+  <ul><li>Accurate Bantu noun-class concord (m-/wa-, ki-/vi-, n-/n-) across adjectives and verbal prefixes.</li><li>Natural East African idiomatic phrasing rather than word-for-word English translation.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/sv/" style="text-decoration:none">Swedish <small style="color:var(--ink-soft)">(sv)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>å ä ö</code></p>
+  <ul><li>V2 word-order preservation in main clauses (inverted subject-verb after fronted adverbials, not English SVO calques).</li><li>Correct Swedish compound nouns (särskrivning detection — avoid English-style split compounds).</li><li>Intact å/ä/ö diacritics (no ASCII-stripped a/o corruption or UTF-8 mojibake).</li><li>Natural Swedish definite suffix morphology (-en/-et/-na) and en/ett gender agreement.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/tr/" style="text-decoration:none">Turkish <small style="color:var(--ink-soft)">(tr)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ç ğ ı İ ö ş ü</code></p>
+  <ul><li>Intact Turkish dotted/dotless i/İ/ı/I and ç/ğ/ö/ş/ü — penalize ASCII-stripped Turkish.</li><li>Front/back &amp; rounded/unrounded vowel harmony across agglutinative suffixes.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/uk/" style="text-decoration:none">Ukrainian <small style="color:var(--ink-soft)">(uk)</small></a></h3>
+    <span class="tag">Cyrillic</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>і ї є ґ</code></p>
+  <ul><li>Ukrainian Cyrillic purity (і/ї/є/ґ present; no unintended Russian ы/э/ё/ъ contamination).</li><li>Accurate 7-case declension (including vocative) and native Ukrainian lexical choices.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/wo/" style="text-decoration:none">Wolof <small style="color:var(--ink-soft)">(wo)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>é ë ñ ŋ ó à</code></p>
+  <ul><li>Standardized Wolof orthography (ë/ñ/ŋ/é/ó) and accurate noun-class determiners (b-/g-/j-/l-/m-/s-/w-).</li><li>Avoid unlabelled French code-switching in monolingual Wolof corpora.</li></ul>
+</div><div class="rubric-card">
+  <div class="card-top">
+    <h3><a href="/languages/yo/" style="text-decoration:none">Yoruba <small style="color:var(--ink-soft)">(yo)</small></a></h3>
+    <span class="tag">Latin</span>
+  </div>
+  <p class="card-meta" style="margin:6px 0 8px"><b>Key diacritics / markers:</b> <code>ẹ ọ ṣ á à é è í ì ó ò ú ù</code></p>
+  <ul><li>CRITICAL: Preservation of Yoruba tone marks and underdots (ẹ/ọ/ṣ + acute/grave tones) — diacritic-stripped Yoruba loses lexical meaning.</li><li>Natural serial verb constructions and native orthography.</li></ul>
+</div></div>
+  </section>
+</div></main>
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot 2026-11-26) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" target="_blank" rel="noopener">Suggest a dataset ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute via PR ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas" target="_blank" rel="noopener">GitHub ↗</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
