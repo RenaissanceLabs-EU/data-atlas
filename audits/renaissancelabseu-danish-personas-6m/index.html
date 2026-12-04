@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quality Audit: RenaissanceLabsEU/danish-personas-6m · Open Data Atlas</title>
-<meta name="description" content="RenaissanceLabsEU/danish-personas-6m quality audit (74/100, Grade C, QC REJECTED): Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.9%); QC REJECTED (90/6043912 sampled).">
+<meta name="description" content="RenaissanceLabsEU/danish-personas-6m quality audit (74/100, Grade C, QC REJECTED): Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.7%); QC REJECTED (100/6043912 sampled).">
 <link rel="icon" href="/assets/mark.png" type="image/png">
 <link rel="canonical" href="https://data.renaissancelabs.eu/audits/renaissancelabseu-danish-personas-6m/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Data Atlas">
 <meta property="og:title" content="Quality Audit: RenaissanceLabsEU/danish-personas-6m · Open Data Atlas">
-<meta property="og:description" content="RenaissanceLabsEU/danish-personas-6m quality audit (74/100, Grade C, QC REJECTED): Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.9%); QC REJECTED (90/6043912 sampled).">
+<meta property="og:description" content="RenaissanceLabsEU/danish-personas-6m quality audit (74/100, Grade C, QC REJECTED): Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.7%); QC REJECTED (100/6043912 sampled).">
 <meta property="og:url" content="https://data.renaissancelabs.eu/audits/renaissancelabseu-danish-personas-6m/">
 <meta property="og:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quality Audit: RenaissanceLabsEU/danish-personas-6m · Open Data Atlas">
-<meta name="twitter:description" content="RenaissanceLabsEU/danish-personas-6m quality audit (74/100, Grade C, QC REJECTED): Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.9%); QC REJECTED (90/6043912 sampled).">
+<meta name="twitter:description" content="RenaissanceLabsEU/danish-personas-6m quality audit (74/100, Grade C, QC REJECTED): Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.7%); QC REJECTED (100/6043912 sampled).">
 <meta name="twitter:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -39,7 +39,7 @@
     <span class="tag">cc-by-4.0</span>
     <a class="lab-chip" href="https://huggingface.co/datasets/RenaissanceLabsEU/danish-personas-6m" target="_blank" rel="noopener">Open dataset source ↗</a>
   </div>
-  <p class="lede">Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.9%); QC REJECTED (90/6043912 sampled).</p>
+  <p class="lede">Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.7%); QC REJECTED (100/6043912 sampled).</p>
   <p class="card-meta" style="margin-top:8px">Full-population Danish synthetic personas (6M residents) grounded in live Danmarks Statistik tables.</p>
 
   <section style="margin:24px 0">
@@ -79,24 +79,24 @@
       <span><b>Standard:</b> ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)</span>
       <span><b>Lot Size (N):</b> 6,043,912</span>
       <span><b>Code Letter:</b> <code>Q</code></span>
-      <span><b>Rows Sampled (n):</b> 90 / 1250 target</span>
+      <span><b>Rows Sampled (n):</b> 100 / 1250 target</span>
       <span><b>Split:</b> <code>default/train</code></span>
     </div>
-    <p class="card-meta" style="margin:0 0 8px"><b>Sampling method:</b> <code>hf_stratified_random_windows(seed=42, windows=3)</code></p>
-    <p class="card-meta" style="margin:0 0 8px"><b>Defects found:</b> Critical <code>0</code> (Ac ≤ 21) · Major <code>61</code> (Ac ≤ 21) · Minor <code>0</code></p>
-    <p class="card-meta" style="margin:0"><b>Disposition:</b> <span class="sdot s-missing">REJECTED</span> — Exceeded ISO 2859-1 AQL limit (critical=0/Re=22, major=61/Re=22)</p>
-    <p class="card-meta" style="margin-top:8px"><b>Defect breakdown:</b> <code>non_target_language_leakage</code>: 61</p>
+    <p class="card-meta" style="margin:0 0 8px"><b>Sampling method:</b> <code>hf_first_rows(seed=42)</code></p>
+    <p class="card-meta" style="margin:0 0 8px"><b>Defects found:</b> Critical <code>0</code> (Ac ≤ 21) · Major <code>69</code> (Ac ≤ 21) · Minor <code>0</code></p>
+    <p class="card-meta" style="margin:0"><b>Disposition:</b> <span class="sdot s-missing">REJECTED</span> — Exceeded ISO 2859-1 AQL limit (critical=0/Re=22, major=69/Re=22)</p>
+    <p class="card-meta" style="margin-top:8px"><b>Defect breakdown:</b> <code>non_target_language_leakage</code>: 69</p>
   </div>
 </section>
   <section style="margin:26px 0">
   <span class="eyebrow">Information-Theoretic &amp; Whole-Batch Diagnostics</span>
   <h2>Entropic &amp; Perplexity Measurements</h2>
   <div class="scorecard">
-    <div class="sc-item"><b>Char Entropy</b><span class="sdot s-strong">4.971 bits</span><small>Ideal Latin ~3.8–4.8 bits/char</small></div>
-    <div class="sc-item"><b>Word Entropy</b><span class="sdot s-strong">6.827 bits</span><small>Lexical richness across batch</small></div>
-    <div class="sc-item"><b>Bigram Perplexity</b><span class="sdot s-partial">32.95</span><small>High-PPL outlier rate: 0.0667</small></div>
-    <div class="sc-item"><b>Zlib Density (bpb)</b><span class="sdot s-strong">6.438 / 1.653</span><small>Cross-doc redundancy: 0.743</small></div>
-    <div class="sc-item"><b>Diversity &amp; Zipf</b><span class="sdot s-strong">d2=0.38</span><small>Zipf slope α = 1.11</small></div>
+    <div class="sc-item"><b>Char Entropy</b><span class="sdot s-strong">4.906 bits</span><small>Ideal Latin ~3.8–4.8 bits/char</small></div>
+    <div class="sc-item"><b>Word Entropy</b><span class="sdot s-strong">6.759 bits</span><small>Lexical richness across batch</small></div>
+    <div class="sc-item"><b>Bigram Perplexity</b><span class="sdot s-partial">29.52</span><small>High-PPL outlier rate: 0.08</small></div>
+    <div class="sc-item"><b>Zlib Density (bpb)</b><span class="sdot s-strong">6.303 / 1.572</span><small>Cross-doc redundancy: 0.751</small></div>
+    <div class="sc-item"><b>Diversity &amp; Zipf</b><span class="sdot s-strong">d2=0.373</span><small>Zipf slope α = 1.155</small></div>
   </div>
   <p class="card-meta" style="margin-top:8px"><b>Entropic flags:</b> <code>high_cross_doc_redundancy(template_collapse)</code></p>
 </section>
@@ -104,8 +104,8 @@
   <span class="eyebrow">COMPLIN-Inspired Per-Language Checks (Danish)</span>
   <h2>Linguistic Findings &amp; Grammar Rubric</h2>
   <div class="rubric-card">
-    <p class="card-meta" style="margin-bottom:8px"><b>Measured signals:</b> <code>sample_docs=90</code> · <code>sample_words=2553</code> · <code>mojibake_hits=</code> · <code>script_detected=Latin</code> · <code>script_expected=Latin</code> · <code>diacritic_rate=0.0086</code> · <code>function_word_rate=0.0184</code> · <code>translationese_hits=</code></p>
-    <ul><li>Below-typical Danish diacritic rate (0.9%)</li><li>Weak Danish function-word presence (1.8%, possible non-Danish leakage)</li></ul>
+    <p class="card-meta" style="margin-bottom:8px"><b>Measured signals:</b> <code>sample_docs=100</code> · <code>sample_words=2805</code> · <code>mojibake_hits=</code> · <code>script_detected=Latin</code> · <code>script_expected=Latin</code> · <code>diacritic_rate=0.007</code> · <code>function_word_rate=0.0185</code> · <code>translationese_hits=</code></p>
+    <ul><li>Below-typical Danish diacritic rate (0.7%)</li><li>Weak Danish function-word presence (1.9%, possible non-Danish leakage)</li></ul>
     <h3 style="margin-top:14px;font-size:15px">Manual Grammar Checklist (Danish)</h3><ul><li>Distinction from Norwegian Bokmål (Danish soft consonants b/d/g, af vs av, ikke/et).</li><li>V2 word order, intact æ/ø/å diacritics, and standard Danish compound formation.</li></ul>
   </div>
 </section>
@@ -114,7 +114,7 @@
   <h2>Renaissance Labs <code>dataset-quality</code> Output</h2>
   <div class="rubric-card">
     <p class="card-meta" style="margin-bottom:8px"><b>Skill Score:</b> 64.7/100 (D) · <b>Verdict:</b> <code>needs_cleaning</code> · <b>Rows Evaluated:</b> </p>
-    <ul><li>{&#x27;dimension&#x27;: &#x27;dedup&#x27;, &#x27;reason&#x27;: &#x27;exact_duplicates&#x27;, &#x27;dimension_deduction&#x27;: 45.0, &#x27;weighted_impact&#x27;: 8.1, &#x27;detail&#x27;: &#x27;89/90 exact duplicate rows (98.9%)&#x27;}</li><li>{&#x27;dimension&#x27;: &#x27;schema&#x27;, &#x27;reason&#x27;: &#x27;invalid_or_empty_fields&#x27;, &#x27;dimension_deduction&#x27;: 45.0, &#x27;weighted_impact&#x27;: 6.75, &#x27;detail&#x27;: &#x27;90/90 rows missing required content (100.0%)&#x27;}</li><li>{&#x27;dimension&#x27;: &#x27;diversity&#x27;, &#x27;reason&#x27;: &#x27;low_lexical_diversity&#x27;, &#x27;dimension_deduction&#x27;: 30.0, &#x27;weighted_impact&#x27;: 4.5, &#x27;detail&#x27;: &#x27;MATTR-50 is 0.000 (&lt;0.55 indicates repetitive vocabulary)&#x27;}</li></ul>
+    <ul><li>{&#x27;dimension&#x27;: &#x27;dedup&#x27;, &#x27;reason&#x27;: &#x27;exact_duplicates&#x27;, &#x27;dimension_deduction&#x27;: 45.0, &#x27;weighted_impact&#x27;: 8.1, &#x27;detail&#x27;: &#x27;99/100 exact duplicate rows (99.0%)&#x27;}</li><li>{&#x27;dimension&#x27;: &#x27;schema&#x27;, &#x27;reason&#x27;: &#x27;invalid_or_empty_fields&#x27;, &#x27;dimension_deduction&#x27;: 45.0, &#x27;weighted_impact&#x27;: 6.75, &#x27;detail&#x27;: &#x27;100/100 rows missing required content (100.0%)&#x27;}</li><li>{&#x27;dimension&#x27;: &#x27;diversity&#x27;, &#x27;reason&#x27;: &#x27;low_lexical_diversity&#x27;, &#x27;dimension_deduction&#x27;: 30.0, &#x27;weighted_impact&#x27;: 4.5, &#x27;detail&#x27;: &#x27;MATTR-50 is 0.000 (&lt;0.55 indicates repetitive vocabulary)&#x27;}</li></ul>
   </div>
 </section>
 

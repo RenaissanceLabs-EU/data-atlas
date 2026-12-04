@@ -50,7 +50,7 @@ def main():
             rows, lot_size, plan, split_used, method = [], int(meta.get("rows") or 0), None, None, "expert_rubric_only"
             if is_hf:
                 try:
-                    rows, lot_size, plan, split_used, method = mq.fetch_hf_batch(ds_id, seed=42, max_rows=90, timeout=10)
+                    rows, lot_size, plan, split_used, method = mq.fetch_hf_batch(ds_id, seed=42, max_rows=1250, timeout=12)
                 except Exception:
                     rows, split_used, method = [], None, "hf_api_unavailable_rubric_fallback"
 

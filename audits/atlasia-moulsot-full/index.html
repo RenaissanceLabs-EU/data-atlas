@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quality Audit: atlasia/MoulSot-Full · Open Data Atlas</title>
-<meta name="description" content="atlasia/MoulSot-Full quality audit (94/100, Grade A, QC REJECTED): Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (90/79857 sampled).">
+<meta name="description" content="atlasia/MoulSot-Full quality audit (94/100, Grade A, QC REJECTED): Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (100/79857 sampled).">
 <link rel="icon" href="/assets/mark.png" type="image/png">
 <link rel="canonical" href="https://data.renaissancelabs.eu/audits/atlasia-moulsot-full/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Data Atlas">
 <meta property="og:title" content="Quality Audit: atlasia/MoulSot-Full · Open Data Atlas">
-<meta property="og:description" content="atlasia/MoulSot-Full quality audit (94/100, Grade A, QC REJECTED): Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (90/79857 sampled).">
+<meta property="og:description" content="atlasia/MoulSot-Full quality audit (94/100, Grade A, QC REJECTED): Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (100/79857 sampled).">
 <meta property="og:url" content="https://data.renaissancelabs.eu/audits/atlasia-moulsot-full/">
 <meta property="og:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quality Audit: atlasia/MoulSot-Full · Open Data Atlas">
-<meta name="twitter:description" content="atlasia/MoulSot-Full quality audit (94/100, Grade A, QC REJECTED): Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (90/79857 sampled).">
+<meta name="twitter:description" content="atlasia/MoulSot-Full quality audit (94/100, Grade A, QC REJECTED): Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (100/79857 sampled).">
 <meta name="twitter:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -39,7 +39,7 @@
     <span class="tag">apache-2.0</span>
     <a class="lab-chip" href="https://huggingface.co/datasets/atlasia/MoulSot-Full" target="_blank" rel="noopener">Open dataset source ↗</a>
   </div>
-  <p class="lede">Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (90/79857 sampled).</p>
+  <p class="lede">Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (100/79857 sampled).</p>
   <p class="card-meta" style="margin-top:8px">Open Moroccan Darija speech corpus from AtlasIA.</p>
 
   <section style="margin:24px 0">
@@ -79,24 +79,24 @@
       <span><b>Standard:</b> ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)</span>
       <span><b>Lot Size (N):</b> 79,857</span>
       <span><b>Code Letter:</b> <code>N</code></span>
-      <span><b>Rows Sampled (n):</b> 90 / 500 target</span>
+      <span><b>Rows Sampled (n):</b> 100 / 500 target</span>
       <span><b>Split:</b> <code>100-gt-2.5/train</code></span>
     </div>
     <p class="card-meta" style="margin:0 0 8px"><b>Sampling method:</b> <code>hf_first_rows(seed=42)</code></p>
-    <p class="card-meta" style="margin:0 0 8px"><b>Defects found:</b> Critical <code>0</code> (Ac ≤ 10) · Major <code>49</code> (Ac ≤ 21) · Minor <code>0</code></p>
-    <p class="card-meta" style="margin:0"><b>Disposition:</b> <span class="sdot s-missing">REJECTED</span> — Exceeded ISO 2859-1 AQL limit (critical=0/Re=11, major=49/Re=22)</p>
-    <p class="card-meta" style="margin-top:8px"><b>Defect breakdown:</b> <code>script_mismatch(Latin!= Arabic)</code>: 33, <code>non_target_language_leakage</code>: 16</p>
+    <p class="card-meta" style="margin:0 0 8px"><b>Defects found:</b> Critical <code>0</code> (Ac ≤ 10) · Major <code>52</code> (Ac ≤ 21) · Minor <code>0</code></p>
+    <p class="card-meta" style="margin:0"><b>Disposition:</b> <span class="sdot s-missing">REJECTED</span> — Exceeded ISO 2859-1 AQL limit (critical=0/Re=11, major=52/Re=22)</p>
+    <p class="card-meta" style="margin-top:8px"><b>Defect breakdown:</b> <code>script_mismatch(Latin!= Arabic)</code>: 36, <code>non_target_language_leakage</code>: 16</p>
   </div>
 </section>
   <section style="margin:26px 0">
   <span class="eyebrow">Information-Theoretic &amp; Whole-Batch Diagnostics</span>
   <h2>Entropic &amp; Perplexity Measurements</h2>
   <div class="scorecard">
-    <div class="sc-item"><b>Char Entropy</b><span class="sdot s-strong">5.587 bits</span><small>Ideal Latin ~3.8–4.8 bits/char</small></div>
-    <div class="sc-item"><b>Word Entropy</b><span class="sdot s-strong">9.402 bits</span><small>Lexical richness across batch</small></div>
-    <div class="sc-item"><b>Bigram Perplexity</b><span class="sdot s-partial">451.24</span><small>High-PPL outlier rate: 0.0</small></div>
-    <div class="sc-item"><b>Zlib Density (bpb)</b><span class="sdot s-strong">6.616 / 3.164</span><small>Cross-doc redundancy: 0.522</small></div>
-    <div class="sc-item"><b>Diversity &amp; Zipf</b><span class="sdot s-strong">d2=0.976</span><small>Zipf slope α = 0.525</small></div>
+    <div class="sc-item"><b>Char Entropy</b><span class="sdot s-strong">5.583 bits</span><small>Ideal Latin ~3.8–4.8 bits/char</small></div>
+    <div class="sc-item"><b>Word Entropy</b><span class="sdot s-strong">9.524 bits</span><small>Lexical richness across batch</small></div>
+    <div class="sc-item"><b>Bigram Perplexity</b><span class="sdot s-partial">510.09</span><small>High-PPL outlier rate: 0.0</small></div>
+    <div class="sc-item"><b>Zlib Density (bpb)</b><span class="sdot s-strong">6.61 / 3.131</span><small>Cross-doc redundancy: 0.526</small></div>
+    <div class="sc-item"><b>Diversity &amp; Zipf</b><span class="sdot s-strong">d2=0.975</span><small>Zipf slope α = 0.539</small></div>
   </div>
   <p class="card-meta" style="margin-top:8px">No entropic or template-collapse anomalies detected.</p>
 </section>
@@ -104,7 +104,7 @@
   <span class="eyebrow">COMPLIN-Inspired Per-Language Checks (Arabic)</span>
   <h2>Linguistic Findings &amp; Grammar Rubric</h2>
   <div class="rubric-card">
-    <p class="card-meta" style="margin-bottom:8px"><b>Measured signals:</b> <code>sample_docs=90</code> · <code>sample_words=1236</code> · <code>mojibake_hits=</code> · <code>script_detected=Arabic</code> · <code>script_expected=Arabic</code> · <code>function_word_rate=0.0599</code> · <code>translationese_hits=</code></p>
+    <p class="card-meta" style="margin-bottom:8px"><b>Measured signals:</b> <code>sample_docs=100</code> · <code>sample_words=1384</code> · <code>mojibake_hits=</code> · <code>script_detected=Arabic</code> · <code>script_expected=Arabic</code> · <code>function_word_rate=0.0621</code> · <code>translationese_hits=</code></p>
     <p class="card-meta">Rubric-verified against language standards.</p>
     <h3 style="margin-top:14px;font-size:15px">Manual Grammar Checklist (Arabic)</h3><ul><li>Clean Arabic Unicode shaping (no isolated presentation forms U+FB50–U+FEFF or reversed RTL strings).</li><li>Clear separation/labelling of Modern Standard Arabic (MSA) vs regional dialects (Darija, Levantine, Gulf, Egyptian).</li></ul>
   </div>
@@ -114,7 +114,7 @@
   <h2>Renaissance Labs <code>dataset-quality</code> Output</h2>
   <div class="rubric-card">
     <p class="card-meta" style="margin-bottom:8px"><b>Skill Score:</b> 93.0/100 (A) · <b>Verdict:</b> <code>ready</code> · <b>Rows Evaluated:</b> </p>
-    <ul><li>{&#x27;dimension&#x27;: &#x27;heuristics&#x27;, &#x27;reason&#x27;: &#x27;very_short_examples&#x27;, &#x27;dimension_deduction&#x27;: 25.0, &#x27;weighted_impact&#x27;: 7.0, &#x27;detail&#x27;: &#x27;84/90 rows below 30 words (93.3%)&#x27;}</li></ul>
+    <ul><li>{&#x27;dimension&#x27;: &#x27;heuristics&#x27;, &#x27;reason&#x27;: &#x27;very_short_examples&#x27;, &#x27;dimension_deduction&#x27;: 25.0, &#x27;weighted_impact&#x27;: 7.0, &#x27;detail&#x27;: &#x27;93/100 rows below 30 words (93.0%)&#x27;}</li></ul>
   </div>
 </section>
 

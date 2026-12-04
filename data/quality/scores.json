@@ -16,7 +16,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native curated; mit; Low Swedish diacritic rate (0.0% < 2.0%); QC REJECTED (84/84 sampled).",
+      "reason": "Native curated; mit; Low Swedish diacritic rate (0.0% < 2.0%); QC REJECTED (13/84 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
@@ -30,8 +30,8 @@
         "lot_size": 84,
         "code_letter": "E",
         "target_sample_size": 13,
-        "actual_rows_sampled": 84,
-        "sampling_method": "hf_first_rows(seed=42)",
+        "actual_rows_sampled": 13,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=1, rows=13)",
         "aql_limits": {
           "critical_ac": 0,
           "critical_re": 1,
@@ -40,22 +40,22 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 84,
+          "major": 13,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 84
+            "non_target_language_leakage": 13
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=1, major=84/Re=2)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=1, major=13/Re=2)"
       },
       "linguistic_notes": [
         "Low Swedish diacritic rate (0.0% < 2.0%)",
         "Weak Swedish function-word presence (0.0%, possible non-Swedish leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 84,
-        "sample_words": 18352,
+        "sample_docs": 13,
+        "sample_words": 2951,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
@@ -64,15 +64,15 @@
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.562,
-        "word_entropy_bits": 6.633,
-        "bigram_perplexity": 6.31,
-        "high_ppl_outlier_rate": 0.119,
-        "mean_doc_zlib_bpb": 3.652,
-        "joint_batch_zlib_bpb": 0.209,
-        "cross_doc_redundancy": 0.943,
-        "distinct_2": 0.034,
-        "zipf_alpha": 0.71,
+        "char_entropy_bits": 4.557,
+        "word_entropy_bits": 6.637,
+        "bigram_perplexity": 11.98,
+        "high_ppl_outlier_rate": 0.0,
+        "mean_doc_zlib_bpb": 3.608,
+        "joint_batch_zlib_bpb": 0.719,
+        "cross_doc_redundancy": 0.801,
+        "distinct_2": 0.161,
+        "zipf_alpha": 0.714,
         "entropic_flags": [
           "high_cross_doc_redundancy(template_collapse)",
           "low_bigram_diversity"
@@ -173,26 +173,26 @@
       "dataset": "birgermoell/oellm-math-rlvr",
       "lang": "sv",
       "stage": "reasoning",
-      "score": 83,
+      "score": 81,
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native curated; apache-2.0; dataset-quality skill 73/100 (needs_cleaning); Low Swedish diacritic rate (0.0% < 2.0%); QC REJECTED (60/949289 sampled).",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 73/100 (needs_cleaning); Low Swedish diacritic rate (0.0% < 2.0%); QC REJECTED (1250/949289 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
         "linguistic": 54,
-        "hygiene": 73,
+        "hygiene": 61,
         "value": 96,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 949289,
         "code_letter": "Q",
         "target_sample_size": 1250,
-        "actual_rows_sampled": 60,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 1250,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=13, rows=1250)",
         "aql_limits": {
           "critical_ac": 21,
           "critical_re": 22,
@@ -201,40 +201,43 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 55,
+          "major": 1211,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 55
+            "non_target_language_leakage": 1211
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=22, major=55/Re=22)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=22, major=1211/Re=22)"
       },
       "linguistic_notes": [
         "Low Swedish diacritic rate (0.0% < 2.0%)",
-        "Weak Swedish function-word presence (0.1%, possible non-Swedish leakage)"
+        "Weak Swedish function-word presence (0.2%, possible non-Swedish leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 60,
-        "sample_words": 3644,
+        "sample_docs": 1250,
+        "sample_words": 17181,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0001,
-        "function_word_rate": 0.0014,
+        "diacritic_rate": 0.0002,
+        "function_word_rate": 0.0023,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.235,
-        "word_entropy_bits": 6.827,
-        "bigram_perplexity": 48.71,
-        "high_ppl_outlier_rate": 0.0333,
-        "mean_doc_zlib_bpb": 5.36,
-        "joint_batch_zlib_bpb": 2.014,
-        "cross_doc_redundancy": 0.624,
-        "distinct_2": 0.336,
-        "zipf_alpha": 1.195,
-        "entropic_flags": []
+        "char_entropy_bits": 5.255,
+        "word_entropy_bits": 7.249,
+        "bigram_perplexity": 48.15,
+        "high_ppl_outlier_rate": 0.004,
+        "mean_doc_zlib_bpb": 5.39,
+        "joint_batch_zlib_bpb": 1.519,
+        "cross_doc_redundancy": 0.718,
+        "distinct_2": 0.183,
+        "zipf_alpha": 1.086,
+        "entropic_flags": [
+          "high_cross_doc_redundancy(template_collapse)",
+          "low_bigram_diversity"
+        ]
       },
       "manual_grammar_checklist": [
         "V2 word-order preservation in main clauses (inverted subject-verb after fronted adverbials, not English SVO calques).",
@@ -245,7 +248,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 72.9,
+        "quality_score": 73.0,
         "grade": "C",
         "verdict": "needs_cleaning",
         "rows_evaluated": null,
@@ -255,21 +258,21 @@
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "60/60 rows missing required content (100.0%)"
+            "detail": "1250/1250 rows missing required content (100.0%)"
           },
           {
             "dimension": "dedup",
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "28/60 exact duplicate rows (46.7%)"
+            "detail": "454/1250 exact duplicate rows (36.3%)"
           },
           {
             "dimension": "heuristics",
             "reason": "very_short_examples",
             "dimension_deduction": 25.0,
             "weighted_impact": 4.0,
-            "detail": "60/60 rows below 4 words (100.0%)"
+            "detail": "1250/1250 rows below 4 words (100.0%)"
           }
         ]
       },
@@ -360,26 +363,26 @@
       "dataset": "RenaissanceLabsEU/swedish-public-decisions-v1",
       "lang": "sv",
       "stage": "sft",
-      "score": 91,
-      "grade": "A",
+      "score": 88,
+      "grade": "B",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (4.1%); QC QUARANTINE (90/11675 sampled).",
+      "qc_disposition": "RELEASED",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (3.4%); QC RELEASED (315/11675 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 92,
-        "linguistic": 100,
-        "hygiene": 65,
+        "linguistic": 96,
+        "hygiene": 53,
         "value": 92,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 11675,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 315,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=4, rows=315)",
         "aql_limits": {
           "critical_ac": 7,
           "critical_re": 8,
@@ -392,34 +395,36 @@
           "minor": 0,
           "top_defects": {}
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "RELEASED",
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (315/11675 rows sampled, critical=0 ≤ 7, major=0 ≤ 14)"
       },
       "linguistic_notes": [
-        "Intact Swedish diacritics (4.1%)",
-        "Strong Swedish function-word density (17%)"
+        "Intact Swedish diacritics (3.4%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 71096,
+        "sample_docs": 315,
+        "sample_words": 125560,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0413,
-        "function_word_rate": 0.1715,
+        "diacritic_rate": 0.0336,
+        "function_word_rate": 0.1119,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.883,
-        "word_entropy_bits": 9.468,
-        "bigram_perplexity": 295.42,
-        "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 3.337,
-        "joint_batch_zlib_bpb": 1.174,
-        "cross_doc_redundancy": 0.648,
-        "distinct_2": 0.309,
-        "zipf_alpha": 0.721,
-        "entropic_flags": []
+        "char_entropy_bits": 4.977,
+        "word_entropy_bits": 8.376,
+        "bigram_perplexity": 30.0,
+        "high_ppl_outlier_rate": 0.0949,
+        "mean_doc_zlib_bpb": 3.623,
+        "joint_batch_zlib_bpb": 0.293,
+        "cross_doc_redundancy": 0.919,
+        "distinct_2": 0.052,
+        "zipf_alpha": 0.597,
+        "entropic_flags": [
+          "high_cross_doc_redundancy(template_collapse)",
+          "low_bigram_diversity"
+        ]
       },
       "manual_grammar_checklist": [
         "V2 word-order preservation in main clauses (inverted subject-verb after fronted adverbials, not English SVO calques).",
@@ -440,14 +445,14 @@
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "89/90 exact duplicate rows (98.9%)"
+            "detail": "314/315 exact duplicate rows (99.7%)"
           },
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "315/315 rows missing required content (100.0%)"
           },
           {
             "dimension": "diversity",
@@ -476,23 +481,23 @@
       "score": 94,
       "grade": "A",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Native curated; cc-by-4.0; dataset-quality skill 96/100 (ready); Intact Swedish diacritics (3.7%); QC QUARANTINE (90/25764 sampled).",
+      "qc_disposition": "REJECTED",
+      "reason": "Native curated; cc-by-4.0; dataset-quality skill 96/100 (ready); Intact Swedish diacritics (3.5%); QC REJECTED (315/25764 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 92,
         "linguistic": 100,
         "hygiene": 96,
         "value": 92,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 25764,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 315,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=4, rows=315)",
         "aql_limits": {
           "critical_ac": 7,
           "critical_re": 8,
@@ -501,39 +506,39 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 8,
+          "major": 46,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 8
+            "non_target_language_leakage": 46
           }
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "REJECTED",
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=8, major=46/Re=15)"
       },
       "linguistic_notes": [
-        "Intact Swedish diacritics (3.7%)",
-        "Strong Swedish function-word density (18%)"
+        "Intact Swedish diacritics (3.5%)",
+        "Strong Swedish function-word density (17%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 23107,
+        "sample_docs": 315,
+        "sample_words": 85348,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0374,
-        "function_word_rate": 0.179,
+        "diacritic_rate": 0.0349,
+        "function_word_rate": 0.1709,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.887,
-        "word_entropy_bits": 10.56,
-        "bigram_perplexity": 1382.48,
-        "high_ppl_outlier_rate": 0.0667,
-        "mean_doc_zlib_bpb": 4.113,
-        "joint_batch_zlib_bpb": 2.949,
-        "cross_doc_redundancy": 0.283,
-        "distinct_2": 0.719,
-        "zipf_alpha": 0.892,
+        "char_entropy_bits": 4.873,
+        "word_entropy_bits": 11.208,
+        "bigram_perplexity": 2150.07,
+        "high_ppl_outlier_rate": 0.0886,
+        "mean_doc_zlib_bpb": 3.927,
+        "joint_batch_zlib_bpb": 2.879,
+        "cross_doc_redundancy": 0.267,
+        "distinct_2": 0.634,
+        "zipf_alpha": 0.89,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -545,7 +550,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 96.4,
+        "quality_score": 96.2,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -553,23 +558,23 @@
           {
             "dimension": "heuristics",
             "reason": "excessive_symbols",
-            "dimension_deduction": 15.3,
-            "weighted_impact": 2.6,
-            "detail": "18/90 rows exceed symbol/word threshold 0.15 (20.0%)"
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.4,
+            "detail": "93/315 rows exceed symbol/word threshold 0.15 (29.5%)"
           },
           {
             "dimension": "dedup",
             "reason": "intra_doc_repetition",
-            "dimension_deduction": 2.93,
-            "weighted_impact": 0.53,
-            "detail": "4/90 rows have >=30% repeated lines or 5-grams (4.4%)"
+            "dimension_deduction": 1.41,
+            "weighted_impact": 0.25,
+            "detail": "10/315 rows have >=30% repeated lines or 5-grams (3.2%)"
           },
           {
             "dimension": "posttrain",
             "reason": "trivial_short_responses",
-            "dimension_deduction": 2.22,
-            "weighted_impact": 0.49,
-            "detail": "7/90 assistant replies have <3 words (7.8%)"
+            "dimension_deduction": 0.83,
+            "weighted_impact": 0.18,
+            "detail": "19/315 assistant replies have <3 words (6.0%)"
           }
         ]
       },
@@ -588,26 +593,26 @@
       "dataset": "birgermoell/swedish-personas",
       "lang": "sv",
       "stage": "sft",
-      "score": 80,
+      "score": 81,
       "grade": "B",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (4.6%); QC QUARANTINE (90/100000 sampled).",
+      "qc_disposition": "RELEASED",
+      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Swedish diacritics (4.5%); QC RELEASED (500/100000 sampled).",
       "dimensions": {
         "provenance": 68,
         "license": 92,
         "linguistic": 100,
         "hygiene": 53,
         "value": 82,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 100000,
         "code_letter": "N",
         "target_sample_size": 500,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 500,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=5, rows=500)",
         "aql_limits": {
           "critical_ac": 10,
           "critical_re": 11,
@@ -620,33 +625,33 @@
           "minor": 0,
           "top_defects": {}
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "RELEASED",
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (500/100000 rows sampled, critical=0 ≤ 10, major=0 ≤ 21)"
       },
       "linguistic_notes": [
-        "Intact Swedish diacritics (4.6%)",
+        "Intact Swedish diacritics (4.5%)",
         "Strong Swedish function-word density (24%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 18858,
+        "sample_docs": 500,
+        "sample_words": 62687,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0461,
-        "function_word_rate": 0.2358,
+        "diacritic_rate": 0.0452,
+        "function_word_rate": 0.2378,
         "translationese_hits": 0
       },
       "entropic_metrics": {
         "char_entropy_bits": 4.756,
-        "word_entropy_bits": 8.328,
-        "bigram_perplexity": 55.34,
-        "high_ppl_outlier_rate": 0.0889,
-        "mean_doc_zlib_bpb": 3.979,
-        "joint_batch_zlib_bpb": 1.329,
-        "cross_doc_redundancy": 0.666,
-        "distinct_2": 0.218,
-        "zipf_alpha": 0.771,
+        "word_entropy_bits": 8.424,
+        "bigram_perplexity": 29.4,
+        "high_ppl_outlier_rate": 0.056,
+        "mean_doc_zlib_bpb": 3.983,
+        "joint_batch_zlib_bpb": 1.225,
+        "cross_doc_redundancy": 0.692,
+        "distinct_2": 0.094,
+        "zipf_alpha": 0.817,
         "entropic_flags": [
           "high_cross_doc_redundancy(template_collapse)",
           "low_bigram_diversity"
@@ -671,14 +676,14 @@
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "89/90 exact duplicate rows (98.9%)"
+            "detail": "499/500 exact duplicate rows (99.8%)"
           },
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "500/500 rows missing required content (100.0%)"
           },
           {
             "dimension": "diversity",
@@ -704,16 +709,16 @@
       "dataset": "birgermoell/oellm-dpo-metadataset",
       "lang": "sv",
       "stage": "preference",
-      "score": 80,
+      "score": 84,
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native curated; apache-2.0; dataset-quality skill 67/100 (needs_cleaning); Low Swedish diacritic rate (0.0% < 2.0%); QC REJECTED (24/24 sampled).",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 82/100 (ready); Low Swedish diacritic rate (0.0% < 2.0%); QC REJECTED (5/24 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
         "linguistic": 54,
-        "hygiene": 55,
+        "hygiene": 82,
         "value": 90,
         "verification": 92
       },
@@ -722,8 +727,8 @@
         "lot_size": 24,
         "code_letter": "C",
         "target_sample_size": 5,
-        "actual_rows_sampled": 24,
-        "sampling_method": "hf_first_rows(seed=42)",
+        "actual_rows_sampled": 5,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=1, rows=5)",
         "aql_limits": {
           "critical_ac": 0,
           "critical_re": 1,
@@ -732,22 +737,22 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 24,
+          "major": 5,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 24
+            "non_target_language_leakage": 5
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=1, major=24/Re=1)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=1, major=5/Re=1)"
       },
       "linguistic_notes": [
         "Low Swedish diacritic rate (0.0% < 2.0%)",
         "Weak Swedish function-word presence (0.0%, possible non-Swedish leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 24,
-        "sample_words": 609,
+        "sample_docs": 5,
+        "sample_words": 136,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
@@ -756,19 +761,16 @@
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.6,
-        "word_entropy_bits": 5.371,
-        "bigram_perplexity": 4.31,
+        "char_entropy_bits": 4.615,
+        "word_entropy_bits": 5.238,
+        "bigram_perplexity": 7.95,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 6.208,
-        "joint_batch_zlib_bpb": 0.82,
-        "cross_doc_redundancy": 0.868,
-        "distinct_2": 0.14,
-        "zipf_alpha": 1.27,
-        "entropic_flags": [
-          "high_cross_doc_redundancy(template_collapse)",
-          "low_bigram_diversity"
-        ]
+        "mean_doc_zlib_bpb": 6.137,
+        "joint_batch_zlib_bpb": 2.306,
+        "cross_doc_redundancy": 0.624,
+        "distinct_2": 0.405,
+        "zipf_alpha": 0.71,
+        "entropic_flags": []
       },
       "manual_grammar_checklist": [
         "V2 word-order preservation in main clauses (inverted subject-verb after fronted adverbials, not English SVO calques).",
@@ -779,31 +781,31 @@
       "audited_at": "2026-12-04",
       "sample_split": "language_coverage/train",
       "skill_receipt": {
-        "quality_score": 66.8,
-        "grade": "D",
-        "verdict": "needs_cleaning",
+        "quality_score": 82.3,
+        "grade": "B",
+        "verdict": "ready",
         "rows_evaluated": null,
         "top_issues": [
-          {
-            "dimension": "posttrain",
-            "reason": "preference_length_bias",
-            "dimension_deduction": 28.0,
-            "weighted_impact": 7.84,
-            "detail": "chosen is longer than rejected in 0.0% of pairs (median len ratio 1.00x — risks verbosity hacking)"
-          },
           {
             "dimension": "dedup",
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 7.2,
-            "detail": "23/24 exact duplicate rows (95.8%)"
+            "detail": "4/5 exact duplicate rows (80.0%)"
           },
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "24/24 rows missing required content (100.0%)"
+            "detail": "5/5 rows missing required content (100.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 3.75,
+            "detail": "5/5 rows below 4 words (100.0%)"
           }
         ]
       },
@@ -1041,23 +1043,23 @@
       "score": 95,
       "grade": "A",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Native curated; apache-2.0; dataset-quality skill 94/100 (ready); Intact Finnish diacritics (4.0%); QC QUARANTINE (90/15717 sampled).",
+      "qc_disposition": "RELEASED",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 97/100 (ready); Intact Finnish diacritics (4.6%); QC RELEASED (315/15717 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
-        "linguistic": 100,
-        "hygiene": 94,
+        "linguistic": 96,
+        "hygiene": 97,
         "value": 92,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 15717,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 315,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=4, rows=315)",
         "aql_limits": {
           "critical_ac": 7,
           "critical_re": 8,
@@ -1066,39 +1068,38 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 3,
+          "major": 6,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 3
+            "non_target_language_leakage": 6
           }
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "RELEASED",
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (315/15717 rows sampled, critical=0 ≤ 7, major=6 ≤ 14)"
       },
       "linguistic_notes": [
-        "Intact Finnish diacritics (4.0%)",
-        "Strong Finnish function-word density (12%)"
+        "Intact Finnish diacritics (4.6%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 14375,
+        "sample_docs": 315,
+        "sample_words": 67907,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0401,
-        "function_word_rate": 0.1206,
+        "diacritic_rate": 0.0464,
+        "function_word_rate": 0.12,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.617,
-        "word_entropy_bits": 11.281,
-        "bigram_perplexity": 2700.69,
-        "high_ppl_outlier_rate": 0.0222,
-        "mean_doc_zlib_bpb": 4.758,
-        "joint_batch_zlib_bpb": 2.972,
-        "cross_doc_redundancy": 0.375,
-        "distinct_2": 0.844,
-        "zipf_alpha": 0.774,
+        "char_entropy_bits": 4.593,
+        "word_entropy_bits": 12.187,
+        "bigram_perplexity": 5002.47,
+        "high_ppl_outlier_rate": 0.057,
+        "mean_doc_zlib_bpb": 4.008,
+        "joint_batch_zlib_bpb": 2.82,
+        "cross_doc_redundancy": 0.297,
+        "distinct_2": 0.797,
+        "zipf_alpha": 0.786,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -1109,31 +1110,24 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 94.3,
+        "quality_score": 97.4,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
         "top_issues": [
           {
-            "dimension": "posttrain",
-            "reason": "trivial_short_responses",
-            "dimension_deduction": 20.0,
-            "weighted_impact": 4.4,
-            "detail": "31/90 assistant replies have <3 words (34.4%)"
+            "dimension": "heuristics",
+            "reason": "excessive_symbols",
+            "dimension_deduction": 8.44,
+            "weighted_impact": 1.43,
+            "detail": "39/315 rows exceed symbol/word threshold 0.15 (12.4%)"
           },
           {
             "dimension": "heuristics",
             "reason": "non_prose_gibberish",
-            "dimension_deduction": 5.89,
-            "weighted_impact": 1.0,
-            "detail": "8/90 Latin-script rows lack natural function words (8.9%)"
-          },
-          {
-            "dimension": "dedup",
-            "reason": "intra_doc_repetition",
-            "dimension_deduction": 1.6,
-            "weighted_impact": 0.29,
-            "detail": "3/90 rows have >=30% repeated lines or 5-grams (3.3%)"
+            "dimension_deduction": 6.84,
+            "weighted_impact": 1.16,
+            "detail": "31/315 Latin-script rows lack natural function words (9.8%)"
           }
         ]
       },
@@ -1368,23 +1362,23 @@
       "score": 96,
       "grade": "A",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 100/100 (ready); Intact Norwegian diacritics (2.9%); QC QUARANTINE (90/3600 sampled).",
+      "qc_disposition": "RELEASED",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 100/100 (ready); Intact Norwegian diacritics (2.9%); QC RELEASED (200/3600 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 92,
         "linguistic": 100,
         "hygiene": 100,
         "value": 92,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 3600,
         "code_letter": "L",
         "target_sample_size": 200,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 200,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=2, rows=200)",
         "aql_limits": {
           "critical_ac": 5,
           "critical_re": 6,
@@ -1397,33 +1391,33 @@
           "minor": 0,
           "top_defects": {}
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/200 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "RELEASED",
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (200/3600 rows sampled, critical=0 ≤ 5, major=0 ≤ 10)"
       },
       "linguistic_notes": [
         "Intact Norwegian diacritics (2.9%)",
-        "Strong Norwegian function-word density (26%)"
+        "Strong Norwegian function-word density (27%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 26688,
+        "sample_docs": 200,
+        "sample_words": 61816,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0285,
-        "function_word_rate": 0.263,
+        "diacritic_rate": 0.0293,
+        "function_word_rate": 0.2673,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.353,
-        "word_entropy_bits": 9.401,
-        "bigram_perplexity": 638.37,
-        "high_ppl_outlier_rate": 0.0889,
-        "mean_doc_zlib_bpb": 4.199,
-        "joint_batch_zlib_bpb": 2.838,
-        "cross_doc_redundancy": 0.324,
-        "distinct_2": 0.672,
-        "zipf_alpha": 0.983,
+        "char_entropy_bits": 4.363,
+        "word_entropy_bits": 9.533,
+        "bigram_perplexity": 678.02,
+        "high_ppl_outlier_rate": 0.03,
+        "mean_doc_zlib_bpb": 4.26,
+        "joint_batch_zlib_bpb": 2.797,
+        "cross_doc_redundancy": 0.343,
+        "distinct_2": 0.58,
+        "zipf_alpha": 1.003,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -1455,26 +1449,26 @@
       "dataset": "alexandrainst/scandi-qa",
       "lang": "no",
       "stage": "eval",
-      "score": 88,
+      "score": 89,
       "grade": "B",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; cc-by-sa-4.0; dataset-quality skill 89/100 (ready); Below-typical Norwegian diacritic rate (0.7%); QC QUARANTINE (90/6810 sampled).",
+      "qc_disposition": "RELEASED",
+      "reason": "Native human-written; cc-by-sa-4.0; dataset-quality skill 89/100 (ready); Below-typical Norwegian diacritic rate (1.0%); QC RELEASED (200/6810 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 76,
         "linguistic": 84,
         "hygiene": 89,
         "value": 96,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 6810,
         "code_letter": "L",
         "target_sample_size": 200,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 200,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=2, rows=200)",
         "aql_limits": {
           "critical_ac": 5,
           "critical_re": 6,
@@ -1483,36 +1477,38 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 0,
+          "major": 3,
           "minor": 0,
-          "top_defects": {}
+          "top_defects": {
+            "non_target_language_leakage": 3
+          }
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/200 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "RELEASED",
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (200/6810 rows sampled, critical=0 ≤ 5, major=3 ≤ 10)"
       },
       "linguistic_notes": [
-        "Below-typical Norwegian diacritic rate (0.7%)"
+        "Below-typical Norwegian diacritic rate (1.0%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 56959,
+        "sample_docs": 200,
+        "sample_words": 99116,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.007,
-        "function_word_rate": 0.0522,
+        "diacritic_rate": 0.01,
+        "function_word_rate": 0.0669,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.255,
-        "word_entropy_bits": 10.698,
-        "bigram_perplexity": 2555.9,
-        "high_ppl_outlier_rate": 0.0222,
-        "mean_doc_zlib_bpb": 3.929,
-        "joint_batch_zlib_bpb": 2.587,
-        "cross_doc_redundancy": 0.342,
-        "distinct_2": 0.516,
-        "zipf_alpha": 0.647,
+        "char_entropy_bits": 5.183,
+        "word_entropy_bits": 11.566,
+        "bigram_perplexity": 3504.62,
+        "high_ppl_outlier_rate": 0.07,
+        "mean_doc_zlib_bpb": 3.864,
+        "joint_batch_zlib_bpb": 2.805,
+        "cross_doc_redundancy": 0.274,
+        "distinct_2": 0.583,
+        "zipf_alpha": 0.778,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -1533,14 +1529,14 @@
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "200/200 rows missing required content (100.0%)"
           },
           {
             "dimension": "posttrain",
             "reason": "trivial_short_responses",
             "dimension_deduction": 20.0,
             "weighted_impact": 4.4,
-            "detail": "90/90 assistant replies have <3 words (100.0%)"
+            "detail": "200/200 assistant replies have <3 words (100.0%)"
           }
         ]
       },
@@ -1559,26 +1555,26 @@
       "dataset": "danish-foundation-models/danish-dynaword",
       "lang": "da",
       "stage": "pretraining",
-      "score": 95,
+      "score": 92,
       "grade": "A",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Native curated; cc0-1.0; dataset-quality skill 95/100 (ready); Intact Danish diacritics (2.6%); QC QUARANTINE (90/8020445 sampled).",
+      "qc_disposition": "REJECTED",
+      "reason": "Native curated; cc0-1.0; dataset-quality skill 94/100 (ready); Intact Danish diacritics (2.3%); QC REJECTED (1250/8020445 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
-        "linguistic": 100,
-        "hygiene": 95,
+        "linguistic": 96,
+        "hygiene": 76,
         "value": 92,
-        "verification": 87
+        "verification": 92
       },
       "qc_certificate": {
         "standard": "ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)",
         "lot_size": 8020445,
         "code_letter": "Q",
         "target_sample_size": 1250,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 1250,
+        "sampling_method": "hf_iso2859_stratified_random(seed=42, strata=13, rows=1250)",
         "aql_limits": {
           "critical_ac": 21,
           "critical_re": 22,
@@ -1587,38 +1583,43 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 0,
+          "major": 36,
           "minor": 0,
-          "top_defects": {}
+          "top_defects": {
+            "non_target_language_leakage": 36
+          }
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/1250 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "REJECTED",
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=22, major=36/Re=22)"
       },
       "linguistic_notes": [
-        "Intact Danish diacritics (2.6%)",
-        "Strong Danish function-word density (22%)"
+        "Intact Danish diacritics (2.3%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 115284,
+        "sample_docs": 1250,
+        "sample_words": 475810,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0256,
-        "function_word_rate": 0.2248,
+        "diacritic_rate": 0.0229,
+        "function_word_rate": 0.1052,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.622,
-        "word_entropy_bits": 10.151,
-        "bigram_perplexity": 2273.98,
-        "high_ppl_outlier_rate": 0.0889,
-        "mean_doc_zlib_bpb": 4.67,
-        "joint_batch_zlib_bpb": 1.807,
-        "cross_doc_redundancy": 0.613,
-        "distinct_2": 0.423,
-        "zipf_alpha": 0.897,
-        "entropic_flags": []
+        "char_entropy_bits": 1.886,
+        "word_entropy_bits": 8.598,
+        "bigram_perplexity": 5931.89,
+        "high_ppl_outlier_rate": 0.036,
+        "mean_doc_zlib_bpb": 5.078,
+        "joint_batch_zlib_bpb": 0.451,
+        "cross_doc_redundancy": 0.911,
+        "distinct_2": 0.243,
+        "zipf_alpha": 1.348,
+        "entropic_flags": [
+          "low_char_entropy(repetitive)",
+          "high_cross_doc_redundancy(template_collapse)",
+          "low_bigram_diversity"
+        ]
       },
       "manual_grammar_checklist": [
         "Distinction from Norwegian Bokmål (Danish soft consonants b/d/g, af vs av, ikke/et).",
@@ -1627,31 +1628,31 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 95.3,
+        "quality_score": 94.3,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
         "top_issues": [
           {
-            "dimension": "safety",
-            "reason": "sensitive_pii_ssn_cc",
-            "dimension_deduction": 12.78,
-            "weighted_impact": 1.92,
-            "detail": "0 SSN and 1 Luhn-valid credit-card matches"
-          },
-          {
             "dimension": "heuristics",
             "reason": "very_short_examples",
-            "dimension_deduction": 5.78,
-            "weighted_impact": 1.62,
-            "detail": "11/90 rows below 30 words (12.2%)"
+            "dimension_deduction": 13.41,
+            "weighted_impact": 3.75,
+            "detail": "272/1250 rows below 30 words (21.8%)"
+          },
+          {
+            "dimension": "safety",
+            "reason": "sensitive_pii_ssn_cc",
+            "dimension_deduction": 11.2,
+            "weighted_impact": 1.68,
+            "detail": "0 SSN and 6 Luhn-valid credit-card matches"
           },
           {
             "dimension": "heuristics",
-            "reason": "excessive_symbols",
-            "dimension_deduction": 2.3,
-            "weighted_impact": 0.64,
-            "detail": "5/90 rows exceed symbol/word threshold 0.15 (5.6%)"
+            "reason": "incompressible_noise",
+            "dimension_deduction": 0.8,
+            "weighted_impact": 0.22,
+            "detail": "42/1081 rows have zlib ratio >0.85 (random/encoded noise) (3.9%)"
           }
         ]
       },
@@ -1670,16 +1671,16 @@
       "dataset": "alexandrainst/nst-da",
       "lang": "da",
       "stage": "speech",
-      "score": 94,
+      "score": 93,
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; cc0-1.0; dataset-quality skill 90/100 (ready); Intact Danish diacritics (2.2%); QC QUARANTINE (60/182605 sampled).",
+      "reason": "Native human-written; cc0-1.0; dataset-quality skill 88/100 (ready); Intact Danish diacritics (3.6%); QC QUARANTINE (100/182605 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 98,
-        "linguistic": 100,
-        "hygiene": 84,
+        "linguistic": 96,
+        "hygiene": 82,
         "value": 86,
         "verification": 87
       },
@@ -1688,8 +1689,8 @@
         "lot_size": 182605,
         "code_letter": "P",
         "target_sample_size": 800,
-        "actual_rows_sampled": 60,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 100,
+        "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 14,
           "critical_re": 15,
@@ -1698,39 +1699,38 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 1,
+          "major": 5,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 1
+            "non_target_language_leakage": 5
           }
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 60/800 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/800 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
-        "Intact Danish diacritics (2.2%)",
-        "Strong Danish function-word density (14%)"
+        "Intact Danish diacritics (3.6%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 60,
-        "sample_words": 1006,
+        "sample_docs": 100,
+        "sample_words": 1487,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0224,
-        "function_word_rate": 0.1431,
+        "diacritic_rate": 0.0357,
+        "function_word_rate": 0.1083,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.959,
-        "word_entropy_bits": 6.97,
-        "bigram_perplexity": 165.83,
-        "high_ppl_outlier_rate": 0.1333,
-        "mean_doc_zlib_bpb": 8.178,
-        "joint_batch_zlib_bpb": 2.695,
-        "cross_doc_redundancy": 0.67,
-        "distinct_2": 0.606,
-        "zipf_alpha": 1.199,
+        "char_entropy_bits": 4.899,
+        "word_entropy_bits": 6.595,
+        "bigram_perplexity": 32.94,
+        "high_ppl_outlier_rate": 0.1,
+        "mean_doc_zlib_bpb": 8.289,
+        "joint_batch_zlib_bpb": 2.291,
+        "cross_doc_redundancy": 0.724,
+        "distinct_2": 0.536,
+        "zipf_alpha": 1.127,
         "entropic_flags": [
           "high_cross_doc_redundancy(template_collapse)"
         ]
@@ -1742,8 +1742,8 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 90.2,
-        "grade": "A",
+        "quality_score": 88.0,
+        "grade": "B",
         "verdict": "ready",
         "rows_evaluated": null,
         "top_issues": [
@@ -1752,14 +1752,21 @@
             "reason": "very_short_examples",
             "dimension_deduction": 25.0,
             "weighted_impact": 7.0,
-            "detail": "60/60 rows below 30 words (100.0%)"
+            "detail": "100/100 rows below 30 words (100.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "incompressible_noise",
-            "dimension_deduction": 10.16,
-            "weighted_impact": 2.84,
-            "detail": "1/7 rows have zlib ratio >0.85 (random/encoded noise) (14.3%)"
+            "dimension_deduction": 15.0,
+            "weighted_impact": 4.2,
+            "detail": "2/9 rows have zlib ratio >0.85 (random/encoded noise) (22.2%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "abnormal_word_length",
+            "dimension_deduction": 3.0,
+            "weighted_impact": 0.84,
+            "detail": "5/100 rows have mean word length <2.5 or >12 (5.0%)"
           }
         ]
       },
@@ -1898,7 +1905,7 @@
       "grade": "C",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.9%); QC REJECTED (90/6043912 sampled).",
+      "reason": "Synthetic generation; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Below-typical Danish diacritic rate (0.7%); QC REJECTED (100/6043912 sampled).",
       "dimensions": {
         "provenance": 68,
         "license": 92,
@@ -1912,8 +1919,8 @@
         "lot_size": 6043912,
         "code_letter": "Q",
         "target_sample_size": 1250,
-        "actual_rows_sampled": 90,
-        "sampling_method": "hf_stratified_random_windows(seed=42, windows=3)",
+        "actual_rows_sampled": 100,
+        "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 21,
           "critical_re": 22,
@@ -1922,39 +1929,39 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 61,
+          "major": 69,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 61
+            "non_target_language_leakage": 69
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=22, major=61/Re=22)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=22, major=69/Re=22)"
       },
       "linguistic_notes": [
-        "Below-typical Danish diacritic rate (0.9%)",
-        "Weak Danish function-word presence (1.8%, possible non-Danish leakage)"
+        "Below-typical Danish diacritic rate (0.7%)",
+        "Weak Danish function-word presence (1.9%, possible non-Danish leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 2553,
+        "sample_docs": 100,
+        "sample_words": 2805,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0086,
-        "function_word_rate": 0.0184,
+        "diacritic_rate": 0.007,
+        "function_word_rate": 0.0185,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.971,
-        "word_entropy_bits": 6.827,
-        "bigram_perplexity": 32.95,
-        "high_ppl_outlier_rate": 0.0667,
-        "mean_doc_zlib_bpb": 6.438,
-        "joint_batch_zlib_bpb": 1.653,
-        "cross_doc_redundancy": 0.743,
-        "distinct_2": 0.38,
-        "zipf_alpha": 1.11,
+        "char_entropy_bits": 4.906,
+        "word_entropy_bits": 6.759,
+        "bigram_perplexity": 29.52,
+        "high_ppl_outlier_rate": 0.08,
+        "mean_doc_zlib_bpb": 6.303,
+        "joint_batch_zlib_bpb": 1.572,
+        "cross_doc_redundancy": 0.751,
+        "distinct_2": 0.373,
+        "zipf_alpha": 1.155,
         "entropic_flags": [
           "high_cross_doc_redundancy(template_collapse)"
         ]
@@ -1976,14 +1983,14 @@
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "89/90 exact duplicate rows (98.9%)"
+            "detail": "99/100 exact duplicate rows (99.0%)"
           },
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "100/100 rows missing required content (100.0%)"
           },
           {
             "dimension": "diversity",
@@ -2119,12 +2126,12 @@
       "grade": "C",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native curated; cc-by-nc-4.0; dataset-quality skill 87/100 (ready); Low Polish diacritic rate (0.0% < 3.0%); QC QUARANTINE (90/188608 sampled).",
+      "reason": "Native curated; cc-by-nc-4.0; dataset-quality skill 88/100 (ready); Low Polish diacritic rate (0.0% < 3.0%); QC QUARANTINE (100/188608 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 54,
         "linguistic": 54,
-        "hygiene": 87,
+        "hygiene": 88,
         "value": 96,
         "verification": 87
       },
@@ -2133,7 +2140,7 @@
         "lot_size": 188608,
         "code_letter": "P",
         "target_sample_size": 800,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 14,
@@ -2143,39 +2150,39 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 4,
+          "major": 7,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 4
+            "non_target_language_leakage": 7
           }
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/800 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/800 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
         "Low Polish diacritic rate (0.0% < 3.0%)",
         "Weak Polish function-word presence (2.1%, possible non-Polish leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 13329,
+        "sample_docs": 100,
+        "sample_words": 14558,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
         "diacritic_rate": 0.0,
-        "function_word_rate": 0.0214,
+        "function_word_rate": 0.0209,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.146,
-        "word_entropy_bits": 9.538,
-        "bigram_perplexity": 246.8,
-        "high_ppl_outlier_rate": 0.1111,
-        "mean_doc_zlib_bpb": 5.041,
-        "joint_batch_zlib_bpb": 2.539,
-        "cross_doc_redundancy": 0.496,
-        "distinct_2": 0.551,
-        "zipf_alpha": 0.787,
+        "char_entropy_bits": 5.148,
+        "word_entropy_bits": 9.569,
+        "bigram_perplexity": 250.18,
+        "high_ppl_outlier_rate": 0.08,
+        "mean_doc_zlib_bpb": 5.054,
+        "joint_batch_zlib_bpb": 2.524,
+        "cross_doc_redundancy": 0.501,
+        "distinct_2": 0.545,
+        "zipf_alpha": 0.795,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -2186,7 +2193,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "attacks/train",
       "skill_receipt": {
-        "quality_score": 87.4,
+        "quality_score": 87.8,
         "grade": "B",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -2196,21 +2203,21 @@
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "100/100 rows missing required content (100.0%)"
           },
           {
             "dimension": "posttrain",
             "reason": "trivial_short_responses",
             "dimension_deduction": 20.0,
             "weighted_impact": 4.4,
-            "detail": "90/90 assistant replies have <3 words (100.0%)"
+            "detail": "100/100 assistant replies have <3 words (100.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "excessive_symbols",
-            "dimension_deduction": 7.3,
-            "weighted_impact": 1.24,
-            "detail": "10/90 rows exceed symbol/word threshold 0.15 (11.1%)"
+            "dimension_deduction": 6.3,
+            "weighted_impact": 1.07,
+            "detail": "10/100 rows exceed symbol/word threshold 0.15 (10.0%)"
           }
         ]
       },
@@ -2233,7 +2240,7 @@
       "grade": "C",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Synthetic generation; cc-by-sa-4.0; dataset-quality skill 93/100 (ready); Below-typical Polish diacritic rate (2.4%); QC REJECTED (90/19267 sampled).",
+      "reason": "Synthetic generation; cc-by-sa-4.0; dataset-quality skill 93/100 (ready); Below-typical Polish diacritic rate (2.4%); QC REJECTED (100/19267 sampled).",
       "dimensions": {
         "provenance": 68,
         "license": 76,
@@ -2247,7 +2254,7 @@
         "lot_size": 19267,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 7,
@@ -2257,39 +2264,39 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 43,
+          "major": 50,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 43
+            "non_target_language_leakage": 50
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=8, major=43/Re=15)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=8, major=50/Re=15)"
       },
       "linguistic_notes": [
         "Below-typical Polish diacritic rate (2.4%)",
-        "Weak Polish function-word presence (3.5%, possible non-Polish leakage)"
+        "Weak Polish function-word presence (3.4%, possible non-Polish leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 3058,
+        "sample_docs": 100,
+        "sample_words": 3390,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0237,
-        "function_word_rate": 0.0347,
+        "diacritic_rate": 0.024,
+        "function_word_rate": 0.0336,
         "translationese_hits": 0
       },
       "entropic_metrics": {
         "char_entropy_bits": 5.086,
-        "word_entropy_bits": 6.523,
-        "bigram_perplexity": 12.2,
-        "high_ppl_outlier_rate": 0.1111,
-        "mean_doc_zlib_bpb": 6.185,
-        "joint_batch_zlib_bpb": 1.083,
-        "cross_doc_redundancy": 0.825,
-        "distinct_2": 0.264,
-        "zipf_alpha": 1.462,
+        "word_entropy_bits": 6.545,
+        "bigram_perplexity": 12.13,
+        "high_ppl_outlier_rate": 0.08,
+        "mean_doc_zlib_bpb": 6.19,
+        "joint_batch_zlib_bpb": 1.071,
+        "cross_doc_redundancy": 0.827,
+        "distinct_2": 0.262,
+        "zipf_alpha": 1.484,
         "entropic_flags": [
           "high_cross_doc_redundancy(template_collapse)"
         ]
@@ -2312,7 +2319,7 @@
             "reason": "very_short_examples",
             "dimension_deduction": 25.0,
             "weighted_impact": 7.0,
-            "detail": "90/90 rows below 30 words (100.0%)"
+            "detail": "100/100 rows below 30 words (100.0%)"
           }
         ]
       },
@@ -2537,7 +2544,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "RELEASED",
-      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Below-typical German diacritic rate (0.8%); QC RELEASED (90/1028 sampled).",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Below-typical German diacritic rate (0.8%); QC RELEASED (100/1028 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 92,
@@ -2551,7 +2558,7 @@
         "lot_size": 1028,
         "code_letter": "J",
         "target_sample_size": 80,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 2,
@@ -2568,32 +2575,32 @@
           }
         },
         "disposition": "RELEASED",
-        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (90/1028 rows sampled, critical=0 ≤ 2, major=4 ≤ 5)"
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (100/1028 rows sampled, critical=0 ≤ 2, major=4 ≤ 5)"
       },
       "linguistic_notes": [
         "Below-typical German diacritic rate (0.8%)",
-        "Strong German function-word density (14%)"
+        "Strong German function-word density (13%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 16467,
+        "sample_docs": 100,
+        "sample_words": 18117,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0085,
-        "function_word_rate": 0.1378,
+        "diacritic_rate": 0.0083,
+        "function_word_rate": 0.1338,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.711,
-        "word_entropy_bits": 8.717,
-        "bigram_perplexity": 200.35,
-        "high_ppl_outlier_rate": 0.1333,
-        "mean_doc_zlib_bpb": 4.112,
-        "joint_batch_zlib_bpb": 2.521,
-        "cross_doc_redundancy": 0.387,
-        "distinct_2": 0.469,
-        "zipf_alpha": 1.038,
+        "char_entropy_bits": 4.709,
+        "word_entropy_bits": 8.702,
+        "bigram_perplexity": 187.42,
+        "high_ppl_outlier_rate": 0.12,
+        "mean_doc_zlib_bpb": 4.108,
+        "joint_batch_zlib_bpb": 2.475,
+        "cross_doc_redundancy": 0.397,
+        "distinct_2": 0.45,
+        "zipf_alpha": 1.04,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -2614,21 +2621,21 @@
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "100/100 rows missing required content (100.0%)"
           },
           {
             "dimension": "posttrain",
             "reason": "trivial_short_responses",
             "dimension_deduction": 20.0,
             "weighted_impact": 4.4,
-            "detail": "90/90 assistant replies have <3 words (100.0%)"
+            "detail": "100/100 assistant replies have <3 words (100.0%)"
           },
           {
             "dimension": "diversity",
             "reason": "templated_prompt_prefixes",
-            "dimension_deduction": 3.67,
-            "weighted_impact": 0.55,
-            "detail": "31.1% of prompts start with 'welche der folgenden aussagen...'"
+            "dimension_deduction": 3.6,
+            "weighted_impact": 0.54,
+            "detail": "31.0% of prompts start with 'welche der folgenden aussagen...'"
           }
         ]
       },
@@ -2768,7 +2775,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native curated; mit; dataset-quality skill 97/100 (ready); Low Spanish diacritic rate (0.0% < 1.5%); QC REJECTED (90/1830 sampled).",
+      "reason": "Native curated; mit; dataset-quality skill 97/100 (ready); Low Spanish diacritic rate (0.0% < 1.5%); QC REJECTED (100/1830 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
@@ -2782,7 +2789,7 @@
         "lot_size": 1830,
         "code_letter": "K",
         "target_sample_size": 125,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 3,
@@ -2792,39 +2799,39 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 88,
+          "major": 98,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 88
+            "non_target_language_leakage": 98
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=4, major=88/Re=8)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=4, major=98/Re=8)"
       },
       "linguistic_notes": [
         "Low Spanish diacritic rate (0.0% < 1.5%)",
-        "Weak Spanish function-word presence (0.2%, possible non-Spanish leakage)"
+        "Weak Spanish function-word presence (0.1%, possible non-Spanish leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 1943,
+        "sample_docs": 100,
+        "sample_words": 2124,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
         "diacritic_rate": 0.0,
-        "function_word_rate": 0.0015,
+        "function_word_rate": 0.0014,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.107,
-        "word_entropy_bits": 7.378,
-        "bigram_perplexity": 126.98,
-        "high_ppl_outlier_rate": 0.0667,
-        "mean_doc_zlib_bpb": 6.987,
-        "joint_batch_zlib_bpb": 2.342,
-        "cross_doc_redundancy": 0.665,
-        "distinct_2": 0.603,
-        "zipf_alpha": 0.858,
+        "char_entropy_bits": 5.137,
+        "word_entropy_bits": 7.516,
+        "bigram_perplexity": 124.48,
+        "high_ppl_outlier_rate": 0.08,
+        "mean_doc_zlib_bpb": 7.008,
+        "joint_batch_zlib_bpb": 2.372,
+        "cross_doc_redundancy": 0.662,
+        "distinct_2": 0.613,
+        "zipf_alpha": 0.842,
         "entropic_flags": [
           "high_cross_doc_redundancy(template_collapse)"
         ]
@@ -2837,7 +2844,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "qa/train",
       "skill_receipt": {
-        "quality_score": 96.8,
+        "quality_score": 96.9,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -2847,21 +2854,21 @@
             "reason": "incompressible_noise",
             "dimension_deduction": 15.0,
             "weighted_impact": 2.4,
-            "detail": "1/5 rows have zlib ratio >0.85 (random/encoded noise) (20.0%)"
+            "detail": "3/7 rows have zlib ratio >0.85 (random/encoded noise) (42.9%)"
           },
           {
             "dimension": "posttrain",
             "reason": "missing_ground_truth",
-            "dimension_deduction": 2.22,
-            "weighted_impact": 0.49,
-            "detail": "1/90 tasks have empty ground truth (1.1%)"
+            "dimension_deduction": 2.0,
+            "weighted_impact": 0.44,
+            "detail": "1/100 tasks have empty ground truth (1.0%)"
           },
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
-            "dimension_deduction": 1.67,
-            "weighted_impact": 0.3,
-            "detail": "1/90 rows missing required content (1.1%)"
+            "dimension_deduction": 1.5,
+            "weighted_impact": 0.27,
+            "detail": "1/100 rows missing required content (1.0%)"
           }
         ]
       },
@@ -3644,7 +3651,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); Intact Wolof diacritics (3.8%); QC QUARANTINE (90/36009 sampled).",
+      "reason": "Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); Intact Wolof diacritics (3.6%); QC QUARANTINE (100/36009 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 98,
@@ -3658,7 +3665,7 @@
         "lot_size": 36009,
         "code_letter": "N",
         "target_sample_size": 500,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 10,
@@ -3676,31 +3683,31 @@
           }
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
-        "Intact Wolof diacritics (3.8%)"
+        "Intact Wolof diacritics (3.6%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 593,
+        "sample_docs": 100,
+        "sample_words": 665,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0378,
-        "function_word_rate": 0.0894,
+        "diacritic_rate": 0.0356,
+        "function_word_rate": 0.0887,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.569,
-        "word_entropy_bits": 7.582,
-        "bigram_perplexity": 110.8,
-        "high_ppl_outlier_rate": 0.0444,
-        "mean_doc_zlib_bpb": 9.52,
-        "joint_batch_zlib_bpb": 3.997,
-        "cross_doc_redundancy": 0.58,
+        "char_entropy_bits": 4.591,
+        "word_entropy_bits": 7.666,
+        "bigram_perplexity": 119.05,
+        "high_ppl_outlier_rate": 0.0,
+        "mean_doc_zlib_bpb": 9.544,
+        "joint_batch_zlib_bpb": 3.978,
+        "cross_doc_redundancy": 0.583,
         "distinct_2": 0.968,
-        "zipf_alpha": 0.818,
+        "zipf_alpha": 0.758,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -3710,7 +3717,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 92.9,
+        "quality_score": 93.0,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -3720,14 +3727,7 @@
             "reason": "very_short_examples",
             "dimension_deduction": 25.0,
             "weighted_impact": 7.0,
-            "detail": "90/90 rows below 30 words (100.0%)"
-          },
-          {
-            "dimension": "heuristics",
-            "reason": "abnormal_word_length",
-            "dimension_deduction": 0.22,
-            "weighted_impact": 0.06,
-            "detail": "2/90 rows have mean word length <2.5 or >12 (2.2%)"
+            "detail": "100/100 rows below 30 words (100.0%)"
           }
         ]
       },
@@ -3750,7 +3750,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (90/79857 sampled).",
+      "reason": "Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); QC REJECTED (100/79857 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 98,
@@ -3764,7 +3764,7 @@
         "lot_size": 79857,
         "code_letter": "N",
         "target_sample_size": 500,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 10,
@@ -3774,36 +3774,36 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 49,
+          "major": 52,
           "minor": 0,
           "top_defects": {
-            "script_mismatch(Latin!= Arabic)": 33,
+            "script_mismatch(Latin!= Arabic)": 36,
             "non_target_language_leakage": 16
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=11, major=49/Re=22)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=11, major=52/Re=22)"
       },
       "linguistic_notes": [],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 1236,
+        "sample_docs": 100,
+        "sample_words": 1384,
         "mojibake_hits": 0,
         "script_detected": "Arabic",
         "script_expected": "Arabic",
-        "function_word_rate": 0.0599,
+        "function_word_rate": 0.0621,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.587,
-        "word_entropy_bits": 9.402,
-        "bigram_perplexity": 451.24,
+        "char_entropy_bits": 5.583,
+        "word_entropy_bits": 9.524,
+        "bigram_perplexity": 510.09,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 6.616,
-        "joint_batch_zlib_bpb": 3.164,
-        "cross_doc_redundancy": 0.522,
-        "distinct_2": 0.976,
-        "zipf_alpha": 0.525,
+        "mean_doc_zlib_bpb": 6.61,
+        "joint_batch_zlib_bpb": 3.131,
+        "cross_doc_redundancy": 0.526,
+        "distinct_2": 0.975,
+        "zipf_alpha": 0.539,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -3823,7 +3823,7 @@
             "reason": "very_short_examples",
             "dimension_deduction": 25.0,
             "weighted_impact": 7.0,
-            "detail": "84/90 rows below 30 words (93.3%)"
+            "detail": "93/100 rows below 30 words (93.0%)"
           }
         ]
       },
@@ -4172,7 +4172,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "RELEASED",
-      "reason": "Native curated; apache-2.0; dataset-quality skill 88/100 (ready); Low Italian diacritic rate (0.3% < 0.8%); QC RELEASED (90/541 sampled).",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 88/100 (ready); Low Italian diacritic rate (0.3% < 0.8%); QC RELEASED (100/541 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
@@ -4186,7 +4186,7 @@
         "lot_size": 541,
         "code_letter": "J",
         "target_sample_size": 80,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 2,
@@ -4201,32 +4201,32 @@
           "top_defects": {}
         },
         "disposition": "RELEASED",
-        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (90/541 rows sampled, critical=0 ≤ 2, major=0 ≤ 5)"
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (100/541 rows sampled, critical=0 ≤ 2, major=0 ≤ 5)"
       },
       "linguistic_notes": [
         "Low Italian diacritic rate (0.3% < 0.8%)",
         "Strong Italian function-word density (19%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 3431,
+        "sample_docs": 100,
+        "sample_words": 3860,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0031,
-        "function_word_rate": 0.1897,
+        "diacritic_rate": 0.0029,
+        "function_word_rate": 0.1883,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.565,
-        "word_entropy_bits": 8.8,
-        "bigram_perplexity": 259.46,
-        "high_ppl_outlier_rate": 0.0444,
-        "mean_doc_zlib_bpb": 5.804,
-        "joint_batch_zlib_bpb": 2.723,
-        "cross_doc_redundancy": 0.531,
-        "distinct_2": 0.715,
-        "zipf_alpha": 0.685,
+        "char_entropy_bits": 4.554,
+        "word_entropy_bits": 8.876,
+        "bigram_perplexity": 266.48,
+        "high_ppl_outlier_rate": 0.06,
+        "mean_doc_zlib_bpb": 5.776,
+        "joint_batch_zlib_bpb": 2.695,
+        "cross_doc_redundancy": 0.533,
+        "distinct_2": 0.709,
+        "zipf_alpha": 0.69,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -4236,7 +4236,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 88.3,
+        "quality_score": 88.4,
         "grade": "B",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -4246,21 +4246,21 @@
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "100/100 rows missing required content (100.0%)"
           },
           {
             "dimension": "posttrain",
             "reason": "trivial_short_responses",
             "dimension_deduction": 20.0,
             "weighted_impact": 4.4,
-            "detail": "90/90 assistant replies have <3 words (100.0%)"
+            "detail": "100/100 assistant replies have <3 words (100.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "excessive_symbols",
-            "dimension_deduction": 3.3,
-            "weighted_impact": 0.56,
-            "detail": "6/90 rows exceed symbol/word threshold 0.15 (6.7%)"
+            "dimension_deduction": 2.7,
+            "weighted_impact": 0.46,
+            "detail": "6/100 rows exceed symbol/word threshold 0.15 (6.0%)"
           }
         ]
       },
@@ -4702,7 +4702,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native human-written; cc-by-2.0; dataset-quality skill 80/100 (ready); Intact Czech diacritics (7.4%); QC REJECTED (90/23100 sampled).",
+      "reason": "Native human-written; cc-by-2.0; dataset-quality skill 80/100 (ready); Intact Czech diacritics (7.5%); QC REJECTED (100/23100 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 92,
@@ -4716,7 +4716,7 @@
         "lot_size": 23100,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 7,
@@ -4726,38 +4726,38 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 15,
+          "major": 16,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 15
+            "non_target_language_leakage": 16
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=8, major=15/Re=15)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=8, major=16/Re=15)"
       },
       "linguistic_notes": [
-        "Intact Czech diacritics (7.4%)"
+        "Intact Czech diacritics (7.5%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 6709,
+        "sample_docs": 100,
+        "sample_words": 7445,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.074,
-        "function_word_rate": 0.0839,
+        "diacritic_rate": 0.0749,
+        "function_word_rate": 0.0837,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.242,
-        "word_entropy_bits": 8.649,
-        "bigram_perplexity": 149.13,
-        "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 4.641,
-        "joint_batch_zlib_bpb": 1.485,
-        "cross_doc_redundancy": 0.68,
-        "distinct_2": 0.408,
-        "zipf_alpha": 0.861,
+        "char_entropy_bits": 5.244,
+        "word_entropy_bits": 8.703,
+        "bigram_perplexity": 160.72,
+        "high_ppl_outlier_rate": 0.06,
+        "mean_doc_zlib_bpb": 4.637,
+        "joint_batch_zlib_bpb": 1.476,
+        "cross_doc_redundancy": 0.682,
+        "distinct_2": 0.407,
+        "zipf_alpha": 0.866,
         "entropic_flags": [
           "high_cross_doc_redundancy(template_collapse)"
         ]
@@ -4769,7 +4769,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 80.3,
+        "quality_score": 80.0,
         "grade": "B",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -4779,7 +4779,7 @@
             "reason": "very_short_examples",
             "dimension_deduction": 25.0,
             "weighted_impact": 7.0,
-            "detail": "90/90 rows below 30 words (100.0%)"
+            "detail": "100/100 rows below 30 words (100.0%)"
           },
           {
             "dimension": "diversity",
@@ -4791,9 +4791,9 @@
           {
             "dimension": "dedup",
             "reason": "near_duplicates_minhash",
-            "dimension_deduction": 14.31,
-            "weighted_impact": 3.58,
-            "detail": "11/90 near-duplicate rows via MinHash LSH >= 0.8 (12.2%)"
+            "dimension_deduction": 15.4,
+            "weighted_impact": 3.85,
+            "detail": "13/100 near-duplicate rows via MinHash LSH >= 0.8 (13.0%)"
           }
         ]
       },
@@ -4886,7 +4886,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native curated; cc-by-sa-4.0; dataset-quality skill 100/100 (ready); Below-typical Catalan diacritic rate (1.4%); QC QUARANTINE (90/42303 sampled).",
+      "reason": "Native curated; cc-by-sa-4.0; dataset-quality skill 100/100 (ready); Below-typical Catalan diacritic rate (1.4%); QC QUARANTINE (100/42303 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 76,
@@ -4900,7 +4900,7 @@
         "lot_size": 42303,
         "code_letter": "N",
         "target_sample_size": 500,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 10,
@@ -4910,39 +4910,39 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 3,
+          "major": 4,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 3
+            "non_target_language_leakage": 4
           }
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
         "Below-typical Catalan diacritic rate (1.4%)",
-        "Strong Catalan function-word density (21%)"
+        "Strong Catalan function-word density (20%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 23800,
+        "sample_docs": 100,
+        "sample_words": 26353,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.0143,
-        "function_word_rate": 0.2072,
+        "diacritic_rate": 0.0139,
+        "function_word_rate": 0.2003,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.631,
-        "word_entropy_bits": 10.371,
-        "bigram_perplexity": 1369.02,
-        "high_ppl_outlier_rate": 0.0889,
-        "mean_doc_zlib_bpb": 3.718,
-        "joint_batch_zlib_bpb": 3.049,
+        "char_entropy_bits": 4.629,
+        "word_entropy_bits": 10.451,
+        "bigram_perplexity": 1459.03,
+        "high_ppl_outlier_rate": 0.04,
+        "mean_doc_zlib_bpb": 3.719,
+        "joint_batch_zlib_bpb": 3.051,
         "cross_doc_redundancy": 0.18,
-        "distinct_2": 0.683,
-        "zipf_alpha": 1.071,
+        "distinct_2": 0.682,
+        "zipf_alpha": 1.07,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -4952,19 +4952,11 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 99.8,
+        "quality_score": 100.0,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
-        "top_issues": [
-          {
-            "dimension": "safety",
-            "reason": "unresolved_placeholders",
-            "dimension_deduction": 1.33,
-            "weighted_impact": 0.17,
-            "detail": "1/90 rows contain TODO/FIXME/[INSERT...] placeholders (1.1%)"
-          }
-        ]
+        "top_issues": []
       },
       "skill_used": "multilingual-dataset-quality (v2) + dataset-quality",
       "reproduce_cmd": "python3 scripts/multilingual_quality.py eval --hf projecte-aina/RAG_Multilingual --lang ca --stage sft --provenance native-curated --license cc-by-sa-4.0 --seed 42",
@@ -5055,7 +5047,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Below-typical Catalan diacritic rate (1.6%); QC QUARANTINE (90/20329 sampled).",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 98/100 (ready); Below-typical Catalan diacritic rate (1.6%); QC QUARANTINE (100/20329 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
@@ -5069,7 +5061,7 @@
         "lot_size": 20329,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 7,
@@ -5084,32 +5076,32 @@
           "top_defects": {}
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
         "Below-typical Catalan diacritic rate (1.6%)",
         "Strong Catalan function-word density (20%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 16404,
+        "sample_docs": 100,
+        "sample_words": 18416,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.016,
-        "function_word_rate": 0.1998,
+        "diacritic_rate": 0.0158,
+        "function_word_rate": 0.1997,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.589,
-        "word_entropy_bits": 9.586,
-        "bigram_perplexity": 796.18,
-        "high_ppl_outlier_rate": 0.0222,
-        "mean_doc_zlib_bpb": 4.582,
-        "joint_batch_zlib_bpb": 2.984,
-        "cross_doc_redundancy": 0.349,
-        "distinct_2": 0.7,
-        "zipf_alpha": 1.033,
+        "char_entropy_bits": 4.577,
+        "word_entropy_bits": 9.61,
+        "bigram_perplexity": 775.95,
+        "high_ppl_outlier_rate": 0.04,
+        "mean_doc_zlib_bpb": 4.545,
+        "joint_batch_zlib_bpb": 2.951,
+        "cross_doc_redundancy": 0.351,
+        "distinct_2": 0.684,
+        "zipf_alpha": 1.031,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -5119,7 +5111,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 97.8,
+        "quality_score": 98.0,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -5127,9 +5119,9 @@
           {
             "dimension": "safety",
             "reason": "unresolved_placeholders",
-            "dimension_deduction": 17.33,
-            "weighted_impact": 2.25,
-            "detail": "13/90 rows contain TODO/FIXME/[INSERT...] placeholders (14.4%)"
+            "dimension_deduction": 15.6,
+            "weighted_impact": 2.03,
+            "detail": "13/100 rows contain TODO/FIXME/[INSERT...] placeholders (13.0%)"
           }
         ]
       },
@@ -5152,7 +5144,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 93/100 (ready); Intact Icelandic diacritics (13.3%); QC QUARANTINE (90/2000 sampled).",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 93/100 (ready); Intact Icelandic diacritics (13.3%); QC QUARANTINE (100/2000 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 92,
@@ -5166,7 +5158,7 @@
         "lot_size": 2000,
         "code_letter": "K",
         "target_sample_size": 125,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 3,
@@ -5181,32 +5173,32 @@
           "top_defects": {}
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/125 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/125 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
         "Intact Icelandic diacritics (13.3%)",
         "Strong Icelandic function-word density (24%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 17268,
+        "sample_docs": 100,
+        "sample_words": 19428,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.1334,
-        "function_word_rate": 0.2402,
+        "diacritic_rate": 0.1335,
+        "function_word_rate": 0.2372,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.783,
-        "word_entropy_bits": 10.235,
-        "bigram_perplexity": 1277.81,
-        "high_ppl_outlier_rate": 0.0444,
-        "mean_doc_zlib_bpb": 4.153,
-        "joint_batch_zlib_bpb": 2.816,
-        "cross_doc_redundancy": 0.322,
-        "distinct_2": 0.75,
-        "zipf_alpha": 1.025,
+        "char_entropy_bits": 4.796,
+        "word_entropy_bits": 10.322,
+        "bigram_perplexity": 1318.77,
+        "high_ppl_outlier_rate": 0.04,
+        "mean_doc_zlib_bpb": 4.174,
+        "joint_batch_zlib_bpb": 2.847,
+        "cross_doc_redundancy": 0.318,
+        "distinct_2": 0.753,
+        "zipf_alpha": 1.009,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -5217,7 +5209,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 92.8,
+        "quality_score": 92.7,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -5227,21 +5219,21 @@
             "reason": "trivial_short_responses",
             "dimension_deduction": 20.0,
             "weighted_impact": 4.4,
-            "detail": "59/90 assistant replies have <3 words (65.6%)"
+            "detail": "65/100 assistant replies have <3 words (65.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "incompressible_noise",
             "dimension_deduction": 15.0,
             "weighted_impact": 2.55,
-            "detail": "10/18 rows have zlib ratio >0.85 (random/encoded noise) (55.6%)"
+            "detail": "11/20 rows have zlib ratio >0.85 (random/encoded noise) (55.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "non_prose_gibberish",
-            "dimension_deduction": 1.44,
-            "weighted_impact": 0.24,
-            "detail": "4/90 Latin-script rows lack natural function words (4.4%)"
+            "dimension_deduction": 2.0,
+            "weighted_impact": 0.34,
+            "detail": "5/100 Latin-script rows lack natural function words (5.0%)"
           }
         ]
       },
@@ -5263,8 +5255,8 @@
       "score": 90,
       "grade": "A",
       "tier": "audited",
-      "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Icelandic diacritics (11.5%); QC QUARANTINE (90/58239 sampled).",
+      "qc_disposition": "REJECTED",
+      "reason": "Native human-written; cc-by-4.0; dataset-quality skill 65/100 (needs_cleaning); Intact Icelandic diacritics (11.8%); QC REJECTED (100/58239 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 92,
@@ -5278,7 +5270,7 @@
         "lot_size": 58239,
         "code_letter": "N",
         "target_sample_size": 500,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 10,
@@ -5288,38 +5280,38 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 20,
+          "major": 22,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 20
+            "non_target_language_leakage": 22
           }
         },
-        "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition": "REJECTED",
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=11, major=22/Re=22)"
       },
       "linguistic_notes": [
-        "Intact Icelandic diacritics (11.5%)"
+        "Intact Icelandic diacritics (11.8%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 2169,
+        "sample_docs": 100,
+        "sample_words": 2396,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.1152,
-        "function_word_rate": 0.1028,
+        "diacritic_rate": 0.1181,
+        "function_word_rate": 0.1006,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.636,
-        "word_entropy_bits": 8.838,
-        "bigram_perplexity": 412.3,
+        "char_entropy_bits": 4.644,
+        "word_entropy_bits": 8.943,
+        "bigram_perplexity": 452.36,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 4.402,
-        "joint_batch_zlib_bpb": 2.068,
-        "cross_doc_redundancy": 0.53,
-        "distinct_2": 0.519,
-        "zipf_alpha": 0.647,
+        "mean_doc_zlib_bpb": 4.397,
+        "joint_batch_zlib_bpb": 2.058,
+        "cross_doc_redundancy": 0.532,
+        "distinct_2": 0.518,
+        "zipf_alpha": 0.653,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -5340,14 +5332,14 @@
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "89/90 exact duplicate rows (98.9%)"
+            "detail": "99/100 exact duplicate rows (99.0%)"
           },
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "100/100 rows missing required content (100.0%)"
           },
           {
             "dimension": "diversity",
@@ -5377,7 +5369,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "RELEASED",
-      "reason": "Native curated; cc-by-4.0; dataset-quality skill 61/100 (needs_cleaning); Intact Icelandic diacritics (11.9%); QC RELEASED (90/1088 sampled).",
+      "reason": "Native curated; cc-by-4.0; dataset-quality skill 61/100 (needs_cleaning); Intact Icelandic diacritics (11.8%); QC RELEASED (100/1088 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 92,
@@ -5391,7 +5383,7 @@
         "lot_size": 1088,
         "code_letter": "J",
         "target_sample_size": 80,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 2,
@@ -5406,32 +5398,32 @@
           "top_defects": {}
         },
         "disposition": "RELEASED",
-        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (90/1088 rows sampled, critical=0 ≤ 2, major=0 ≤ 5)"
+        "disposition_reason": "Passed ISO 2859-1 Level II batch inspection (100/1088 rows sampled, critical=0 ≤ 2, major=0 ≤ 5)"
       },
       "linguistic_notes": [
-        "Intact Icelandic diacritics (11.9%)",
+        "Intact Icelandic diacritics (11.8%)",
         "Strong Icelandic function-word density (21%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 2027,
+        "sample_docs": 100,
+        "sample_words": 2233,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "diacritic_rate": 0.1189,
-        "function_word_rate": 0.2141,
+        "diacritic_rate": 0.1182,
+        "function_word_rate": 0.2069,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.465,
-        "word_entropy_bits": 7.994,
-        "bigram_perplexity": 220.55,
+        "char_entropy_bits": 5.463,
+        "word_entropy_bits": 8.079,
+        "bigram_perplexity": 230.77,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 7.294,
-        "joint_batch_zlib_bpb": 2.668,
-        "cross_doc_redundancy": 0.634,
-        "distinct_2": 0.582,
-        "zipf_alpha": 0.905,
+        "mean_doc_zlib_bpb": 7.322,
+        "joint_batch_zlib_bpb": 2.624,
+        "cross_doc_redundancy": 0.642,
+        "distinct_2": 0.574,
+        "zipf_alpha": 0.941,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -5452,14 +5444,14 @@
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "100/100 rows missing required content (100.0%)"
           },
           {
             "dimension": "dedup",
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "88/90 exact duplicate rows (97.8%)"
+            "detail": "98/100 exact duplicate rows (98.0%)"
           },
           {
             "dimension": "diversity",
@@ -5489,7 +5481,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Synthetic generation; apache-2.0; dataset-quality skill 93/100 (ready); Strong Japanese function-word density (77%); QC QUARANTINE (90/132476 sampled).",
+      "reason": "Synthetic generation; apache-2.0; dataset-quality skill 93/100 (ready); Strong Japanese function-word density (77%); QC QUARANTINE (91/132476 sampled).",
       "dimensions": {
         "provenance": 68,
         "license": 98,
@@ -5503,7 +5495,7 @@
         "lot_size": 132476,
         "code_letter": "N",
         "target_sample_size": 500,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 91,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 10,
@@ -5518,30 +5510,30 @@
           "top_defects": {}
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 91/500 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
         "Strong Japanese function-word density (77%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 5042,
+        "sample_docs": 91,
+        "sample_words": 5073,
         "mojibake_hits": 0,
         "script_detected": "CJK",
         "script_expected": "CJK",
-        "function_word_rate": 0.7709,
+        "function_word_rate": 0.7712,
         "translationese_hits": 0
       },
       "entropic_metrics": {
         "char_entropy_bits": 8.092,
-        "word_entropy_bits": 10.283,
-        "bigram_perplexity": 589.38,
+        "word_entropy_bits": 10.284,
+        "bigram_perplexity": 583.96,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 4.179,
+        "mean_doc_zlib_bpb": 4.187,
         "joint_batch_zlib_bpb": 2.526,
-        "cross_doc_redundancy": 0.395,
+        "cross_doc_redundancy": 0.397,
         "distinct_2": 0.838,
-        "zipf_alpha": 1.179,
+        "zipf_alpha": 1.18,
         "entropic_flags": [
           "high_char_entropy(noisy_or_encoded)"
         ]
@@ -5564,21 +5556,21 @@
             "reason": "abnormal_word_length",
             "dimension_deduction": 20.0,
             "weighted_impact": 3.4,
-            "detail": "58/90 rows have mean word length <2.5 or >12 (64.4%)"
+            "detail": "59/91 rows have mean word length <2.5 or >12 (64.8%)"
           },
           {
             "dimension": "heuristics",
             "reason": "excessive_symbols",
             "dimension_deduction": 20.0,
             "weighted_impact": 3.4,
-            "detail": "40/90 rows exceed symbol/word threshold 0.15 (44.4%)"
+            "detail": "40/91 rows exceed symbol/word threshold 0.15 (44.0%)"
           },
           {
             "dimension": "safety",
             "reason": "unresolved_placeholders",
-            "dimension_deduction": 1.33,
+            "dimension_deduction": 1.32,
             "weighted_impact": 0.17,
-            "detail": "1/90 rows contain TODO/FIXME/[INSERT...] placeholders (1.1%)"
+            "detail": "1/91 rows contain TODO/FIXME/[INSERT...] placeholders (1.1%)"
           }
         ]
       },
@@ -5601,7 +5593,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Translated (−provenance); apache-2.0; dataset-quality skill 93/100 (ready); Strong Japanese function-word density (70%); QC QUARANTINE (90/21164 sampled).",
+      "reason": "Translated (−provenance); apache-2.0; dataset-quality skill 93/100 (ready); Strong Japanese function-word density (69%); QC QUARANTINE (100/21164 sampled).",
       "dimensions": {
         "provenance": 55,
         "license": 98,
@@ -5615,7 +5607,7 @@
         "lot_size": 21164,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 7,
@@ -5625,39 +5617,39 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 6,
+          "major": 7,
           "minor": 0,
           "top_defects": {
-            "script_mismatch(Latin!= CJK)": 5,
+            "script_mismatch(Latin!= CJK)": 6,
             "translationese_or_ai_slop": 1
           }
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
-        "Strong Japanese function-word density (70%)",
+        "Strong Japanese function-word density (69%)",
         "AI-slop / translationese phrases detected (1)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 5088,
+        "sample_docs": 100,
+        "sample_words": 5809,
         "mojibake_hits": 0,
         "script_detected": "CJK",
         "script_expected": "CJK",
-        "function_word_rate": 0.6995,
+        "function_word_rate": 0.6891,
         "translationese_hits": 1
       },
       "entropic_metrics": {
-        "char_entropy_bits": 8.006,
-        "word_entropy_bits": 11.166,
-        "bigram_perplexity": 1622.56,
+        "char_entropy_bits": 8.032,
+        "word_entropy_bits": 11.282,
+        "bigram_perplexity": 1697.06,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 4.208,
-        "joint_batch_zlib_bpb": 2.66,
-        "cross_doc_redundancy": 0.368,
-        "distinct_2": 0.942,
-        "zipf_alpha": 0.673,
+        "mean_doc_zlib_bpb": 4.223,
+        "joint_batch_zlib_bpb": 2.678,
+        "cross_doc_redundancy": 0.366,
+        "distinct_2": 0.927,
+        "zipf_alpha": 0.676,
         "entropic_flags": [
           "high_char_entropy(noisy_or_encoded)"
         ]
@@ -5670,7 +5662,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 93.1,
+        "quality_score": 93.4,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -5680,21 +5672,21 @@
             "reason": "abnormal_word_length",
             "dimension_deduction": 20.0,
             "weighted_impact": 3.4,
-            "detail": "44/90 rows have mean word length <2.5 or >12 (48.9%)"
+            "detail": "47/100 rows have mean word length <2.5 or >12 (47.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "excessive_symbols",
-            "dimension_deduction": 11.3,
-            "weighted_impact": 1.92,
-            "detail": "14/90 rows exceed symbol/word threshold 0.15 (15.6%)"
+            "dimension_deduction": 10.8,
+            "weighted_impact": 1.84,
+            "detail": "15/100 rows exceed symbol/word threshold 0.15 (15.0%)"
           },
           {
             "dimension": "posttrain",
             "reason": "truncated_completions",
-            "dimension_deduction": 7.0,
-            "weighted_impact": 1.54,
-            "detail": "6/90 completions appear truncated or have unclosed fences/tags (6.7%)"
+            "dimension_deduction": 6.0,
+            "weighted_impact": 1.32,
+            "detail": "6/100 completions appear truncated or have unclosed fences/tags (6.0%)"
           }
         ]
       },
@@ -5717,12 +5709,12 @@
       "grade": "C",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Translated (−provenance); cc-by-sa-3.0; dataset-quality skill 92/100 (ready); Strong Japanese function-word density (70%); QC QUARANTINE (90/15011 sampled).",
+      "reason": "Translated (−provenance); cc-by-sa-3.0; dataset-quality skill 93/100 (ready); Strong Japanese function-word density (71%); QC QUARANTINE (100/15011 sampled).",
       "dimensions": {
         "provenance": 55,
         "license": 76,
         "linguistic": 96,
-        "hygiene": 86,
+        "hygiene": 87,
         "value": 70,
         "verification": 87
       },
@@ -5731,7 +5723,7 @@
         "lot_size": 15011,
         "code_letter": "M",
         "target_sample_size": 315,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 7,
@@ -5746,30 +5738,30 @@
           "top_defects": {}
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/315 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
-        "Strong Japanese function-word density (70%)"
+        "Strong Japanese function-word density (71%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 2914,
+        "sample_docs": 100,
+        "sample_words": 3196,
         "mojibake_hits": 0,
         "script_detected": "CJK",
         "script_expected": "CJK",
-        "function_word_rate": 0.7036,
+        "function_word_rate": 0.7079,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 8.113,
-        "word_entropy_bits": 11.044,
-        "bigram_perplexity": 1361.15,
+        "char_entropy_bits": 8.136,
+        "word_entropy_bits": 11.178,
+        "bigram_perplexity": 1472.12,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 5.183,
-        "joint_batch_zlib_bpb": 2.779,
-        "cross_doc_redundancy": 0.464,
-        "distinct_2": 0.962,
-        "zipf_alpha": 0.642,
+        "mean_doc_zlib_bpb": 5.181,
+        "joint_batch_zlib_bpb": 2.795,
+        "cross_doc_redundancy": 0.46,
+        "distinct_2": 0.965,
+        "zipf_alpha": 0.654,
         "entropic_flags": [
           "high_char_entropy(noisy_or_encoded)"
         ]
@@ -5782,7 +5774,7 @@
       "audited_at": "2026-12-04",
       "sample_split": "default/train",
       "skill_receipt": {
-        "quality_score": 92.1,
+        "quality_score": 92.7,
         "grade": "A",
         "verdict": "ready",
         "rows_evaluated": null,
@@ -5792,21 +5784,21 @@
             "reason": "abnormal_word_length",
             "dimension_deduction": 20.0,
             "weighted_impact": 3.4,
-            "detail": "35/90 rows have mean word length <2.5 or >12 (38.9%)"
+            "detail": "36/100 rows have mean word length <2.5 or >12 (36.0%)"
           },
           {
             "dimension": "posttrain",
             "reason": "trivial_short_responses",
-            "dimension_deduction": 14.67,
-            "weighted_impact": 3.23,
-            "detail": "21/90 assistant replies have <3 words (23.3%)"
+            "dimension_deduction": 12.8,
+            "weighted_impact": 2.82,
+            "detail": "21/100 assistant replies have <3 words (21.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "very_short_examples",
-            "dimension_deduction": 7.56,
-            "weighted_impact": 1.29,
-            "detail": "13/90 rows below 4 words (14.4%)"
+            "dimension_deduction": 6.4,
+            "weighted_impact": 1.09,
+            "detail": "13/100 rows below 4 words (13.0%)"
           }
         ]
       },
@@ -5997,7 +5989,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native human-written; cc-by-sa-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Latin, expected CJK); QC REJECTED (90/10000 sampled).",
+      "reason": "Native human-written; cc-by-sa-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Latin, expected CJK); QC REJECTED (100/10000 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 76,
@@ -6011,7 +6003,7 @@
         "lot_size": 10000,
         "code_letter": "L",
         "target_sample_size": 200,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 5,
@@ -6021,38 +6013,38 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 58,
+          "major": 64,
           "minor": 0,
           "top_defects": {
-            "script_mismatch(Latin!= CJK)": 58
+            "script_mismatch(Latin!= CJK)": 64
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=6, major=58/Re=11)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=6, major=64/Re=11)"
       },
       "linguistic_notes": [
         "Script mismatch (detected Latin, expected CJK)",
         "Strong Korean function-word density (25%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 8242,
+        "sample_docs": 100,
+        "sample_words": 9199,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "CJK",
-        "function_word_rate": 0.2513,
+        "function_word_rate": 0.2528,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 6.254,
-        "word_entropy_bits": 8.674,
-        "bigram_perplexity": 191.69,
-        "high_ppl_outlier_rate": 0.0444,
-        "mean_doc_zlib_bpb": 4.278,
-        "joint_batch_zlib_bpb": 2.463,
-        "cross_doc_redundancy": 0.424,
-        "distinct_2": 0.479,
-        "zipf_alpha": 1.054,
+        "char_entropy_bits": 6.265,
+        "word_entropy_bits": 8.732,
+        "bigram_perplexity": 197.05,
+        "high_ppl_outlier_rate": 0.08,
+        "mean_doc_zlib_bpb": 4.288,
+        "joint_batch_zlib_bpb": 2.457,
+        "cross_doc_redundancy": 0.427,
+        "distinct_2": 0.475,
+        "zipf_alpha": 1.063,
         "entropic_flags": [
           "high_char_entropy(noisy_or_encoded)"
         ]
@@ -6074,14 +6066,14 @@
             "reason": "exact_duplicates",
             "dimension_deduction": 45.0,
             "weighted_impact": 8.1,
-            "detail": "89/90 exact duplicate rows (98.9%)"
+            "detail": "99/100 exact duplicate rows (99.0%)"
           },
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
             "dimension_deduction": 45.0,
             "weighted_impact": 6.75,
-            "detail": "90/90 rows missing required content (100.0%)"
+            "detail": "100/100 rows missing required content (100.0%)"
           },
           {
             "dimension": "diversity",
@@ -6494,7 +6486,7 @@
       "grade": "B",
       "tier": "audited",
       "qc_disposition": "REJECTED",
-      "reason": "Native curated; mit; dataset-quality skill 86/100 (ready); Script mismatch (detected Other, expected Devanagari); QC REJECTED (90/285 sampled).",
+      "reason": "Native curated; mit; dataset-quality skill 86/100 (ready); Script mismatch (detected Other, expected Devanagari); QC REJECTED (100/285 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
@@ -6508,7 +6500,7 @@
         "lot_size": 285,
         "code_letter": "H",
         "target_sample_size": 50,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 1,
@@ -6518,22 +6510,22 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 90,
+          "major": 100,
           "minor": 0,
           "top_defects": {
-            "script_mismatch(Other!= Devanagari)": 90
+            "script_mismatch(Other!= Devanagari)": 100
           }
         },
         "disposition": "REJECTED",
-        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=2, major=90/Re=4)"
+        "disposition_reason": "Exceeded ISO 2859-1 AQL limit (critical=0/Re=2, major=100/Re=4)"
       },
       "linguistic_notes": [
         "Script mismatch (detected Other, expected Devanagari)",
         "Weak Hindi function-word presence (0.0%, possible non-Hindi leakage)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 11256,
+        "sample_docs": 100,
+        "sample_words": 12434,
         "mojibake_hits": 0,
         "script_detected": "Other",
         "script_expected": "Devanagari",
@@ -6541,15 +6533,15 @@
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 5.118,
-        "word_entropy_bits": 6.356,
-        "bigram_perplexity": 81.73,
-        "high_ppl_outlier_rate": 0.0667,
-        "mean_doc_zlib_bpb": 3.319,
-        "joint_batch_zlib_bpb": 1.623,
-        "cross_doc_redundancy": 0.511,
-        "distinct_2": 0.319,
-        "zipf_alpha": 1.297,
+        "char_entropy_bits": 5.127,
+        "word_entropy_bits": 6.393,
+        "bigram_perplexity": 84.55,
+        "high_ppl_outlier_rate": 0.06,
+        "mean_doc_zlib_bpb": 3.312,
+        "joint_batch_zlib_bpb": 1.603,
+        "cross_doc_redundancy": 0.516,
+        "distinct_2": 0.311,
+        "zipf_alpha": 1.294,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -6567,23 +6559,23 @@
           {
             "dimension": "schema",
             "reason": "invalid_or_empty_fields",
-            "dimension_deduction": 43.33,
-            "weighted_impact": 6.5,
-            "detail": "26/90 rows missing required content (28.9%)"
+            "dimension_deduction": 43.5,
+            "weighted_impact": 6.52,
+            "detail": "29/100 rows missing required content (29.0%)"
           },
           {
             "dimension": "posttrain",
             "reason": "trivial_short_responses",
             "dimension_deduction": 20.0,
             "weighted_impact": 4.4,
-            "detail": "90/90 assistant replies have <3 words (100.0%)"
+            "detail": "100/100 assistant replies have <3 words (100.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "abnormal_word_length",
             "dimension_deduction": 20.0,
             "weighted_impact": 3.4,
-            "detail": "90/90 rows have mean word length <2.5 or >12 (100.0%)"
+            "detail": "100/100 rows have mean word length <2.5 or >12 (100.0%)"
           }
         ]
       },
@@ -7199,7 +7191,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native curated; apache-2.0; dataset-quality skill 89/100 (ready); Strong Indonesian function-word density (13%); QC QUARANTINE (90/12810390 sampled).",
+      "reason": "Native curated; apache-2.0; dataset-quality skill 89/100 (ready); Strong Indonesian function-word density (13%); QC QUARANTINE (100/12810390 sampled).",
       "dimensions": {
         "provenance": 92,
         "license": 98,
@@ -7213,7 +7205,7 @@
         "lot_size": 12810390,
         "code_letter": "Q",
         "target_sample_size": 1250,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 21,
@@ -7228,30 +7220,30 @@
           "top_defects": {}
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/1250 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/1250 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [
         "Strong Indonesian function-word density (13%)"
       ],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 10053,
+        "sample_docs": 100,
+        "sample_words": 11528,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "function_word_rate": 0.132,
+        "function_word_rate": 0.1318,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.494,
-        "word_entropy_bits": 9.183,
-        "bigram_perplexity": 331.22,
-        "high_ppl_outlier_rate": 0.0667,
-        "mean_doc_zlib_bpb": 4.432,
-        "joint_batch_zlib_bpb": 2.439,
-        "cross_doc_redundancy": 0.45,
-        "distinct_2": 0.693,
-        "zipf_alpha": 0.811,
+        "char_entropy_bits": 4.49,
+        "word_entropy_bits": 9.282,
+        "bigram_perplexity": 367.14,
+        "high_ppl_outlier_rate": 0.04,
+        "mean_doc_zlib_bpb": 4.428,
+        "joint_batch_zlib_bpb": 2.456,
+        "cross_doc_redundancy": 0.445,
+        "distinct_2": 0.694,
+        "zipf_alpha": 0.805,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -7278,14 +7270,14 @@
             "reason": "duplicate_prompts",
             "dimension_deduction": 20.0,
             "weighted_impact": 3.6,
-            "detail": "98.9% of prompts are exact duplicates"
+            "detail": "99.0% of prompts are exact duplicates"
           },
           {
             "dimension": "heuristics",
             "reason": "non_prose_gibberish",
             "dimension_deduction": 20.0,
             "weighted_impact": 3.4,
-            "detail": "88/90 Latin-script rows lack natural function words (97.8%)"
+            "detail": "98/100 Latin-script rows lack natural function words (98.0%)"
           }
         ]
       },
@@ -7471,7 +7463,7 @@
       "grade": "A",
       "tier": "audited",
       "qc_disposition": "QUARANTINE",
-      "reason": "Native human-written; mit; dataset-quality skill 87/100 (ready); QC QUARANTINE (90/4531 sampled).",
+      "reason": "Native human-written; mit; dataset-quality skill 87/100 (ready); QC QUARANTINE (100/4531 sampled).",
       "dimensions": {
         "provenance": 98,
         "license": 98,
@@ -7485,7 +7477,7 @@
         "lot_size": 4531,
         "code_letter": "L",
         "target_sample_size": 200,
-        "actual_rows_sampled": 90,
+        "actual_rows_sampled": 100,
         "sampling_method": "hf_first_rows(seed=42)",
         "aql_limits": {
           "critical_ac": 5,
@@ -7495,35 +7487,35 @@
         },
         "defects_found": {
           "critical": 0,
-          "major": 7,
+          "major": 9,
           "minor": 0,
           "top_defects": {
-            "non_target_language_leakage": 7
+            "non_target_language_leakage": 9
           }
         },
         "disposition": "QUARANTINE",
-        "disposition_reason": "Sampled 90/200 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
+        "disposition_reason": "Sampled 100/200 ISO 2859-1 target rows or score 60–79; tightened inspection or cleaning recommended"
       },
       "linguistic_notes": [],
       "linguistic_metrics": {
-        "sample_docs": 90,
-        "sample_words": 2242,
+        "sample_docs": 100,
+        "sample_words": 2482,
         "mojibake_hits": 0,
         "script_detected": "Latin",
         "script_expected": "Latin",
-        "function_word_rate": 0.1173,
+        "function_word_rate": 0.1168,
         "translationese_hits": 0
       },
       "entropic_metrics": {
-        "char_entropy_bits": 4.289,
-        "word_entropy_bits": 9.093,
-        "bigram_perplexity": 457.44,
+        "char_entropy_bits": 4.29,
+        "word_entropy_bits": 9.184,
+        "bigram_perplexity": 482.32,
         "high_ppl_outlier_rate": 0.0,
-        "mean_doc_zlib_bpb": 5.875,
-        "joint_batch_zlib_bpb": 3.249,
-        "cross_doc_redundancy": 0.447,
-        "distinct_2": 0.902,
-        "zipf_alpha": 0.678,
+        "mean_doc_zlib_bpb": 5.902,
+        "joint_batch_zlib_bpb": 3.232,
+        "cross_doc_redundancy": 0.452,
+        "distinct_2": 0.901,
+        "zipf_alpha": 0.672,
         "entropic_flags": []
       },
       "manual_grammar_checklist": [
@@ -7543,14 +7535,14 @@
             "reason": "very_short_examples",
             "dimension_deduction": 25.0,
             "weighted_impact": 7.0,
-            "detail": "82/90 rows below 30 words (91.1%)"
+            "detail": "91/100 rows below 30 words (91.0%)"
           },
           {
             "dimension": "heuristics",
             "reason": "non_prose_gibberish",
             "dimension_deduction": 20.0,
             "weighted_impact": 5.6,
-            "detail": "48/90 Latin-script rows lack natural function words (53.3%)"
+            "detail": "52/100 Latin-script rows lack natural function words (52.0%)"
           }
         ]
       },

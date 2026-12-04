@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quality Audit: RenaissanceLabsEU/practice · Open Data Atlas</title>
-<meta name="description" content="RenaissanceLabsEU/practice quality audit (83/100, Grade B, QC REJECTED): Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (84/84 sampled).">
+<meta name="description" content="RenaissanceLabsEU/practice quality audit (83/100, Grade B, QC REJECTED): Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (13/84 sampled).">
 <link rel="icon" href="/assets/mark.png" type="image/png">
 <link rel="canonical" href="https://data.renaissancelabs.eu/audits/renaissancelabseu-practice/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Data Atlas">
 <meta property="og:title" content="Quality Audit: RenaissanceLabsEU/practice · Open Data Atlas">
-<meta property="og:description" content="RenaissanceLabsEU/practice quality audit (83/100, Grade B, QC REJECTED): Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (84/84 sampled).">
+<meta property="og:description" content="RenaissanceLabsEU/practice quality audit (83/100, Grade B, QC REJECTED): Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (13/84 sampled).">
 <meta property="og:url" content="https://data.renaissancelabs.eu/audits/renaissancelabseu-practice/">
 <meta property="og:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quality Audit: RenaissanceLabsEU/practice · Open Data Atlas">
-<meta name="twitter:description" content="RenaissanceLabsEU/practice quality audit (83/100, Grade B, QC REJECTED): Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (84/84 sampled).">
+<meta name="twitter:description" content="RenaissanceLabsEU/practice quality audit (83/100, Grade B, QC REJECTED): Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (13/84 sampled).">
 <meta name="twitter:image" content="https://data.renaissancelabs.eu/assets/og/home.jpg">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -39,7 +39,7 @@
     <span class="tag">mit</span>
     <a class="lab-chip" href="https://huggingface.co/datasets/RenaissanceLabsEU/practice" target="_blank" rel="noopener">Open dataset source ↗</a>
   </div>
-  <p class="lede">Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (84/84 sampled).</p>
+  <p class="lede">Native curated; mit; Low Swedish diacritic rate (0.0% &lt; 2.0%); QC REJECTED (13/84 sampled).</p>
   <p class="card-meta" style="margin-top:8px">22 deterministic RL environments (2,376 tasks) spanning English and Swedish real-world workflows under MIT.</p>
 
   <section style="margin:24px 0">
@@ -79,24 +79,24 @@
       <span><b>Standard:</b> ISO 2859-1 (General Level II · AQL 1.0% Critical / 2.5% Major)</span>
       <span><b>Lot Size (N):</b> 84</span>
       <span><b>Code Letter:</b> <code>E</code></span>
-      <span><b>Rows Sampled (n):</b> 84 / 13 target</span>
+      <span><b>Rows Sampled (n):</b> 13 / 13 target</span>
       <span><b>Split:</b> <code>argument-check/train</code></span>
     </div>
-    <p class="card-meta" style="margin:0 0 8px"><b>Sampling method:</b> <code>hf_first_rows(seed=42)</code></p>
-    <p class="card-meta" style="margin:0 0 8px"><b>Defects found:</b> Critical <code>0</code> (Ac ≤ 0) · Major <code>84</code> (Ac ≤ 1) · Minor <code>0</code></p>
-    <p class="card-meta" style="margin:0"><b>Disposition:</b> <span class="sdot s-missing">REJECTED</span> — Exceeded ISO 2859-1 AQL limit (critical=0/Re=1, major=84/Re=2)</p>
-    <p class="card-meta" style="margin-top:8px"><b>Defect breakdown:</b> <code>non_target_language_leakage</code>: 84</p>
+    <p class="card-meta" style="margin:0 0 8px"><b>Sampling method:</b> <code>hf_iso2859_stratified_random(seed=42, strata=1, rows=13)</code></p>
+    <p class="card-meta" style="margin:0 0 8px"><b>Defects found:</b> Critical <code>0</code> (Ac ≤ 0) · Major <code>13</code> (Ac ≤ 1) · Minor <code>0</code></p>
+    <p class="card-meta" style="margin:0"><b>Disposition:</b> <span class="sdot s-missing">REJECTED</span> — Exceeded ISO 2859-1 AQL limit (critical=0/Re=1, major=13/Re=2)</p>
+    <p class="card-meta" style="margin-top:8px"><b>Defect breakdown:</b> <code>non_target_language_leakage</code>: 13</p>
   </div>
 </section>
   <section style="margin:26px 0">
   <span class="eyebrow">Information-Theoretic &amp; Whole-Batch Diagnostics</span>
   <h2>Entropic &amp; Perplexity Measurements</h2>
   <div class="scorecard">
-    <div class="sc-item"><b>Char Entropy</b><span class="sdot s-strong">4.562 bits</span><small>Ideal Latin ~3.8–4.8 bits/char</small></div>
-    <div class="sc-item"><b>Word Entropy</b><span class="sdot s-strong">6.633 bits</span><small>Lexical richness across batch</small></div>
-    <div class="sc-item"><b>Bigram Perplexity</b><span class="sdot s-partial">6.31</span><small>High-PPL outlier rate: 0.119</small></div>
-    <div class="sc-item"><b>Zlib Density (bpb)</b><span class="sdot s-strong">3.652 / 0.209</span><small>Cross-doc redundancy: 0.943</small></div>
-    <div class="sc-item"><b>Diversity &amp; Zipf</b><span class="sdot s-strong">d2=0.034</span><small>Zipf slope α = 0.71</small></div>
+    <div class="sc-item"><b>Char Entropy</b><span class="sdot s-strong">4.557 bits</span><small>Ideal Latin ~3.8–4.8 bits/char</small></div>
+    <div class="sc-item"><b>Word Entropy</b><span class="sdot s-strong">6.637 bits</span><small>Lexical richness across batch</small></div>
+    <div class="sc-item"><b>Bigram Perplexity</b><span class="sdot s-partial">11.98</span><small>High-PPL outlier rate: 0.0</small></div>
+    <div class="sc-item"><b>Zlib Density (bpb)</b><span class="sdot s-strong">3.608 / 0.719</span><small>Cross-doc redundancy: 0.801</small></div>
+    <div class="sc-item"><b>Diversity &amp; Zipf</b><span class="sdot s-strong">d2=0.161</span><small>Zipf slope α = 0.714</small></div>
   </div>
   <p class="card-meta" style="margin-top:8px"><b>Entropic flags:</b> <code>high_cross_doc_redundancy(template_collapse)</code>, <code>low_bigram_diversity</code></p>
 </section>
@@ -104,7 +104,7 @@
   <span class="eyebrow">COMPLIN-Inspired Per-Language Checks (Swedish)</span>
   <h2>Linguistic Findings &amp; Grammar Rubric</h2>
   <div class="rubric-card">
-    <p class="card-meta" style="margin-bottom:8px"><b>Measured signals:</b> <code>sample_docs=84</code> · <code>sample_words=18352</code> · <code>mojibake_hits=</code> · <code>script_detected=Latin</code> · <code>script_expected=Latin</code> · <code>diacritic_rate=</code> · <code>function_word_rate=</code> · <code>translationese_hits=</code></p>
+    <p class="card-meta" style="margin-bottom:8px"><b>Measured signals:</b> <code>sample_docs=13</code> · <code>sample_words=2951</code> · <code>mojibake_hits=</code> · <code>script_detected=Latin</code> · <code>script_expected=Latin</code> · <code>diacritic_rate=</code> · <code>function_word_rate=</code> · <code>translationese_hits=</code></p>
     <ul><li>Low Swedish diacritic rate (0.0% &lt; 2.0%)</li><li>Weak Swedish function-word presence (0.0%, possible non-Swedish leakage)</li></ul>
     <h3 style="margin-top:14px;font-size:15px">Manual Grammar Checklist (Swedish)</h3><ul><li>V2 word-order preservation in main clauses (inverted subject-verb after fronted adverbials, not English SVO calques).</li><li>Correct Swedish compound nouns (särskrivning detection — avoid English-style split compounds).</li><li>Intact å/ä/ö diacritics (no ASCII-stripped a/o corruption or UTF-8 mojibake).</li><li>Natural Swedish definite suffix morphology (-en/-et/-na) and en/ett gender agreement.</li></ul>
   </div>
