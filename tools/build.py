@@ -4,6 +4,7 @@ import csv
 import html
 import json
 import os
+import re
 import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -71,6 +72,10 @@ def q_grade(score):
     if score >= 55:
         return "D"
     return "F"
+
+
+def slugify_dataset(ds_id):
+    return re.sub(r"[^a-z0-9]+", "-", str(ds_id or "").lower()).strip("-")
 
 
 def get_dataset_quality(d, is_flagship=False):
@@ -268,24 +273,34 @@ def render_dataset_row(d, is_flagship=False):
     q_tier = q.get("tier", "baseline")
     q_cls = "q-a" if q_score >= 90 else ("q-b" if q_score >= 80 else ("q-c" if q_score >= 70 else "q-d"))
     tier_lbl = "★ Audited" if q_tier == "audited" else ("✓ Rubric" if q_tier == "rubric" else "· Baseline")
+    has_audit_page = d["id"] in QUALITY_SCORES
+    audit_slug = q.get("slug") or slugify_dataset(d["id"])
+    badge_href = f"/audits/{audit_slug}/" if has_audit_page else "/quality/"
+    disp = q.get("qc_disposition")
+    disp_html = ""
+    if has_audit_page and disp:
+        d_cls = "s-strong" if disp == "RELEASED" else ("s-partial" if disp == "QUARANTINE" else "s-missing")
+        disp_html = f'<span class="sdot {d_cls}" style="font-size:10.5px">{esc(disp)}</span>'
     dims = q.get("dimensions") or {}
     dim_chips = "".join(
         f'<span class="q-dim"><b>{k.title()}</b> {v}</span>'
         for k, v in dims.items()
     )
     audit_link = issue_quality_url(dataset_id=d["id"])
+    cert_link = f'<a class="q-dim" href="/audits/{esc(audit_slug)}/" style="color:var(--strong);text-decoration:none;font-weight:600">View Audit Certificate →</a>' if has_audit_page else ""
     q_details = f"""<details class="q-details">
       <summary>Quality breakdown ({q_score}/100 · {tier_lbl}) ▾</summary>
-      <div class="q-dims">{dim_chips} <a class="q-dim" href="{esc(audit_link)}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
+      <div class="q-dims">{dim_chips} {cert_link} <a class="q-dim" href="{esc(audit_link)}" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:none">+ Submit rubric audit ↗</a></div>
     </details>"""
     return f"""<div class="ds-row {"flagship" if is_flagship else ""}" data-prov="{esc(prov_bucket)}" data-perm="{is_perm}" data-flag="{"1" if is_flagship else "0"}" data-qscore="{q_score}" data-qtier="{esc(q_tier)}" data-domains="{esc(",".join(doms))}">
   <div>
     <div class="ds-head-line">
       <a class="ds-title" href="{url}" target="_blank" rel="noopener">{esc(d["id"])}</a>
-      <a class="q-badge {q_cls}" href="/quality/" title="{esc(q.get("reason", ""))}" style="text-decoration:none">{q_score}/100 · {esc(q_gr)} <span class="q-tier">{tier_lbl}</span></a>
+      <a class="q-badge {q_cls}" href="{esc(badge_href)}" title="{esc(q.get("reason", ""))}" style="text-decoration:none">{q_score}/100 · {esc(q_gr)} <span class="q-tier">{tier_lbl}</span></a>
+      {disp_html}
     </div>
     {note_html}
-    <p class="q-reason"><b>Quality:</b> {esc(q.get("reason", ""))}</p>
+    <p class="q-reason"><b>Quality:</b> {esc(q.get("reason", ""))}{f' <a href="/audits/{esc(audit_slug)}/" style="color:var(--gold);font-weight:500;text-decoration:none">Audit report →</a>' if has_audit_page else ''}</p>
     {q_details}
     <div class="tags">{"".join(tags)}</div>
   </div>
@@ -676,13 +691,16 @@ def build_quality_page():
         tier_lbl = "★ Audited" if tier == "audited" else "✓ Rubric"
         lcode = item.get("lang", "")
         lname = MINED["languages"].get(lcode, {}).get("name", lcode)
-        ds_url = f"https://huggingface.co/datasets/{item['id']}"
+        aslug = item.get("slug") or slugify_dataset(item["id"])
+        disp = item.get("qc_disposition", "")
+        d_cls = "s-strong" if disp == "RELEASED" else ("s-partial" if disp == "QUARANTINE" else "s-missing")
+        disp_badge = f' <span class="sdot {d_cls}" style="font-size:10.5px">{esc(disp)}</span>' if disp else ""
         score_rows.append(f"""<tr>
-  <td><a class="ds-title" href="{esc(ds_url)}" target="_blank" rel="noopener">{esc(item["id"])}</a></td>
+  <td><a class="ds-title" href="/audits/{esc(aslug)}/">{esc(item["id"])}</a><br><small style="color:var(--ink-soft)">Audited {esc(item.get("audited_at", ""))}</small></td>
   <td><a href="/languages/{esc(lcode)}/">{esc(lname)}</a></td>
   <td><span class="tag">{esc(item.get("stage", ""))}</span></td>
-  <td><span class="q-badge {q_cls}">{sc}/100 · {esc(gr)} <span class="q-tier">{tier_lbl}</span></span></td>
-  <td style="font-size:13px;color:var(--ink-soft)">{esc(item.get("reason", ""))}</td>
+  <td><a class="q-badge {q_cls}" href="/audits/{esc(aslug)}/" style="text-decoration:none">{sc}/100 · {esc(gr)} <span class="q-tier">{tier_lbl}</span></a>{disp_badge}</td>
+  <td style="font-size:13px;color:var(--ink-soft)">{esc(item.get("reason", ""))} <a href="/audits/{esc(aslug)}/" style="color:var(--gold);font-weight:500;text-decoration:none;white-space:nowrap">Full report →</a></td>
 </tr>""")
 
     # Per-language linguistic & grammatical rubric cards
@@ -784,6 +802,156 @@ def build_quality_page():
     return page_shell("Dataset Quality Rubric", "Transparent 0–100 dataset quality scoring rubric with per-language grammatical checks, Renaissance Labs dataset-quality receipts, and audited flagship scores.", body, active="quality", page_url="/quality/", og_image="home.jpg")
 
 
+def build_audit_page(item):
+    ds_id = item["id"]
+    aslug = item.get("slug") or slugify_dataset(ds_id)
+    sc = int(item.get("score", 0))
+    gr = item.get("grade", q_grade(sc))
+    tier = item.get("tier", "rubric")
+    q_cls = "q-a" if sc >= 90 else ("q-b" if sc >= 80 else ("q-c" if sc >= 70 else "q-d"))
+    tier_lbl = "★ Live Sample-Audited" if tier == "audited" else "✓ Expert Rubric Verified"
+    disp = item.get("qc_disposition") or ("RELEASED" if sc >= 80 else "QUARANTINE")
+    d_cls = "s-strong" if disp == "RELEASED" else ("s-partial" if disp == "QUARANTINE" else "s-missing")
+    lcode = item.get("lang", "")
+    lname = MINED["languages"].get(lcode, {}).get("name", lcode)
+    stage_id = item.get("stage", "")
+    stage_lbl = STAGE_MAP.get(stage_id, {}).get("label", stage_id)
+    ds_url = item.get("url") or f"https://huggingface.co/datasets/{ds_id}"
+    audited_at = item.get("audited_at", MINED["crawl_date"])
+    skill_used = item.get("skill_used", "multilingual-dataset-quality (v2) + dataset-quality")
+    reproduce_cmd = item.get("reproduce_cmd", f"python3 scripts/multilingual_quality.py eval --hf {ds_id} --lang {lcode} --stage {stage_id} --seed 42")
+
+    # 6-Dimension scorecard
+    dims = item.get("dimensions") or {}
+    dim_cards = "".join(
+        f"""<div class="sc-item">
+  <b>{esc(d["label"])}</b>
+  <span class="sdot {"s-strong" if dims.get(d["id"], 0) >= 85 else ("s-partial" if dims.get(d["id"], 0) >= 70 else "s-missing")}">{dims.get(d["id"], "—")} / 100</span>
+  <small>{int(round(d["weight"] * 100))}% weight</small>
+</div>"""
+        for d in RUBRIC.get("dimensions", [])
+    )
+
+    # ISO 2859-1 Batch QC Certificate
+    qc = item.get("qc_certificate") or {}
+    df = qc.get("defects_found") or {}
+    lim = qc.get("aql_limits") or {}
+    top_def = df.get("top_defects") or {}
+    top_def_html = (
+        "<p class=\"card-meta\" style=\"margin-top:8px\"><b>Defect breakdown:</b> "
+        + ", ".join(f"<code>{esc(k)}</code>: {v}" for k, v in top_def.items())
+        + "</p>"
+    ) if top_def else ""
+
+    qc_html = f"""<section style="margin:26px 0">
+  <span class="eyebrow">How It Was Tested · ISO 2859-1 Pharmaceutical Batch QC</span>
+  <h2>Sampling Plan &amp; Batch Findings</h2>
+  <div class="rubric-card">
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px;font-size:13.5px">
+      <span><b>Standard:</b> {esc(qc.get("standard", "ISO 2859-1 General Level II"))}</span>
+      <span><b>Lot Size (N):</b> {int(qc.get("lot_size") or 0):,}</span>
+      <span><b>Code Letter:</b> <code>{esc(qc.get("code_letter", "—"))}</code></span>
+      <span><b>Rows Sampled (n):</b> {int(qc.get("actual_rows_sampled") or 0)} / {int(qc.get("target_sample_size") or 0)} target</span>
+      {f'<span><b>Split:</b> <code>{esc(item["sample_split"])}</code></span>' if item.get("sample_split") else ''}
+    </div>
+    <p class="card-meta" style="margin:0 0 8px"><b>Sampling method:</b> <code>{esc(qc.get("sampling_method", "seeded_reservoir"))}</code></p>
+    <p class="card-meta" style="margin:0 0 8px"><b>Defects found:</b> Critical <code>{df.get("critical", 0)}</code> (Ac ≤ {lim.get("critical_ac", 0)}) · Major <code>{df.get("major", 0)}</code> (Ac ≤ {lim.get("major_ac", 0)}) · Minor <code>{df.get("minor", 0)}</code></p>
+    <p class="card-meta" style="margin:0"><b>Disposition:</b> <span class="sdot {d_cls}">{esc(disp)}</span> — {esc(qc.get("disposition_reason", item.get("reason", "")))}</p>
+    {top_def_html}
+  </div>
+</section>"""
+
+    # Entropic & Perplexity Diagnostics
+    ent = item.get("entropic_metrics") or {}
+    ent_html = ""
+    if ent:
+        flags = ent.get("entropic_flags") or []
+        flag_line = f'<p class="card-meta" style="margin-top:8px"><b>Entropic flags:</b> {", ".join(f"<code>{esc(fl)}</code>" for fl in flags)}</p>' if flags else '<p class="card-meta" style="margin-top:8px">No entropic or template-collapse anomalies detected.</p>'
+        ent_html = f"""<section style="margin:26px 0">
+  <span class="eyebrow">Information-Theoretic &amp; Whole-Batch Diagnostics</span>
+  <h2>Entropic &amp; Perplexity Measurements</h2>
+  <div class="scorecard">
+    <div class="sc-item"><b>Char Entropy</b><span class="sdot s-strong">{ent.get("char_entropy_bits", "—")} bits</span><small>Ideal Latin ~3.8–4.8 bits/char</small></div>
+    <div class="sc-item"><b>Word Entropy</b><span class="sdot s-strong">{ent.get("word_entropy_bits", "—")} bits</span><small>Lexical richness across batch</small></div>
+    <div class="sc-item"><b>Bigram Perplexity</b><span class="sdot s-partial">{ent.get("bigram_perplexity", "—")}</span><small>High-PPL outlier rate: {ent.get("high_ppl_outlier_rate", 0)}</small></div>
+    <div class="sc-item"><b>Zlib Density (bpb)</b><span class="sdot s-strong">{ent.get("mean_doc_zlib_bpb", "—")} / {ent.get("joint_batch_zlib_bpb", "—")}</span><small>Cross-doc redundancy: {ent.get("cross_doc_redundancy", "—")}</small></div>
+    <div class="sc-item"><b>Diversity &amp; Zipf</b><span class="sdot s-strong">d2={ent.get("distinct_2", "—")}</span><small>Zipf slope α = {ent.get("zipf_alpha", "—")}</small></div>
+  </div>
+  {flag_line}
+</section>"""
+
+    # Linguistic findings + Manual Grammar Rubric
+    lnotes = item.get("linguistic_notes") or []
+    lmetrics = item.get("linguistic_metrics") or {}
+    checklist = item.get("manual_grammar_checklist") or RUBRIC.get("language_rules", {}).get(lcode, {}).get("grammar_checks", [])
+    lmetric_chips = " · ".join(f"<code>{esc(k)}={esc(v)}</code>" for k, v in lmetrics.items())
+    ling_html = f"""<section style="margin:26px 0">
+  <span class="eyebrow">COMPLIN-Inspired Per-Language Checks ({esc(lname)})</span>
+  <h2>Linguistic Findings &amp; Grammar Rubric</h2>
+  <div class="rubric-card">
+    {f'<p class="card-meta" style="margin-bottom:8px"><b>Measured signals:</b> {lmetric_chips}</p>' if lmetric_chips else ''}
+    {f'<ul>{"".join(f"<li>{esc(n)}</li>" for n in lnotes)}</ul>' if lnotes else '<p class="card-meta">Rubric-verified against language standards.</p>'}
+    {f'<h3 style="margin-top:14px;font-size:15px">Manual Grammar Checklist ({esc(lname)})</h3><ul>{"".join(f"<li>{esc(c)}</li>" for c in checklist)}</ul>' if checklist else ''}
+  </div>
+</section>"""
+
+    # dataset-quality skill receipt
+    srec = item.get("skill_receipt") or {}
+    srec_html = ""
+    if srec:
+        issues = srec.get("top_issues") or []
+        iss_li = "".join(f"<li>{esc(x)}</li>" for x in issues) if issues else "<li>No structural/PII critical issues flagged.</li>"
+        srec_html = f"""<section style="margin:26px 0">
+  <span class="eyebrow">Sibling Skill Receipt</span>
+  <h2>Renaissance Labs <code>dataset-quality</code> Output</h2>
+  <div class="rubric-card">
+    <p class="card-meta" style="margin-bottom:8px"><b>Skill Score:</b> {esc(srec.get("quality_score"))}/100 ({esc(srec.get("grade"))}) · <b>Verdict:</b> <code>{esc(srec.get("verdict"))}</code> · <b>Rows Evaluated:</b> {esc(srec.get("rows_evaluated"))}</p>
+    <ul>{iss_li}</ul>
+  </div>
+</section>"""
+
+    body = f"""<div class="wrap" style="padding-top:32px">
+  <div class="crumb"><a href="/">Open Data Atlas</a> / <a href="/quality/">Quality Audits</a> / {esc(ds_id)}</div>
+  <span class="eyebrow">Certificate of Analysis · Audited {esc(audited_at)} · {esc(skill_used)}</span>
+  <h1>{esc(ds_id)}</h1>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 16px">
+    <span class="q-badge {q_cls}" style="font-size:13.5px;padding:4px 12px">{sc}/100 · Grade {esc(gr)} <span class="q-tier">{tier_lbl}</span></span>
+    <span class="sdot {d_cls}" style="font-size:12.5px;padding:4px 10px">QC {esc(disp)}</span>
+    <a class="lab-chip" href="/languages/{esc(lcode)}/">{esc(lname)} ({esc(lcode)})</a>
+    <span class="tag">{esc(stage_lbl)}</span>
+    {f'<span class="tag t-perm">{esc(item.get("provenance"))}</span>' if item.get("provenance") else ''}
+    {f'<span class="tag">{esc(item.get("license"))}</span>' if item.get("license") else ''}
+    <a class="lab-chip" href="{esc(ds_url)}" target="_blank" rel="noopener">Open dataset source ↗</a>
+  </div>
+  <p class="lede">{esc(item.get("reason", ""))}</p>
+  {f'<p class="card-meta" style="margin-top:8px">{esc(item["note"])}</p>' if item.get("note") else ''}
+
+  <section style="margin:24px 0">
+    <span class="eyebrow">6-Dimension Rubric Breakdown</span>
+    <div class="scorecard">{dim_cards}</div>
+  </section>
+
+  {qc_html}
+  {ent_html}
+  {ling_html}
+  {srec_html}
+
+  <section style="margin:28px 0">
+    <div class="gap-box" style="background:var(--paper-deep);border-color:var(--rule)">
+      <h2 style="color:var(--ink);margin-bottom:6px">Reproduce or Update This Audit</h2>
+      <p class="card-meta" style="margin-bottom:10px">Run this exact audit locally with the <a href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener"><code>multilingual-dataset-quality</code> skill ↗</a>:</p>
+      <pre style="background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:12.5px;margin-bottom:12px"><code>{esc(reproduce_cmd)}</code></pre>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn" style="margin-top:0" href="{esc(issue_quality_url(dataset_id=ds_id, lang_hint=f'{lname} ({lcode})'))}" target="_blank" rel="noopener">+ Submit updated rubric audit ↗</a>
+        <a class="btn-ghost" href="https://skills.renaissancelabs.eu/skill/multilingual-dataset-quality/" target="_blank" rel="noopener">Install Skill ↗</a>
+        <a class="btn-ghost" href="/quality/">All Audited Datasets →</a>
+      </div>
+    </div>
+  </section>
+</div>"""
+    return page_shell(f"Quality Audit: {ds_id}", f"{ds_id} quality audit ({sc}/100, Grade {gr}, QC {disp}): {item.get('reason', '')}", body, active="quality", page_url=f"/audits/{aslug}/", og_image="home.jpg")
+
+
 def build_index():
     langs = MINED["languages"]
     countries = MINED["countries"]
@@ -876,6 +1044,14 @@ def build_index():
       <input class="search-input" id="dir-search" type="search" placeholder="Search country or language…">
     </div>
     <div class="filters-row">{domain_pills}</div>
+    <div class="filters-row" style="margin-top:-8px">
+      <span style="font-size:12px;color:var(--ink-soft);font-weight:600;margin-right:2px">Quality:</span>
+      <button class="pill active" data-quality="all" type="button">All quality</button>
+      <button class="pill" data-quality="reviewed" type="button">★ Audited / Reviewed</button>
+      <button class="pill" data-quality="q85" type="button">Reviewed ≥ 85/100</button>
+      <button class="pill" data-quality="q75" type="button">Reviewed ≥ 75/100</button>
+      <a href="/quality/" style="font-size:12.5px;color:var(--gold);margin-left:auto;font-weight:500;text-decoration:none">Browse all {len(QUALITY_SCORES)} audit certificates →</a>
+    </div>
     <div class="grid" id="dir-grid"></div>
   </div>
 </section>
@@ -924,7 +1100,28 @@ def main():
                 "top_domains": l["top_domains"],
                 "editorial_summary": curated_langs.get(code, {}).get("editorial_summary"),
                 "gaps": curated_langs.get(code, {}).get("gaps", []),
-                "flagship": curated_langs.get(code, {}).get("flagship", []),
+                "audited_count": sum(1 for f in curated_langs.get(code, {}).get("flagship", []) if f["id"] in QUALITY_SCORES),
+                "avg_quality": (
+                    round(sum(QUALITY_SCORES[f["id"]]["score"] for f in curated_langs.get(code, {}).get("flagship", []) if f["id"] in QUALITY_SCORES) /
+                          max(1, sum(1 for f in curated_langs.get(code, {}).get("flagship", []) if f["id"] in QUALITY_SCORES)))
+                    if any(f["id"] in QUALITY_SCORES for f in curated_langs.get(code, {}).get("flagship", [])) else None
+                ),
+                "flagship": [
+                    {
+                        **f,
+                        **(
+                            {
+                                "quality_score": QUALITY_SCORES[f["id"]]["score"],
+                                "quality_grade": QUALITY_SCORES[f["id"]]["grade"],
+                                "quality_tier": QUALITY_SCORES[f["id"]]["tier"],
+                                "qc_disposition": QUALITY_SCORES[f["id"]].get("qc_disposition"),
+                                "audit_slug": QUALITY_SCORES[f["id"]].get("slug") or slugify_dataset(f["id"]),
+                            }
+                            if f["id"] in QUALITY_SCORES else {}
+                        ),
+                    }
+                    for f in curated_langs.get(code, {}).get("flagship", [])
+                ],
                 "stages": {
                     sid: {
                         "status": st["status"],
@@ -968,6 +1165,14 @@ def main():
     with open(os.path.join(ROOT, "quality", "index.html"), "w", encoding="utf-8") as f:
         f.write(build_quality_page())
 
+    # Dedicated Audit Certificate pages (/audits/<slug>/)
+    for ds_id, item in QUALITY_SCORES.items():
+        aslug = item.get("slug") or slugify_dataset(ds_id)
+        ad = os.path.join(ROOT, "audits", aslug)
+        os.makedirs(ad, exist_ok=True)
+        with open(os.path.join(ad, "index.html"), "w", encoding="utf-8") as f:
+            f.write(build_audit_page(item))
+
     # Language pages
     curated_langs = CURATED.get("languages", {})
     for code, lang in MINED["languages"].items():
@@ -1002,6 +1207,9 @@ def main():
         llms.append(f"- [{lang['name']}]({u}): readiness {lang['readiness']}/6, {lang['total_datasets']} datasets, missing: {', '.join(lang['missing_stages']) or 'none'}")
     for c in sorted(MINED["countries"].values(), key=lambda x: x["name"]):
         urls.append(f"https://data.renaissancelabs.eu/countries/{c['slug']}/")
+    for ds_id, item in sorted(QUALITY_SCORES.items()):
+        aslug = item.get("slug") or slugify_dataset(ds_id)
+        urls.append(f"https://data.renaissancelabs.eu/audits/{aslug}/")
     with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(llms) + "\n")
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:

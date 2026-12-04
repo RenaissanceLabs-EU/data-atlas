@@ -174,7 +174,7 @@ cy,Welsh,eval,lab260/LRLspoof,mit,permissive,0,15922,8,science,,82,B,baseline,Na
 cy,Welsh,eval,Davlan/sib200,cc-by-sa-4.0,sharealike,0,16208,25,,,77,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 da,Danish,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 da,Danish,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
-da,Danish,pretraining,danish-foundation-models/danish-dynaword,cc0-1.0,permissive,0,12463,23,,danish-foundation-models,90,A,audited,Native curated; cc0-1.0; dataset-quality skill 81/100 (ready); Below-typical Danish diacritic rate (1.4%).
+da,Danish,pretraining,danish-foundation-models/danish-dynaword,cc0-1.0,permissive,0,12463,23,,danish-foundation-models,95,A,audited,Native curated; cc0-1.0; dataset-quality skill 95/100 (ready); Intact Danish diacritics (2.6%); QC QUARANTINE (90/8020445 sampled).
 da,Danish,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
 da,Danish,sft,allenai/tulu-3-sft-mixture,odc-by,permissive,939343,33789,288,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 da,Danish,sft,CohereLabs/aya_dataset,apache-2.0,permissive,205568,27678,384,science,,83,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
@@ -184,15 +184,15 @@ da,Danish,preference,Hodfa71/saga-da-delta-dpo-r1,cc-by-4.0,permissive,7414,20,0
 da,Danish,reasoning,mrlbenchmarks/global-piqa-nonparallel,cc-by-sa-4.0,sharealike,13500,18323,43,,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 da,Danish,reasoning,mrlbenchmarks/global-piqa-parallel,cc-by-sa-4.0,sharealike,13491,8319,12,,,77,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 da,Danish,reasoning,danish-foundation-models/multilingual-gsm-symbolic,mit,permissive,186585,3660,4,math,danish-foundation-models,83,B,baseline,Native metadata; mit; linked lab (Danish Foundation Models); automated metadata baseline (sample audit pending).
-da,Danish,speech,alexandrainst/nst-da,cc0-1.0,permissive,237352,4368,11,,alexandra-institute,95,A,audited,Native human-written; cc0-1.0; dataset-quality skill 88/100 (ready); Intact Danish diacritics (3.6%).
-da,Danish,speech,RyeAI/danish-asr-leaderboard,mit,permissive,1526517,5756,5,,,81,B,audited,Native curated; mit; dataset-quality skill 65/100 (needs_cleaning); Low Danish diacritic rate (0.0% < 1.5%).
+da,Danish,speech,alexandrainst/nst-da,cc0-1.0,permissive,237352,4368,11,,alexandra-institute,94,A,audited,Native human-written; cc0-1.0; dataset-quality skill 90/100 (ready); Intact Danish diacritics (2.2%); QC QUARANTINE (60/182605 sampled).
+da,Danish,speech,RyeAI/danish-asr-leaderboard,mit,permissive,1526517,5756,5,,,80,B,audited,Native curated; mit; dataset-quality skill 65/100 (needs_cleaning); Low Danish diacritic rate (0.0% < 1.5%); QC REJECTED (57/57 sampled).
 da,Danish,speech,google/fleurs,cc-by-4.0,permissive,768120,236334,543,,,72,C,baseline,Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending).
 da,Danish,eval,mteb/BornholmBitextMining,cc-by-4.0,permissive,6785,8012,0,,,80,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 da,Danish,eval,DDSC/lcc,cc-by-4.0,permissive,499,5966,3,,,80,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 da,Danish,eval,mteb/TwitterHjerneRetrieval,cc-by-4.0,permissive,602,6247,0,,,80,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 de,German,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 de,German,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
-de,German,pretraining,voilaj/swiss-caselaw,cc0-1.0,permissive,1036380,34572,15,legal,,98,A,audited,Native human-written; cc0-1.0; dataset-quality skill 100/100 (ready); Intact German diacritics (1.6%).
+de,German,pretraining,voilaj/swiss-caselaw,cc0-1.0,permissive,1036380,34572,15,legal,,97,A,audited,Native human-written; cc0-1.0; dataset-quality skill 100/100 (ready); Intact German diacritics (1.6%); QC QUARANTINE (28/1030217 sampled).
 de,German,sft,RyokoAI/ShareGPT52K,cc0-1.0,permissive,0,5153,375,,,71,C,baseline,Translated (−native provenance); cc0-1.0; automated metadata baseline (sample audit pending).
 de,German,sft,deepset/germanquad,cc-by-4.0,permissive,0,3401,44,,deepset,80,B,baseline,Native metadata; cc-by-4.0; linked lab (deepset); automated metadata baseline (sample audit pending).
 de,German,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
@@ -200,7 +200,7 @@ de,German,preference,nvidia/HelpSteer3,cc-by-4.0,permissive,132937,12637,120,,nv
 de,German,preference,laion/laion-voice-profiles-dpo,cc-by-4.0,permissive,5598328,2871,0,,laion,76,C,baseline,Synthetic generation; cc-by-4.0; linked lab (LAION); automated metadata baseline (sample audit pending).
 de,German,preference,laion/tts-realspeech-dpo-en-de,cc-by-4.0,permissive,5906464,1116,0,,laion,81,B,baseline,Native metadata; cc-by-4.0; linked lab (LAION); automated metadata baseline (sample audit pending).
 de,German,reasoning,PleIAs/SYNTH,cc-by-4.0,permissive,68028365,39040,313,,pleias,77,C,baseline,Synthetic generation; cc-by-4.0; linked lab (Pleias); automated metadata baseline (sample audit pending).
-de,German,reasoning,LEXam-Benchmark/LEXam,cc-by-4.0,permissive,7537,2171,81,legal;code;news,,92,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Below-typical German diacritic rate (0.8%).
+de,German,reasoning,LEXam-Benchmark/LEXam,cc-by-4.0,permissive,7537,2171,81,legal;code;news,,93,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 88/100 (ready); Below-typical German diacritic rate (0.8%); QC RELEASED (90/1028 sampled).
 de,German,reasoning,r0b0tlab/qwen3.8-max-glm5.2-kimi-k3-distillation,other,other,22888992,6298,280,code;math;science,,67,D,baseline,Synthetic generation; other; automated metadata baseline (sample audit pending).
 de,German,speech,laion/small-overlapping-speech-bench,cc-by-4.0,permissive,100,101353,2,,laion,80,B,baseline,Native metadata; cc-by-4.0; linked lab (LAION); automated metadata baseline (sample audit pending).
 de,German,speech,facebook/multilingual_librispeech,cc-by-4.0,permissive,1489998,39510,201,,,82,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
@@ -244,7 +244,7 @@ en,English,speech,blanchon/opencs2_dataset,cc-by-4.0,permissive,686145,114269,41
 en,English,eval,openai/gsm8k,mit,permissive,17584,1316225,2177,math,,83,B,baseline,Native metadata; mit; automated metadata baseline (sample audit pending).
 en,English,eval,cais/mmlu,mit,permissive,231400,655863,900,,center-for-ai-safety,83,B,baseline,Native metadata; mit; linked lab (Center for AI Safety); automated metadata baseline (sample audit pending).
 en,English,eval,allenai/ai2_arc,cc-by-sa-4.0,sharealike,7787,580597,434,science,ai2,79,C,baseline,Native metadata; cc-by-sa-4.0; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
-es,Spanish,pretraining,tasksource/esci,apache-2.0,permissive,2680364,110232,10,code;science;news,,84,B,audited,Native human-written; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Spanish diacritic rate (0.0% < 1.5%).
+es,Spanish,pretraining,tasksource/esci,apache-2.0,permissive,2680364,110232,10,code;science;news,,81,B,audited,Native human-written; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Spanish diacritic rate (0.0% < 1.5%); QC REJECTED (86/2027874 sampled).
 es,Spanish,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 es,Spanish,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 es,Spanish,sft,RyokoAI/ShareGPT52K,cc0-1.0,permissive,0,5153,375,,,71,C,baseline,Translated (−native provenance); cc0-1.0; automated metadata baseline (sample audit pending).
@@ -260,7 +260,7 @@ es,Spanish,speech,laion/small-overlapping-speech-bench,cc-by-4.0,permissive,100,
 es,Spanish,speech,facebook/multilingual_librispeech,cc-by-4.0,permissive,1489998,39510,201,,,82,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 es,Spanish,speech,LEMAS-Project/LEMAS-Dataset-train,cc-by-4.0,permissive,125062262,42241,91,code,,82,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 es,Spanish,eval,EleutherAI/lambada_openai,mit,permissive,30918,122603,56,,eleutherai,73,C,baseline,Translated (−native provenance); mit; linked lab (EleutherAI); automated metadata baseline (sample audit pending).
-es,Spanish,eval,cardiffnlp/databench,mit,permissive,3660,13033,16,,cardiff-nlp,87,B,audited,Native curated; mit; dataset-quality skill 96/100 (ready); Low Spanish diacritic rate (0.0% < 1.5%).
+es,Spanish,eval,cardiffnlp/databench,mit,permissive,3660,13033,16,,cardiff-nlp,85,B,audited,Native curated; mit; dataset-quality skill 97/100 (ready); Low Spanish diacritic rate (0.0% < 1.5%); QC REJECTED (90/1830 sampled).
 es,Spanish,eval,j-shen3/MAVOS-DD,unknown,none,0,119672,0,code,,71,C,baseline,Native metadata; unspecified licence; automated metadata baseline (sample audit pending).
 et,Estonian,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 et,Estonian,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
@@ -359,7 +359,7 @@ ga,Irish,sft,allenai/tulu-3-sft-mixture,odc-by,permissive,939343,33789,288,,ai2,
 ga,Irish,sft,CohereLabs/aya_dataset,apache-2.0,permissive,205568,27678,384,science,,83,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 ga,Irish,sft,allenai/Dolci-Instruct-SFT,odc-by,permissive,2152112,9086,67,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 ga,Irish,preference,openeurollm/prelude-reward-modeling,apache-2.0,permissive,255927,153,0,,openeurollm,82,B,baseline,Native metadata; apache-2.0; linked lab (OpenEuroLLM); automated metadata baseline (sample audit pending).
-ga,Irish,preference,birgermoell/oellm-dpo-metadataset,apache-2.0,permissive,65,70,0,,,80,B,audited,Native curated; apache-2.0; dataset-quality skill 67/100 (needs_cleaning); Low Swedish diacritic rate (0.0% < 2.0%).
+ga,Irish,preference,birgermoell/oellm-dpo-metadataset,apache-2.0,permissive,65,70,0,,,80,B,audited,Native curated; apache-2.0; dataset-quality skill 67/100 (needs_cleaning); Low Swedish diacritic rate (0.0% < 2.0%); QC REJECTED (24/24 sampled).
 ga,Irish,reasoning,danish-foundation-models/multilingual-gsm-symbolic,mit,permissive,186585,3660,4,math,danish-foundation-models,83,B,baseline,Native metadata; mit; linked lab (Danish Foundation Models); automated metadata baseline (sample audit pending).
 ga,Irish,reasoning,Muennighoff/xP3x-sample,apache-2.0,permissive,0,2705,4,,,81,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 ga,Irish,reasoning,AMAImedia/NOESIS-50K-reasoning-router-code-math-psych-opus47-deepseek4-qwen36-gemini31-r1-gpt54,apache-2.0,permissive,50000,302,8,code;math,,82,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
@@ -441,7 +441,7 @@ he,Hebrew,eval,Qwen/BabelArena,apache-2.0,permissive,0,24429,10,,,81,B,baseline,
 hi,Hindi,pretraining,Damaru-ai/damru-knowledge,apache-2.0,permissive,0,63876,5,,,81,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 hi,Hindi,pretraining,cfilt/IITB-IndicMonoDoc,cc-by-4.0,permissive,0,97286,12,,,80,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 hi,Hindi,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
-hi,Hindi,sft,sarvamai/samvaad-hi-v1,apache-2.0,permissive,101476,408,70,,sarvam-ai,87,B,audited,"Native curated; apache-2.0; dataset-quality skill 97/100 (ready); Script mismatch (detected Latin, expected Devanagari)."
+hi,Hindi,sft,sarvamai/samvaad-hi-v1,apache-2.0,permissive,101476,408,70,,sarvam-ai,85,B,audited,"Native curated; apache-2.0; dataset-quality skill 97/100 (ready); Script mismatch (detected Latin, expected Devanagari); QC QUARANTINE (32/101476 sampled)."
 hi,Hindi,sft,ViuAI/viu-mini-raw-pretrain,apache-2.0,permissive,0,21325,0,,,76,C,baseline,Synthetic generation; apache-2.0; automated metadata baseline (sample audit pending).
 hi,Hindi,sft,allenai/tulu-3-sft-mixture,odc-by,permissive,939343,33789,288,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 hi,Hindi,preference,facebook/community-alignment-dataset,cc-by-4.0,permissive,90256,1584,43,code,,81,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
@@ -517,12 +517,12 @@ id,Indonesian,preference,nvidia/HelpSteer3,cc-by-4.0,permissive,132937,12637,120
 id,Indonesian,preference,CohereLabsCommunity/multilingual-reward-bench,odc-by,permissive,66787,1865,37,,,82,B,baseline,Native metadata; odc-by; automated metadata baseline (sample audit pending).
 id,Indonesian,preference,daruokta/t5gemma2-indonesia-chat-formatted,mit,permissive,45655,173,1,,,81,B,baseline,Native metadata; mit; automated metadata baseline (sample audit pending).
 id,Indonesian,reasoning,Azzindani/Legal_Corpus_QA_SynDeepThink,cc-by-4.0,permissive,2921,10945,1,legal,,76,C,baseline,Synthetic generation; cc-by-4.0; automated metadata baseline (sample audit pending).
-id,Indonesian,reasoning,Azzindani/ID_Legal_QA_SynDeepThink,cc-by-4.0,permissive,798,5680,1,legal,,86,B,audited,Synthetic generation; cc-by-4.0; dataset-quality skill 97/100 (ready); Strong Indonesian function-word density (16%).
+id,Indonesian,reasoning,Azzindani/ID_Legal_QA_SynDeepThink,cc-by-4.0,permissive,798,5680,1,legal,,86,B,audited,Synthetic generation; cc-by-4.0; dataset-quality skill 97/100 (ready); Strong Indonesian function-word density (16%); QC QUARANTINE (21/798 sampled).
 id,Indonesian,reasoning,cambridgeltl/xcopa,cc-by-4.0,permissive,12600,7027,22,,,81,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 id,Indonesian,speech,LEMAS-Project/LEMAS-Dataset-train,cc-by-4.0,permissive,125062262,42241,91,code,,82,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 id,Indonesian,speech,google/fleurs,cc-by-4.0,permissive,768120,236334,543,,,72,C,baseline,Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending).
-id,Indonesian,speech,X-lord/Dataset-Text-To-Speech-Indonesia,mit,permissive,4531,233,18,,,93,A,audited,Native human-written; mit; dataset-quality skill 87/100 (ready).
-id,Indonesian,eval,indonlp/indonlu,mit,permissive,59828,1896,45,,,93,A,rubric,Native human-written; mit; expert rubric verified.
+id,Indonesian,speech,X-lord/Dataset-Text-To-Speech-Indonesia,mit,permissive,4531,233,18,,,93,A,audited,Native human-written; mit; dataset-quality skill 87/100 (ready); QC QUARANTINE (90/4531 sampled).
+id,Indonesian,eval,indonlp/indonlu,mit,permissive,59828,1896,45,,,94,A,rubric,Native Human; mit; expert rubric verified (audit page documents checklist).
 id,Indonesian,eval,miracl/miracl-corpus,apache-2.0,permissive,0,66222,58,,,82,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 id,Indonesian,eval,vankey/RealText-V2,cc-by-nc-4.0,noncommercial,27478,44471,8,,,73,C,baseline,Native metadata; cc-by-nc-4.0; automated metadata baseline (sample audit pending).
 ig,Igbo,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
@@ -563,13 +563,13 @@ is,Icelandic,eval,mteb/amazon_massive_intent,apache-2.0,permissive,0,15733,29,sc
 is,Icelandic,eval,lab260/LRLspoof,mit,permissive,0,15922,8,science,,82,B,baseline,Native metadata; mit; automated metadata baseline (sample audit pending).
 it,Italian,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 it,Italian,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
-it,Italian,pretraining,voilaj/swiss-caselaw,cc0-1.0,permissive,1036380,34572,15,legal,,98,A,audited,Native human-written; cc0-1.0; dataset-quality skill 100/100 (ready); Intact German diacritics (1.6%).
+it,Italian,pretraining,voilaj/swiss-caselaw,cc0-1.0,permissive,1036380,34572,15,legal,,97,A,audited,Native human-written; cc0-1.0; dataset-quality skill 100/100 (ready); Intact German diacritics (1.6%); QC QUARANTINE (28/1030217 sampled).
 it,Italian,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
 it,Italian,sft,allenai/tulu-3-sft-mixture,odc-by,permissive,939343,33789,288,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 it,Italian,sft,CohereLabs/aya_dataset,apache-2.0,permissive,205568,27678,384,science,,83,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 it,Italian,preference,nvidia/HelpSteer3,cc-by-4.0,permissive,132937,12637,120,,nvidia,82,B,baseline,Native metadata; cc-by-4.0; linked lab (NVIDIA); automated metadata baseline (sample audit pending).
 it,Italian,preference,facebook/community-alignment-dataset,cc-by-4.0,permissive,90256,1584,43,code,,81,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
-it,Italian,preference,anakin87/evol-dpo-ita-reranked,apache-2.0,permissive,19769,96,5,,,85,B,audited,Synthetic generation; apache-2.0; dataset-quality skill 97/100 (ready); Below-typical Italian diacritic rate (0.6%).
+it,Italian,preference,anakin87/evol-dpo-ita-reranked,apache-2.0,permissive,19769,96,5,,,85,B,audited,Synthetic generation; apache-2.0; dataset-quality skill 96/100 (ready); Below-typical Italian diacritic rate (0.6%); QC QUARANTINE (23/19769 sampled).
 it,Italian,reasoning,PleIAs/SYNTH,cc-by-4.0,permissive,68028365,39040,313,,pleias,77,C,baseline,Synthetic generation; cc-by-4.0; linked lab (Pleias); automated metadata baseline (sample audit pending).
 it,Italian,reasoning,cambridgeltl/xcopa,cc-by-4.0,permissive,12600,7027,22,,,81,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 it,Italian,reasoning,HuggingFaceH4/Multilingual-Thinking,apache-2.0,permissive,1000,7299,121,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
@@ -579,7 +579,7 @@ it,Italian,speech,LEMAS-Project/LEMAS-Dataset-train,cc-by-4.0,permissive,1250622
 it,Italian,eval,EleutherAI/lambada_openai,mit,permissive,30918,122603,56,,eleutherai,73,C,baseline,Translated (−native provenance); mit; linked lab (EleutherAI); automated metadata baseline (sample audit pending).
 it,Italian,eval,facebook/belebele,cc-by-sa-4.0,sharealike,109800,55000,146,,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 it,Italian,eval,racineai/VDR_MEGA_MultiDomain_DocRetrieval,apache-2.0,permissive,1091755,7678,24,,,82,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
-ja,Japanese,pretraining,tasksource/esci,apache-2.0,permissive,2680364,110232,10,code;science;news,,84,B,audited,Native human-written; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Spanish diacritic rate (0.0% < 1.5%).
+ja,Japanese,pretraining,tasksource/esci,apache-2.0,permissive,2680364,110232,10,code;science;news,,81,B,audited,Native human-written; apache-2.0; dataset-quality skill 65/100 (needs_cleaning); Low Spanish diacritic rate (0.0% < 1.5%); QC REJECTED (86/2027874 sampled).
 ja,Japanese,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 ja,Japanese,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 ja,Japanese,sft,elyza/ELYZA-tasks-100,cc-by-sa-4.0,sharealike,100,2210,103,,,77,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
@@ -660,14 +660,14 @@ ko,Korean,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C
 ko,Korean,preference,nvidia/HelpSteer3,cc-by-4.0,permissive,132937,12637,120,,nvidia,82,B,baseline,Native metadata; cc-by-4.0; linked lab (NVIDIA); automated metadata baseline (sample audit pending).
 ko,Korean,preference,jojo0217/korean_rlhf_dataset,apache-2.0,permissive,107172,117,47,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
 ko,Korean,preference,Jackrong/Claude-opus-4.7-TraceInversion-5000x,apache-2.0,permissive,4761,689,100,,,76,C,baseline,Synthetic generation; apache-2.0; automated metadata baseline (sample audit pending).
-ko,Korean,reasoning,KRX-Data/Won-Instruct,mit,permissive,86007,212,29,,,93,A,audited,Native curated; mit; Strong Korean function-word density (43%).
+ko,Korean,reasoning,KRX-Data/Won-Instruct,mit,permissive,86007,212,29,,,92,A,audited,Native curated; mit; Strong Korean function-word density (43%); QC QUARANTINE (15/86007 sampled).
 ko,Korean,reasoning,sean0042/KorMedMCQA,cc-by-nc-2.0,noncommercial,7489,2236,44,,,73,C,baseline,Native metadata; cc-by-nc-2.0; automated metadata baseline (sample audit pending).
-ko,Korean,reasoning,huggingface-KREW/Ko-AgentBench,apache-2.0,permissive,106,244,19,code,,92,A,audited,Native curated; apache-2.0; Strong Korean function-word density (25%).
+ko,Korean,reasoning,huggingface-KREW/Ko-AgentBench,apache-2.0,permissive,106,244,19,code,,93,A,audited,Native curated; apache-2.0; Strong Korean function-word density (25%); QC REJECTED (11/11 sampled).
 ko,Korean,speech,mippia/HAIM,cc-by-nc-4.0,noncommercial,1900,76969,0,,,73,C,baseline,Native metadata; cc-by-nc-4.0; automated metadata baseline (sample audit pending).
-ko,Korean,speech,Bingsu/zeroth-korean,cc-by-4.0,permissive,22720,1399,46,,,90,A,rubric,Native human-written; cc-by-4.0; expert rubric verified.
+ko,Korean,speech,Bingsu/zeroth-korean,cc-by-4.0,permissive,22720,1399,46,,,91,A,rubric,Native Human; cc-by-4.0; expert rubric verified (audit page documents checklist).
 ko,Korean,speech,simon3000/genshin-voice,unknown,none,654252,17523,307,,,72,C,baseline,Native metadata; unspecified licence; automated metadata baseline (sample audit pending).
-ko,Korean,eval,allganize/RAG-Evaluation-Dataset-KO,mit,permissive,300,581,135,,,94,A,audited,Native human-written; mit; dataset-quality skill 89/100 (ready); Strong Korean function-word density (47%).
-ko,Korean,eval,klue/klue,cc-by-sa-4.0,sharealike,205608,6216,99,,,84,B,audited,"Native human-written; cc-by-sa-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Latin, expected CJK)."
+ko,Korean,eval,allganize/RAG-Evaluation-Dataset-KO,mit,permissive,300,581,135,,,94,A,audited,Native human-written; mit; dataset-quality skill 89/100 (ready); Strong Korean function-word density (47%); QC QUARANTINE (10/300 sampled).
+ko,Korean,eval,klue/klue,cc-by-sa-4.0,sharealike,205608,6216,99,,,82,B,audited,"Native human-written; cc-by-sa-4.0; dataset-quality skill 65/100 (needs_cleaning); Script mismatch (detected Latin, expected CJK); QC REJECTED (90/10000 sampled)."
 ko,Korean,eval,KORMo-VL/Ko-Online-Mind2Web,cc-by-4.0,permissive,10,222,99,,,80,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 lg,Luganda,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 lg,Luganda,pretraining,HuggingFaceFW/fineweb-2,odc-by,permissive,0,227900,1019,,,82,B,baseline,Native metadata; odc-by; automated metadata baseline (sample audit pending).
@@ -854,7 +854,7 @@ nl,Dutch,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C,
 nl,Dutch,sft,allenai/tulu-3-sft-mixture,odc-by,permissive,939343,33789,288,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 nl,Dutch,sft,CohereLabs/aya_dataset,apache-2.0,permissive,205568,27678,384,science,,83,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 nl,Dutch,preference,nvidia/HelpSteer3,cc-by-4.0,permissive,132937,12637,120,,nvidia,82,B,baseline,Native metadata; cc-by-4.0; linked lab (NVIDIA); automated metadata baseline (sample audit pending).
-nl,Dutch,preference,BramVanroy/ultra_feedback_dutch_cleaned,apache-2.0,permissive,182895,1600,6,,,86,B,audited,Synthetic generation; apache-2.0; dataset-quality skill 84/100 (ready); Intact Dutch diacritics (0.1%).
+nl,Dutch,preference,BramVanroy/ultra_feedback_dutch_cleaned,apache-2.0,permissive,182895,1600,6,,,86,B,audited,Synthetic generation; apache-2.0; dataset-quality skill 84/100 (ready); Intact Dutch diacritics (0.1%); QC QUARANTINE (33/50820 sampled).
 nl,Dutch,preference,BramVanroy/ultra_feedback_dutch,apache-2.0,permissive,53587,164,3,,,81,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 nl,Dutch,reasoning,PleIAs/SYNTH,cc-by-4.0,permissive,68028365,39040,313,,pleias,77,C,baseline,Synthetic generation; cc-by-4.0; linked lab (Pleias); automated metadata baseline (sample audit pending).
 nl,Dutch,reasoning,deem-data/ArtiFact,cc-by-2.0,permissive,0,2463,8,culture,,80,B,baseline,Native metadata; cc-by-2.0; automated metadata baseline (sample audit pending).
@@ -878,7 +878,7 @@ no,Norwegian,reasoning,mrlbenchmarks/global-piqa-nonparallel,cc-by-sa-4.0,sharea
 no,Norwegian,reasoning,ltg/norcommonsenseqa,mit,permissive,1093,471,1,,language-technology-group-university-of-oslo,81,B,baseline,"Native metadata; mit; linked lab (Language Technology Group, University of Oslo); automated metadata baseline (sample audit pending)."
 no,Norwegian,reasoning,mrlbenchmarks/global-piqa-parallel,cc-by-sa-4.0,sharealike,13491,8319,12,,,77,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 no,Norwegian,speech,google/fleurs,cc-by-4.0,permissive,768120,236334,543,,,72,C,baseline,Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending).
-no,Norwegian,speech,NbAiLab/NPSC,cc0-1.0,permissive,0,1634,10,legal;public-sector,nb-ai-lab,92,A,rubric,Native human-written; cc0-1.0; expert rubric verified.
+no,Norwegian,speech,NbAiLab/NPSC,cc0-1.0,permissive,0,1634,10,legal;public-sector,nb-ai-lab,93,A,rubric,Native Human; cc0-1.0; expert rubric verified (audit page documents checklist).
 no,Norwegian,speech,disco-eth/EuroSpeech,other,other,12260891,75281,107,,,72,C,baseline,Native metadata; other; automated metadata baseline (sample audit pending).
 no,Norwegian,eval,ltg/nrk_quiz_qa,mit,permissive,4790,9293,3,,language-technology-group-university-of-oslo,82,B,baseline,"Native metadata; mit; linked lab (Language Technology Group, University of Oslo); automated metadata baseline (sample audit pending)."
 no,Norwegian,eval,facebook/belebele,cc-by-sa-4.0,sharealike,109800,55000,146,,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
@@ -968,7 +968,7 @@ ro,Romanian,eval,j-shen3/MAVOS-DD,unknown,none,0,119672,0,code,,71,C,baseline,Na
 ro,Romanian,eval,Wan-fen52/MAVOS-DD,unknown,none,0,43043,0,code,,71,C,baseline,Native metadata; unspecified licence; automated metadata baseline (sample audit pending).
 ro,Romanian,eval,facebook/belebele,cc-by-sa-4.0,sharealike,109800,55000,146,,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 ru,Russian,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
-ru,Russian,pretraining,aisbergpublicorganization/telegram-news-ua-dataset,cc-by-4.0,permissive,593515,38592,4,news,,95,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 87/100 (ready); Intact Ukrainian diacritics (4.0%).
+ru,Russian,pretraining,aisbergpublicorganization/telegram-news-ua-dataset,cc-by-4.0,permissive,593515,38592,4,news,,93,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 87/100 (ready); Intact Ukrainian diacritics (3.9%); QC QUARANTINE (76/5872 sampled).
 ru,Russian,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 ru,Russian,sft,Den4ikAI/russian_dialogues,mit,permissive,2477321,1435,55,,,82,B,baseline,Native metadata; mit; automated metadata baseline (sample audit pending).
 ru,Russian,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
@@ -1228,20 +1228,20 @@ tl,Tagalog / Filipino,eval,CohereLabs/Global-MMLU,apache-2.0,permissive,601734,6
 tr,Turkish,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
 tr,Turkish,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 tr,Turkish,pretraining,HuggingFaceFW/fineweb-2,odc-by,permissive,0,227900,1019,,,82,B,baseline,Native metadata; odc-by; automated metadata baseline (sample audit pending).
-tr,Turkish,sft,AlicanKiraz0/Turkish-Finance-SFT-Dataset,mit,permissive,2397,413,66,,,90,A,audited,Native curated; mit; dataset-quality skill 68/100 (needs_cleaning); Intact Turkish diacritics (8.1%).
+tr,Turkish,sft,AlicanKiraz0/Turkish-Finance-SFT-Dataset,mit,permissive,2397,413,66,,,90,A,audited,Native curated; mit; dataset-quality skill 68/100 (needs_cleaning); Intact Turkish diacritics (8.1%); QC QUARANTINE (13/2397 sampled).
 tr,Turkish,sft,AlicanKiraz0/Turkce-Atlas-Instruct,mit,permissive,336146,372,58,,,82,B,baseline,Native metadata; mit; automated metadata baseline (sample audit pending).
 tr,Turkish,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
 tr,Turkish,preference,KeremTT/OPUS-5.5-DATABASE,apache-2.0,permissive,2841612,1914,4,code,,83,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 tr,Turkish,preference,risaleinur/risale-nur-grounded-multipool,other,other,527196,1100,5,,,71,C,baseline,Native metadata; other; automated metadata baseline (sample audit pending).
 tr,Turkish,preference,CohereLabsCommunity/multilingual-reward-bench,odc-by,permissive,66787,1865,37,,,82,B,baseline,Native metadata; odc-by; automated metadata baseline (sample audit pending).
-tr,Turkish,reasoning,AlicanKiraz0/Turkish-CoT-Instruct-Dataset,apache-2.0,permissive,4868,277,24,,,93,A,audited,Native curated; apache-2.0; Intact Turkish diacritics (6.2%).
+tr,Turkish,reasoning,AlicanKiraz0/Turkish-CoT-Instruct-Dataset,apache-2.0,permissive,4868,277,24,,,93,A,audited,Native curated; apache-2.0; Intact Turkish diacritics (6.2%); QC QUARANTINE (37/4868 sampled).
 tr,Turkish,reasoning,barandinho/turkish-reasoning-distilled-sft,apache-2.0,permissive,1364797,5500,0,,,77,C,baseline,Synthetic generation; apache-2.0; automated metadata baseline (sample audit pending).
 tr,Turkish,reasoning,atasoglu/turkish-function-calling-20k,mit,permissive,21996,685,16,code,,82,B,baseline,Native metadata; mit; automated metadata baseline (sample audit pending).
 tr,Turkish,speech,google/fleurs,cc-by-4.0,permissive,768120,236334,543,,,72,C,baseline,Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending).
-tr,Turkish,speech,issai/Turkish_Speech_Corpus,mit,permissive,0,1110,16,,issai,91,A,rubric,Native human-written; mit; expert rubric verified.
+tr,Turkish,speech,issai/Turkish_Speech_Corpus,mit,permissive,0,1110,16,,issai,92,A,rubric,Native Human; mit; expert rubric verified (audit page documents checklist).
 tr,Turkish,speech,ysdede/khanacademy-turkish,cc-by-sa-3.0,sharealike,27096,273,39,,,77,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 tr,Turkish,eval,ZefanCai/Open-Jev,cc0-1.0,permissive,520199,3050,116,,,82,B,baseline,Native metadata; cc0-1.0; automated metadata baseline (sample audit pending).
-tr,Turkish,eval,ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0,cc-by-4.0,permissive,9075453,1640,28,,ytu-cosmos-ai-research-group,95,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 94/100 (ready); Intact Turkish diacritics (10.3%).
+tr,Turkish,eval,ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0,cc-by-4.0,permissive,9075453,1640,28,,ytu-cosmos-ai-research-group,94,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 94/100 (ready); Intact Turkish diacritics (10.3%); QC QUARANTINE (38/9075453 sampled).
 tr,Turkish,eval,facebook/belebele,cc-by-sa-4.0,sharealike,109800,55000,146,,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 tw,Twi / Akan,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 tw,Twi / Akan,pretraining,HuggingFaceFW/fineweb-2,odc-by,permissive,0,227900,1019,,,82,B,baseline,Native metadata; odc-by; automated metadata baseline (sample audit pending).
@@ -1261,7 +1261,7 @@ tw,Twi / Akan,eval,Davlan/sib200,cc-by-sa-4.0,sharealike,0,16208,25,,,77,C,basel
 tw,Twi / Akan,eval,mteb/sib200,cc-by-sa-4.0,sharealike,173331,12632,4,science,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 tw,Twi / Akan,eval,masakhane/afriqa,cc-by-sa-4.0,sharealike,0,634,11,,masakhane,77,C,baseline,Native metadata; cc-by-sa-4.0; linked lab (Masakhane); automated metadata baseline (sample audit pending).
 uk,Ukrainian,pretraining,allenai/c4,odc-by,permissive,1837702356,774134,705,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
-uk,Ukrainian,pretraining,aisbergpublicorganization/telegram-news-ua-dataset,cc-by-4.0,permissive,593515,38592,4,news,,95,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 87/100 (ready); Intact Ukrainian diacritics (4.0%).
+uk,Ukrainian,pretraining,aisbergpublicorganization/telegram-news-ua-dataset,cc-by-4.0,permissive,593515,38592,4,news,,93,A,audited,Native human-written; cc-by-4.0; dataset-quality skill 87/100 (ready); Intact Ukrainian diacritics (3.9%); QC QUARANTINE (76/5872 sampled).
 uk,Ukrainian,pretraining,wikimedia/wikipedia,cc-by-sa-3.0,sharealike,61614907,343813,1826,,,78,C,baseline,Native metadata; cc-by-sa-3.0; automated metadata baseline (sample audit pending).
 uk,Ukrainian,sft,OpenAssistant/oasst1,apache-2.0,permissive,88838,54271,1634,,,72,C,baseline,Translated (−native provenance); apache-2.0; automated metadata baseline (sample audit pending).
 uk,Ukrainian,sft,allenai/tulu-3-sft-mixture,odc-by,permissive,939343,33789,288,,ai2,83,B,baseline,Native metadata; odc-by; linked lab (Allen Institute for AI); automated metadata baseline (sample audit pending).
@@ -1344,7 +1344,7 @@ wo,Wolof,reasoning,Muennighoff/xP3x-sample,apache-2.0,permissive,0,2705,4,,,81,B
 wo,Wolof,reasoning,AMAImedia/NOESIS-50K-reasoning-router-code-math-psych-opus47-deepseek4-qwen36-gemini31-r1-gpt54,apache-2.0,permissive,50000,302,8,code;math,,82,B,baseline,Native metadata; apache-2.0; automated metadata baseline (sample audit pending).
 wo,Wolof,speech,mansourr/wolof-asr-commonvoice,cc-by-4.0,permissive,44018,9857,0,,,80,B,baseline,Native metadata; cc-by-4.0; automated metadata baseline (sample audit pending).
 wo,Wolof,speech,google/fleurs,cc-by-4.0,permissive,768120,236334,543,,,72,C,baseline,Translated (−native provenance); cc-by-4.0; automated metadata baseline (sample audit pending).
-wo,Wolof,speech,galsenai/wolof_tts,cc-by-4.0,permissive,40010,382,12,,galsenai-lab,95,A,audited,Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); Intact Wolof diacritics (3.6%).
+wo,Wolof,speech,galsenai/wolof_tts,cc-by-4.0,permissive,40010,382,12,,galsenai-lab,95,A,audited,Native human-written; apache-2.0; dataset-quality skill 93/100 (ready); Intact Wolof diacritics (3.8%); QC QUARANTINE (90/36009 sampled).
 wo,Wolof,eval,facebook/belebele,cc-by-sa-4.0,sharealike,109800,55000,146,,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 wo,Wolof,eval,Davlan/sib200,cc-by-sa-4.0,sharealike,0,16208,25,,,77,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).
 wo,Wolof,eval,mteb/sib200,cc-by-sa-4.0,sharealike,173331,12632,4,science,,78,C,baseline,Native metadata; cc-by-sa-4.0; automated metadata baseline (sample audit pending).

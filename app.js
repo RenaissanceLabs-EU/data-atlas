@@ -26,6 +26,7 @@
   let activeStage = "all";
   let activeLang = "sv";
   let activeDomain = "all";
+  let activeQuality = "all";
   let activeRegion = "world";
   let nativeOnly = false;
   let selectedCid = null;
@@ -44,6 +45,7 @@
     }
     if (activeStage && activeStage !== "all") params.set("stage", activeStage);
     if (activeDomain && activeDomain !== "all") params.set("tag", activeDomain);
+    if (activeQuality && activeQuality !== "all") params.set("quality", activeQuality);
     if (nativeOnly) params.set("native", "1");
     const qs = params.toString();
     const next = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
@@ -58,6 +60,7 @@
   const langLink = document.getElementById("lang-page-link");
   const stageButtons = document.querySelectorAll("[data-stage]");
   const domainButtons = document.querySelectorAll("[data-domain]");
+  const qualityButtons = document.querySelectorAll("[data-quality]");
   const regionButtons = document.querySelectorAll("[data-region]");
   const searchInput = document.getElementById("dir-search");
   const dirGrid = document.getElementById("dir-grid");
@@ -234,7 +237,15 @@
         (l.flagship || []).forEach((f) => {
           if (f.stage === s.id && !seen.has(f.id)) {
             seen.add(f.id);
-            items.push({ id: f.id, url: f.url || `https://huggingface.co/datasets/${f.id}`, note: f.note || f.provenance || "Curated flagship", flagship: true });
+            items.push({
+              id: f.id,
+              url: f.url || `https://huggingface.co/datasets/${f.id}`,
+              note: f.note || f.provenance || "Curated flagship",
+              flagship: true,
+              qscore: f.quality_score,
+              qgrade: f.quality_grade,
+              auditSlug: f.audit_slug,
+            });
           }
         });
       });
@@ -254,11 +265,16 @@
       });
 
       const dsHtml = items.length
-        ? items.map((d) => `<div class="insp-ds">
-            <a href="${d.url}" target="_blank" rel="noopener">${d.id}</a>
-            ${d.flagship ? '<span class="tag t-flag" style="margin-left:6px">Flagship</span>' : ""}
-            <small>${d.note}</small>
-          </div>`).join("")
+        ? items.map((d) => {
+            const qBadge = d.qscore != null
+              ? `<a class="q-badge ${d.qscore >= 90 ? "q-a" : d.qscore >= 80 ? "q-b" : d.qscore >= 70 ? "q-c" : "q-d"}" href="/audits/${d.auditSlug}/" style="margin-left:6px;text-decoration:none;font-size:10.5px">${d.qscore}/100 · ${d.qgrade} →</a>`
+              : "";
+            return `<div class="insp-ds">
+              <a href="${d.url}" target="_blank" rel="noopener">${d.id}</a>
+              ${d.flagship ? '<span class="tag t-flag" style="margin-left:6px">Flagship</span>' : ""}${qBadge}
+              <small>${d.note}</small>
+            </div>`;
+          }).join("")
         : `<p class="card-meta" style="font-size:12.5px">No focused open datasets indexed yet.</p>`;
 
       return `<div class="insp-stage">
@@ -390,6 +406,26 @@
       syncUrl();
     });
 
+  function countryQualityStats(c) {
+    let count = 0, sum = 0;
+    (c.primary_languages || []).forEach((lc) => {
+      const l = atlas.languages[lc];
+      if (l && l.audited_count && l.avg_quality != null) {
+        count += l.audited_count;
+        sum += l.avg_quality * l.audited_count;
+      }
+    });
+    return { count, avg: count ? Math.round(sum / count) : null };
+  }
+
+  function passesQualityFilter(count, avg) {
+    if (activeQuality === "all") return true;
+    if (activeQuality === "reviewed") return count > 0;
+    if (activeQuality === "q85") return count > 0 && avg != null && avg >= 85;
+    if (activeQuality === "q75") return count > 0 && avg != null && avg >= 75;
+    return true;
+  }
+
   function renderDirectory() {
     const q = searchTerm.trim().toLowerCase();
     if (mode === "language") {
@@ -397,20 +433,27 @@
       let items = sortedLangs.filter((l) => {
         if (q && !`${l.name} ${l.native_name} ${l.code}`.toLowerCase().includes(q)) return false;
         if (activeDomain !== "all" && !(l.top_domains && l.top_domains[activeDomain])) return false;
+        if (!passesQualityFilter(l.audited_count || 0, l.avg_quality)) return false;
         return true;
       });
-      if (activeStage !== "all") {
+      if (activeQuality !== "all") {
+        items.sort((a, b) => (b.avg_quality || 0) - (a.avg_quality || 0) || (b.audited_count || 0) - (a.audited_count || 0));
+      } else if (activeStage !== "all") {
         const order = { strong: 0, partial: 1, missing: 2 };
         items.sort((a, b) => order[a.stages[activeStage].status] - order[b.stages[activeStage].status] || b.speakers_m - a.speakers_m);
       }
       dirGrid.innerHTML = items.map((l) => {
         const dots = STAGES.map((s) => `<span class="sdot s-${l.stages[s.id].status}">${s.short}</span>`).join("");
+        const qPill = l.audited_count
+          ? `<span class="q-badge ${l.avg_quality >= 90 ? "q-a" : l.avg_quality >= 80 ? "q-b" : "q-c"}" style="margin-top:8px">★ ${l.audited_count} reviewed · avg ${l.avg_quality}/100</span>`
+          : "";
         return `<a class="card" href="/languages/${l.code}/">
           <div class="card-top">
             <h3>${l.name}</h3>
             <span class="score-badge ${badgeClass(l.readiness)}">${l.readiness} / 6</span>
           </div>
           <div class="card-meta">${l.native_name} · ~${l.speakers_m}M speakers · ${l.total_datasets.toLocaleString()} HF datasets</div>
+          ${qPill}
           <div class="stage-dots">${dots}</div>
         </a>`;
       }).join("");
@@ -424,19 +467,30 @@
           const hasDom = c.primary_languages.some((lc) => atlas.languages[lc]?.top_domains?.[activeDomain]);
           if (!hasDom) return false;
         }
+        const qs = countryQualityStats(c);
+        if (!passesQualityFilter(qs.count, qs.avg)) return false;
         return true;
       });
-      items.sort((a, b) => b.readiness - a.readiness || b.labs.length - a.labs.length || a.name.localeCompare(b.name));
+      if (activeQuality !== "all") {
+        items.sort((a, b) => (countryQualityStats(b).avg || 0) - (countryQualityStats(a).avg || 0) || b.readiness - a.readiness);
+      } else {
+        items.sort((a, b) => b.readiness - a.readiness || b.labs.length - a.labs.length || a.name.localeCompare(b.name));
+      }
       dirGrid.innerHTML = items.slice(0, 60).map((c) => {
         const lnames = c.primary_languages.map((lc) => atlas.languages[lc]?.name || lc).slice(0, 3).join(", ");
         const dots = STAGES.map((s) => `<span class="sdot s-${c.stages[s.id]}">${s.short}</span>`).join("");
         const labNote = c.labs.length ? ` · ${c.labs.length} Atlas lab${c.labs.length > 1 ? "s" : ""}` : "";
+        const qs = countryQualityStats(c);
+        const qPill = qs.count
+          ? `<span class="q-badge ${qs.avg >= 90 ? "q-a" : qs.avg >= 80 ? "q-b" : "q-c"}" style="margin-top:8px">★ ${qs.count} reviewed · avg ${qs.avg}/100</span>`
+          : "";
         return `<a class="card" href="/countries/${c.slug}/">
           <div class="card-top">
             <h3>${c.name}</h3>
             <span class="score-badge ${badgeClass(c.readiness)}">${c.readiness} / 6</span>
           </div>
           <div class="card-meta">${lnames}${labNote}</div>
+          ${qPill}
           <div class="stage-dots">${dots}</div>
         </a>`;
       }).join("");
@@ -499,6 +553,15 @@
     });
   });
 
+  qualityButtons.forEach((b) => {
+    b.addEventListener("click", () => {
+      activeQuality = b.dataset.quality;
+      qualityButtons.forEach((x) => x.classList.toggle("active", x === b));
+      renderDirectory();
+      syncUrl();
+    });
+  });
+
   searchInput.addEventListener("input", () => {
     searchTerm = searchInput.value;
     renderDirectory();
@@ -516,6 +579,11 @@
     if (pTag) {
       activeDomain = pTag;
       domainButtons.forEach((x) => x.classList.toggle("active", x.dataset.domain === activeDomain));
+    }
+    const pQual = params.get("quality");
+    if (pQual) {
+      activeQuality = pQual;
+      qualityButtons.forEach((x) => x.classList.toggle("active", x.dataset.quality === activeQuality));
     }
     if (params.get("native") === "1") {
       nativeOnly = true;
