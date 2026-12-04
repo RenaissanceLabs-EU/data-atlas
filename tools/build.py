@@ -4,8 +4,43 @@ import csv
 import html
 import json
 import os
+import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_URL = "https://github.com/RenaissanceLabs-EU/data-atlas"
+STAGE_FORM_LABELS = {
+    "pretraining": "Pretraining",
+    "sft": "SFT / Instruction",
+    "preference": "Preference / DPO",
+    "reasoning": "Reasoning / RL",
+    "eval": "Evaluation",
+    "speech": "Speech / Audio",
+}
+
+
+def issue_add_url(language="", stage_id="", title_hint=""):
+    params = {"template": "add-dataset.yml"}
+    if title_hint:
+        params["title"] = f"[Dataset] {title_hint}"
+    if language:
+        params["language"] = language
+    if stage_id and stage_id in STAGE_FORM_LABELS:
+        params["stage"] = STAGE_FORM_LABELS[stage_id]
+    return f"{REPO_URL}/issues/new?{urllib.parse.urlencode(params)}"
+
+
+def issue_fix_url(page_url="/", title_hint=""):
+    params = {
+        "template": "update-or-fix.yml",
+        "page-url": f"https://data.renaissancelabs.eu{page_url}",
+    }
+    if title_hint:
+        params["title"] = f"[Update] {title_hint}"
+    return f"{REPO_URL}/issues/new?{urllib.parse.urlencode(params)}"
+
+
+PR_EDIT_URL = f"{REPO_URL}/edit/main/data/curated/flagship.json"
+CONTRIBUTING_URL = f"{REPO_URL}/blob/main/CONTRIBUTING.md"
 TAXONOMY = json.load(open(os.path.join(ROOT, "data", "taxonomy.json"), encoding="utf-8"))
 MINED = json.load(open(os.path.join(ROOT, "data", "mined.json"), encoding="utf-8"))
 CURATED_PATH = os.path.join(ROOT, "data", "curated", "flagship.json")
@@ -33,6 +68,7 @@ def page_shell(title, desc, body, active="map", extra_scripts="", page_url="/", 
     nav_items = [
         ("/", "Atlas", "map"),
         ("/gaps/", "Data Gaps", "gaps"),
+        (issue_add_url(), "Suggest Dataset ↗", "contribute"),
         ("https://labs.renaissancelabs.eu/", "Labs Atlas ↗", "labs"),
         ("https://renaissancelabs.eu/", "Renaissance Labs ↗", "main"),
     ]
@@ -78,7 +114,7 @@ def page_shell(title, desc, body, active="map", extra_scripts="", page_url="/", 
 <footer class="foot">
   <div class="wrap">
     <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot {esc(MINED["crawl_date"])}) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
-    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="{esc(issue_add_url())}" target="_blank" rel="noopener">Suggest a dataset ↗</a> · <a href="{esc(CONTRIBUTING_URL)}" target="_blank" rel="noopener">Contribute via PR ↗</a> · <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a></p>
   </div>
 </footer>
 {extra_scripts}
@@ -223,16 +259,29 @@ def build_language_page(lang, curated):
         line = f"Missing dedicated open {lbl} datasets (0 permissive focused datasets indexed on Hugging Face)."
         if not any(lbl.lower() in g.lower() or ms in g.lower() for g in gaps):
             gaps.append(line)
+    lang_label = f"{lang['name']} ({code})"
+    add_lang_url = issue_add_url(language=lang_label, title_hint=f"{lang['name']}: ")
+    fix_lang_url = issue_fix_url(page_url=f"/languages/{code}/", title_hint=f"{lang['name']}: ")
+
     gap_html = ""
     if gaps:
         li = "".join(f"<li>{esc(g)}</li>" for g in gaps)
         gap_html = f"""<section class="gap-box">
   <h2>What’s missing for {esc(lang["name"])}</h2>
   <ul>{li}</ul>
-  <a class="btn" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new" target="_blank" rel="noopener">Suggest a dataset or report a gap ↗</a>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <a class="btn" style="margin-top:0" href="{esc(add_lang_url)}" target="_blank" rel="noopener">+ Suggest a {esc(lang["name"])} dataset ↗</a>
+    <a class="btn-ghost" href="{esc(PR_EDIT_URL)}" target="_blank" rel="noopener">Edit via PR ↗</a>
+    <a class="btn-ghost" href="{esc(fix_lang_url)}" target="_blank" rel="noopener">Report a correction ↗</a>
+  </div>
 </section>"""
 
-    # Flagship lookup by stage
+    else:
+        gap_html = f"""<div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0">
+  <a class="btn-ghost" href="{esc(add_lang_url)}" target="_blank" rel="noopener">+ Suggest a {esc(lang["name"])} dataset ↗</a>
+  <a class="btn-ghost" href="{esc(PR_EDIT_URL)}" target="_blank" rel="noopener">Edit via PR ↗</a>
+  <a class="btn-ghost" href="{esc(fix_lang_url)}" target="_blank" rel="noopener">Report a correction ↗</a>
+</div>"""
     cur_by_stage = {s["id"]: [] for s in STAGES}
     for fds in cur.get("flagship", []):
         if fds["stage"] in cur_by_stage:
@@ -255,12 +304,16 @@ def build_language_page(lang, curated):
                 continue
             present_domains.update(mds.get("domains") or [])
             rows.append(render_dataset_row(mds, is_flagship=False))
+        add_stage_url = issue_add_url(language=lang_label, stage_id=sid, title_hint=f"{lang['name']} {s['short']}: ")
         if not rows:
-            rows.append(f'<p class="card-meta">No focused open datasets indexed for {esc(s["label"])} yet.</p>')
+            rows.append(f'<p class="card-meta">No focused open datasets indexed for {esc(s["label"])} yet. <a href="{esc(add_stage_url)}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:500">Suggest one on GitHub ↗</a></p>')
         stage_secs.append(f"""<section class="stage-sec" id="stage-{sid}">
   <div class="stage-sec-head">
     <h2>{esc(s["label"])}</h2>
-    <span class="sdot s-{st["status"]}">{st["status"].title()} · {st["native_permissive"]} native permissive</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-{st["status"]}">{st["status"].title()} · {st["native_permissive"]} native permissive</span>
+      <a href="{esc(add_stage_url)}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">{esc(s["description"])}</p>
   <div class="ds-list">{"".join(rows)}</div>
@@ -305,14 +358,30 @@ def build_country_page(country, curated):
     for ms in country["missing_stages"]:
         lbl = STAGE_MAP[ms]["label"]
         gaps.append(f"No strong or partial dedicated {lbl} open data across primary local languages.")
+    country_lang_hint = ", ".join(f"{l['name']} ({l['code']})" for l in plangs[:3])
+    country_hint = f"{country_lang_hint} · {country['name']}" if country_lang_hint else country["name"]
+    add_country_url = issue_add_url(language=country_hint, title_hint=f"{country['name']}: ")
+    fix_country_url = issue_fix_url(page_url=f"/countries/{country['slug']}/", title_hint=f"{country['name']}: ")
+
     gap_html = ""
     if gaps:
         li = "".join(f"<li>{esc(g)}</li>" for g in gaps[:8])
         gap_html = f"""<section class="gap-box">
   <h2>What’s missing in {esc(country["name"])}</h2>
   <ul>{li}</ul>
-  <a class="btn" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new" target="_blank" rel="noopener">Submit a dataset for {esc(country["name"])} ↗</a>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <a class="btn" style="margin-top:0" href="{esc(add_country_url)}" target="_blank" rel="noopener">+ Submit a dataset for {esc(country["name"])} ↗</a>
+    <a class="btn-ghost" href="{esc(PR_EDIT_URL)}" target="_blank" rel="noopener">Edit via PR ↗</a>
+    <a class="btn-ghost" href="{esc(fix_country_url)}" target="_blank" rel="noopener">Report a correction ↗</a>
+  </div>
 </section>"""
+
+    else:
+        gap_html = f"""<div style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0">
+  <a class="btn-ghost" href="{esc(add_country_url)}" target="_blank" rel="noopener">+ Submit a dataset for {esc(country["name"])} ↗</a>
+  <a class="btn-ghost" href="{esc(PR_EDIT_URL)}" target="_blank" rel="noopener">Edit via PR ↗</a>
+  <a class="btn-ghost" href="{esc(fix_country_url)}" target="_blank" rel="noopener">Report a correction ↗</a>
+</div>"""
 
     # Local labs from Open Labs Atlas
     labs_html = ""
@@ -345,12 +414,16 @@ def build_country_page(country, curated):
                     seen.add(mds["id"])
                     present_domains.update(mds.get("domains") or [])
                     rows.append(render_dataset_row(mds, is_flagship=False))
+        add_cstage_url = issue_add_url(language=country_hint, stage_id=sid, title_hint=f"{country['name']} {s['short']}: ")
         if not rows:
-            rows.append(f'<p class="card-meta">No focused open {esc(s["label"])} datasets indexed yet.</p>')
+            rows.append(f'<p class="card-meta">No focused open {esc(s["label"])} datasets indexed yet. <a href="{esc(add_cstage_url)}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:500">Suggest one on GitHub ↗</a></p>')
         stage_secs.append(f"""<section class="stage-sec" id="stage-{sid}">
   <div class="stage-sec-head">
     <h2>{esc(s["label"])}</h2>
-    <span class="sdot s-{country["stages"][sid]}">{country["stages"][sid].title()}</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-{country["stages"][sid]}">{country["stages"][sid].title()}</span>
+      <a href="{esc(add_cstage_url)}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <div class="ds-list">{"".join(rows[:6])}</div>
 </section>""")
@@ -383,12 +456,14 @@ def build_gaps_page():
         if not l["missing_stages"]:
             continue
         miss_badges = "".join(f'<span class="sdot s-missing" style="margin-right:4px">{esc(STAGE_MAP[m]["short"])}</span>' for m in l["missing_stages"])
+        add_row_url = issue_add_url(language=f"{l['name']} ({l['code']})", stage_id=l["missing_stages"][0], title_hint=f"{l['name']}: ")
         rows.append(f"""<tr>
   <td><a href="/languages/{esc(l["code"])}/"><b>{esc(l["name"])}</b></a> <small style="color:var(--ink-soft)">({esc(l["native_name"])})</small></td>
   <td>~{l["speakers_m"]}M</td>
   <td>{l["readiness"]} / 6</td>
   <td>{miss_badges}</td>
   <td>{l["total_datasets"]:,}</td>
+  <td><a href="{esc(add_row_url)}" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--gold);white-space:nowrap;font-weight:500">+ Suggest ↗</a></td>
 </tr>""")
 
     # Stage-level global gap summary
@@ -409,8 +484,18 @@ def build_gaps_page():
   <h1>Where open AI data is missing</h1>
   <p class="lede">Ranked by speaker population × missing post-training stages across {total_langs} indexed languages. Most of the world’s languages still lack dedicated open Preference/DPO and Reasoning datasets.</p>
   <div class="scorecard">{"".join(stage_cards)}</div>
+  <div class="gap-box" style="margin-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+    <div>
+      <h2 style="margin-bottom:4px">Know an open dataset that fills one of these gaps?</h2>
+      <p class="card-meta" style="margin:0">Submit a dataset in 30 seconds via GitHub Issue, or open a PR directly to <code>data/curated/flagship.json</code>.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn" style="margin-top:0" href="{esc(issue_add_url())}" target="_blank" rel="noopener">+ Suggest a dataset ↗</a>
+      <a class="btn-ghost" href="{esc(CONTRIBUTING_URL)}" target="_blank" rel="noopener">Contribute via PR ↗</a>
+    </div>
+  </div>
   <table class="tbl">
-    <thead><tr><th>Language</th><th>Speakers</th><th>Readiness</th><th>Missing Stages</th><th>HF Datasets</th></tr></thead>
+    <thead><tr><th>Language</th><th>Speakers</th><th>Readiness</th><th>Missing Stages</th><th>HF Datasets</th><th>Contribute</th></tr></thead>
     <tbody>{"".join(rows)}</tbody>
   </table>
 </div>"""
@@ -510,6 +595,23 @@ def build_index():
     </div>
     <div class="filters-row">{domain_pills}</div>
     <div class="grid" id="dir-grid"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:12px">
+  <div class="wrap">
+    <div class="gap-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <div style="max-width:640px">
+        <span class="eyebrow">Community Curation</span>
+        <h2 style="margin:4px 0 6px">Help map the world’s open AI data</h2>
+        <p class="card-meta" style="margin:0">Spot a missing flagship dataset, a mislabelled translation, or a sovereign data gap? Suggest it in 30 seconds via GitHub Issue or edit <code>data/curated/flagship.json</code> directly via Pull Request.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn" style="margin-top:0" href="{esc(issue_add_url())}" target="_blank" rel="noopener">+ Suggest a dataset ↗</a>
+        <a class="btn-ghost" href="{esc(PR_EDIT_URL)}" target="_blank" rel="noopener">Edit flagship.json (PR) ↗</a>
+        <a class="btn-ghost" href="{esc(CONTRIBUTING_URL)}" target="_blank" rel="noopener">Contribution guide ↗</a>
+      </div>
+    </div>
   </div>
 </section>"""
 

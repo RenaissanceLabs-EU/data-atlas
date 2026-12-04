@@ -24,7 +24,7 @@
 <body>
 <header class="bar">
   <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
-  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" class="" target="_blank" rel="noopener">Suggest Dataset ↗</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
 </header>
 <main><div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Languages / Greek</div>
@@ -60,7 +60,11 @@
   <section class="gap-box">
   <h2>What’s missing for Greek</h2>
   <ul><li>Missing dedicated open Preference &amp; DPO datasets (0 permissive focused datasets indexed on Hugging Face).</li></ul>
-  <a class="btn" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new" target="_blank" rel="noopener">Suggest a dataset or report a gap ↗</a>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <a class="btn" style="margin-top:0" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Greek%3A+&amp;language=Greek+%28el%29" target="_blank" rel="noopener">+ Suggest a Greek dataset ↗</a>
+    <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/edit/main/data/curated/flagship.json" target="_blank" rel="noopener">Edit via PR ↗</a>
+    <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=update-or-fix.yml&amp;page-url=https%3A%2F%2Fdata.renaissancelabs.eu%2Flanguages%2Fel%2F&amp;title=%5BUpdate%5D+Greek%3A+" target="_blank" rel="noopener">Report a correction ↗</a>
+  </div>
 </section>
   <div id="detail-filters" style="background:var(--paper-deep);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:18px 0 6px">
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
@@ -80,7 +84,10 @@
   <section class="stage-sec" id="stage-pretraining">
   <div class="stage-sec-head">
     <h2>Pretraining</h2>
-    <span class="sdot s-strong">Strong · 33 native permissive</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-strong">Strong · 33 native permissive</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Greek+Pretrain%3A+&amp;language=Greek+%28el%29&amp;stage=Pretraining" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Large-scale web, news, books, parliamentary, and domain text corpora for base model pretraining and continual pretraining.</p>
   <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
@@ -129,7 +136,10 @@
 </section><section class="stage-sec" id="stage-sft">
   <div class="stage-sec-head">
     <h2>SFT &amp; Chat</h2>
-    <span class="sdot s-strong">Strong · 8 native permissive</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-strong">Strong · 8 native permissive</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Greek+SFT+%2F+Chat%3A+&amp;language=Greek+%28el%29&amp;stage=SFT+%2F+Instruction" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Instruction-following, multi-turn conversation, and question-answering datasets for supervised fine-tuning.</p>
   <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
@@ -178,7 +188,10 @@
 </section><section class="stage-sec" id="stage-preference">
   <div class="stage-sec-head">
     <h2>Preference &amp; DPO</h2>
-    <span class="sdot s-missing">Missing · 0 native permissive</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-missing">Missing · 0 native permissive</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Greek+DPO+%2F+RLHF%3A+&amp;language=Greek+%28el%29&amp;stage=Preference+%2F+DPO" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Human preference pairs (chosen/rejected), rankings, and reward-modeling data for alignment and DPO.</p>
   <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
@@ -227,7 +240,10 @@
 </section><section class="stage-sec" id="stage-reasoning">
   <div class="stage-sec-head">
     <h2>Reasoning &amp; RL</h2>
-    <span class="sdot s-partial">Partial · 2 native permissive</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-partial">Partial · 2 native permissive</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Greek+Reasoning%3A+&amp;language=Greek+%28el%29&amp;stage=Reasoning+%2F+RL" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Chain-of-thought reasoning traces, math/code verifiable tasks, tool-use dialogues, and agent trajectories.</p>
   <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
@@ -276,7 +292,10 @@
 </section><section class="stage-sec" id="stage-speech">
   <div class="stage-sec-head">
     <h2>Speech &amp; Audio</h2>
-    <span class="sdot s-partial">Partial · 4 native permissive</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-partial">Partial · 4 native permissive</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Greek+Speech%3A+&amp;language=Greek+%28el%29&amp;stage=Speech+%2F+Audio" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Transcribed speech, ASR, TTS, and conversational audio corpora.</p>
   <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
@@ -325,7 +344,10 @@
 </section><section class="stage-sec" id="stage-eval">
   <div class="stage-sec-head">
     <h2>Evaluation</h2>
-    <span class="sdot s-partial">Partial · 7 native permissive</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-partial">Partial · 7 native permissive</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Greek+Eval%3A+&amp;language=Greek+%28el%29&amp;stage=Evaluation" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <p class="card-meta" style="margin-bottom:12px">Benchmarks, multiple-choice exams, and diagnostic test suites measuring native linguistic and cultural competence.</p>
   <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
@@ -376,7 +398,7 @@
 <footer class="foot">
   <div class="wrap">
     <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot 2026-11-26) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
-    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" target="_blank" rel="noopener">Suggest a dataset ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute via PR ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas" target="_blank" rel="noopener">GitHub ↗</a></p>
   </div>
 </footer>
 <script>

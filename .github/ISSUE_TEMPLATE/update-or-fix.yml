@@ -1,0 +1,26 @@
+name: Correction or update
+description: Report a misclassified provenance/licence, broken link, country-language mapping fix, or missing gap note.
+title: "[Update] "
+labels: ["correction"]
+body:
+  - type: input
+    id: page-url
+    attributes:
+      label: Atlas page URL or dataset ID
+      placeholder: https://data.renaissancelabs.eu/languages/sv/
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What should be updated?
+      description: Describe the correction (e.g. dataset is actually translated, licence changed, country-language mapping needs updating, or a gap has been filled).
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source URL (optional)
+      description: Link to the Hugging Face card, paper, or repository confirming the update.
+    validations:
+      required: false

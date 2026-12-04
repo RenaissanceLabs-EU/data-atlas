@@ -509,6 +509,426 @@
       "gaps": [
         "Regional spoken Arabic dialects (Darija, Maghrebi, Levantine, Gulf, Sudanese) lack native DPO and reasoning corpora compared to MSA."
       ]
+    },
+    "it": {
+      "editorial_summary": "Italy has an active open-data community (MII-LLM, SapienzaNLP, Velvet/Almawave, and independent builders) with strong legal/public-sector corpora and Italian instruction & DPO sets, though large native human-written reasoning traces remain scarce.",
+      "flagship": [
+        {
+          "id": "mii-llm/gazzetta-ufficiale",
+          "stage": "pretraining",
+          "provenance": "native-human",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["legal", "public-sector"],
+          "note": "Official Italian legislative gazette (Gazzetta Ufficiale) released under MIT by the MII-LLM community."
+        },
+        {
+          "id": "anakin87/fine-instructions-ita-70k",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": ["education", "culture"],
+          "note": "70k Apache-2.0 Italian instruction-tuning dataset curated for general Italian assistant capabilities."
+        },
+        {
+          "id": "anakin87/evol-dpo-ita-reranked",
+          "stage": "preference",
+          "provenance": "synthetic",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Reranked Italian DPO preference pairs under Apache-2.0 for post-training alignment."
+        },
+        {
+          "id": "mii-llm/ifeval-ita",
+          "stage": "eval",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Italian instruction-following evaluation benchmark (IFEval-ITA) under Apache-2.0."
+        }
+      ],
+      "gaps": [
+        "Limited native human-written Italian verifiable reasoning / RL environments outside translated math benchmarks.",
+        "Need for broader native Italian human preference datasets beyond synthetic DPO."
+      ]
+    },
+    "nl": {
+      "editorial_summary": "Dutch (Netherlands & Belgium) benefits from strong community curation (Bram Vanroy, CLiPS, Rijgersberg, GPT-NL initiatives) across SFT, preference, and CC-BY speech, while native verifiable RL and Dutch-first reasoning benchmarks remain thin.",
+      "flagship": [
+        {
+          "id": "BramVanroy/ultrachat_200k_dutch",
+          "stage": "sft",
+          "provenance": "translated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "200k-conversation Dutch multi-turn instruction dataset under Apache-2.0."
+        },
+        {
+          "id": "BramVanroy/ultra_feedback_dutch_cleaned",
+          "stage": "preference",
+          "provenance": "synthetic",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Cleaned Dutch preference / DPO dataset derived from UltraFeedback under Apache-2.0."
+        },
+        {
+          "id": "Rijgersberg/YouTube-Commons-nl-audio",
+          "stage": "speech",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["culture"],
+          "note": "Native Dutch Creative Commons speech dataset extracted from YouTube-Commons."
+        }
+      ],
+      "gaps": [
+        "Heavy reliance on translated/synthetic SFT and DPO; large native human-written Dutch preference pairs remain missing.",
+        "Few native Dutch verifiable RL environments and domain benchmarks (Dutch/Flemish law, public administration)."
+      ]
+    },
+    "cs": {
+      "editorial_summary": "Czech has high-quality academic corpora from Charles University (UFAL) and Brno University of Technology (BUT-FIT), especially in parliamentary speech and QA, but lacks native open DPO preference and verifiable reasoning datasets.",
+      "flagship": [
+        {
+          "id": "ufal/cus-qa",
+          "stage": "sft",
+          "provenance": "native-human",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["education"],
+          "note": "Native Czech question-answering dataset released under MIT by Charles University (UFAL)."
+        },
+        {
+          "id": "ufal/parczech4speech-segmented",
+          "stage": "speech",
+          "provenance": "native-human",
+          "license": "cc-by-2.0",
+          "license_class": "permissive",
+          "domains": ["public-sector"],
+          "note": "Segmented Czech parliamentary speech corpus from Charles University (UFAL)."
+        }
+      ],
+      "gaps": [
+        "No large native Czech open preference / DPO dataset under a permissive licence.",
+        "Missing dedicated Czech verifiable reasoning and RL datasets."
+      ]
+    },
+    "ca": {
+      "editorial_summary": "Catalan is a flagship model for sovereign regional-language AI data thanks to Barcelona Supercomputing Center (BSC-LT / Projecte AINA / ALIA), with strong CC-BY parliamentary speech, RAG, SFT, and safety datasets, though native DPO and RL remain gaps.",
+      "flagship": [
+        {
+          "id": "BSC-LT/ALIA-2606-SFT",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["public-sector", "culture"],
+          "note": "Open SFT dataset from Barcelona Supercomputing Center's ALIA sovereign LLM initiative."
+        },
+        {
+          "id": "projecte-aina/RAG_Multilingual",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "cc-by-sa-4.0",
+          "license_class": "sharealike",
+          "domains": ["culture"],
+          "note": "Catalan-centered multilingual retrieval-augmented generation dataset from Projecte AINA."
+        },
+        {
+          "id": "projecte-aina/parlament_parla",
+          "stage": "speech",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["public-sector"],
+          "note": "Native Catalan parliamentary speech corpus from Projecte AINA under CC-BY-4.0."
+        },
+        {
+          "id": "BSC-LT/salamandra-guard-dataset",
+          "stage": "eval",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": ["public-sector"],
+          "note": "Open safety and guardrails dataset from BSC-LT supporting Catalan and European languages."
+        }
+      ],
+      "gaps": [
+        "Limited native human-written Catalan preference / DPO pairs under permissive licences.",
+        "Missing native Catalan verifiable reasoning / RL task suites."
+      ]
+    },
+    "is": {
+      "editorial_summary": "Icelandic (~350k speakers) punches far above its size through Miðeind and Árni Magnússon Institute, with strong CC-BY-4.0 evaluation benchmarks and error corpora, while native open DPO and reasoning datasets remain key gaps.",
+      "flagship": [
+        {
+          "id": "mideind/icelandic_qa_scandeval",
+          "stage": "eval",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["culture"],
+          "note": "Native Icelandic reading comprehension and QA evaluation benchmark curated by Miðeind."
+        },
+        {
+          "id": "mideind/icelandic-error-corpus-IceEC",
+          "stage": "eval",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["education"],
+          "note": "Icelandic Error Corpus (IceEC) for grammatical and orthographic evaluation under CC-BY-4.0."
+        },
+        {
+          "id": "mideind/icelandic-winogrande",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Icelandic commonsense reasoning benchmark adapted and verified by Miðeind."
+        }
+      ],
+      "gaps": [
+        "Missing native open Icelandic preference / DPO alignment datasets.",
+        "Limited native Icelandic multi-step reasoning and RL environments."
+      ]
+    },
+    "ja": {
+      "editorial_summary": "Japan has one of the strongest non-English open AI ecosystems (LLM-jp, Swallow, Japanese academic labs), with Apache-2.0 SFT and Japanese dialogue datasets, though open native RL environments and permissive human DPO corpora continue to grow.",
+      "flagship": [
+        {
+          "id": "llm-jp/magpie-sft-v1.0",
+          "stage": "sft",
+          "provenance": "synthetic",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Apache-2.0 Japanese supervised fine-tuning dataset released by the open LLM-jp consortium."
+        },
+        {
+          "id": "llm-jp/oasst1-21k-ja",
+          "stage": "sft",
+          "provenance": "translated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "21k-turn Japanese OpenAssistant conversation corpus maintained by LLM-jp under Apache-2.0."
+        },
+        {
+          "id": "llm-jp/databricks-dolly-15k-ja",
+          "stage": "sft",
+          "provenance": "translated",
+          "license": "cc-by-sa-3.0",
+          "license_class": "sharealike",
+          "domains": [],
+          "note": "Human-reviewed Japanese instruction dataset from LLM-jp under CC-BY-SA-3.0."
+        }
+      ],
+      "gaps": [
+        "Need for more permissive, native Japanese verifiable RL environments and agentic tool-use benchmarks."
+      ]
+    },
+    "ko": {
+      "editorial_summary": "Korean has a remarkably strong open post-training and evaluation ecosystem spanning KLUE, KRX financial reasoning, Ko-AgentBench, RAG evals, and open ASR corpora—making it one of the most complete non-English stacks on Hugging Face.",
+      "flagship": [
+        {
+          "id": "KRX-Data/Won-Instruct",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["legal", "public-sector"],
+          "note": "Korean financial and economic reasoning instruction dataset under MIT."
+        },
+        {
+          "id": "huggingface-KREW/Ko-AgentBench",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": ["code"],
+          "note": "Korean agentic tool-use and multi-step reasoning benchmark under Apache-2.0."
+        },
+        {
+          "id": "klue/klue",
+          "stage": "eval",
+          "provenance": "native-human",
+          "license": "cc-by-sa-4.0",
+          "license_class": "sharealike",
+          "domains": ["news", "culture"],
+          "note": "Korean Language Understanding Evaluation (KLUE) native 8-task benchmark suite."
+        },
+        {
+          "id": "allganize/RAG-Evaluation-Dataset-KO",
+          "stage": "eval",
+          "provenance": "native-human",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["public-sector", "legal"],
+          "note": "Native Korean enterprise RAG evaluation benchmark across finance, public, legal, and medical domains."
+        },
+        {
+          "id": "Bingsu/zeroth-korean",
+          "stage": "speech",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Open Korean automatic speech recognition (ASR) corpus under CC-BY-4.0."
+        }
+      ],
+      "gaps": [
+        "Permissive native Korean human-annotated preference / DPO datasets remain smaller than English equivalents."
+      ]
+    },
+    "hi": {
+      "editorial_summary": "Hindi (600M+ speakers) has major sovereign open-data momentum led by AI4Bharat (Sangraha) and Sarvam AI (Samvaad, MMLU-Indic, Indic-DiarBench), though large native human-written DPO preference pairs and verifiable Hindi RL tasks remain key gaps.",
+      "flagship": [
+        {
+          "id": "ai4bharat/sangraha",
+          "stage": "pretraining",
+          "provenance": "native-curated",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["culture", "news"],
+          "note": "251B-token open Indic pretraining corpus (including verified Hindi web & OCR text) from AI4Bharat."
+        },
+        {
+          "id": "sarvamai/samvaad-hi-v1",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": ["culture"],
+          "note": "Native Hindi conversational SFT dataset released under Apache-2.0 by Sarvam AI."
+        },
+        {
+          "id": "sarvamai/mmlu-indic",
+          "stage": "eval",
+          "provenance": "native-curated",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["education", "science"],
+          "note": "Indic MMLU evaluation benchmark covering Hindi and major Indian languages under MIT."
+        },
+        {
+          "id": "sarvamai/indic-diarbench",
+          "stage": "speech",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Open Indic speaker diarization and speech benchmark from Sarvam AI under CC-BY-4.0."
+        }
+      ],
+      "gaps": [
+        "Limited native human-written Hindi DPO preference data (most alignment sets are translated from English).",
+        "Need for more native Hindi verifiable RL environments and code/math reasoning traces."
+      ]
+    },
+    "tr": {
+      "editorial_summary": "Turkish (85M+ speakers) has a fast-growing open ecosystem (YTU Cosmos, ISSAI, and Turkish community builders) spanning native corpora, finance SFT, chain-of-thought reasoning, TÜBİTAK science olympiad benchmarks, and speech.",
+      "flagship": [
+        {
+          "id": "ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0",
+          "stage": "pretraining",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["news", "culture"],
+          "note": "Open Turkish pretraining text corpus curated by Yıldız Technical University (YTU Cosmos)."
+        },
+        {
+          "id": "AlicanKiraz0/Turkish-Finance-SFT-Dataset",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["public-sector"],
+          "note": "Turkish domain-specific finance supervised fine-tuning dataset under MIT."
+        },
+        {
+          "id": "AlicanKiraz0/Turkish-CoT-Instruct-Dataset",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": ["math", "science"],
+          "note": "Turkish chain-of-thought reasoning instruction dataset under Apache-2.0."
+        },
+        {
+          "id": "ytu-ce-cosmos/tubitak-science-olympiad-tr",
+          "stage": "eval",
+          "provenance": "native-human",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["science", "education"],
+          "note": "Native Turkish TÜBİTAK Science Olympiad evaluation benchmark from YTU Cosmos."
+        },
+        {
+          "id": "issai/Turkish_Speech_Corpus",
+          "stage": "speech",
+          "provenance": "native-human",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Open Turkish speech recognition corpus released under MIT by ISSAI."
+        }
+      ],
+      "gaps": [
+        "Limited native human-written Turkish DPO / RLHF preference pairs under permissive licences."
+      ]
+    },
+    "id": {
+      "editorial_summary": "Indonesian (200M+ speakers) has strong foundational NLU and instruction work led by IndoNLP (IndoNLU, Cendol, NusaX) plus growing legal reasoning and TTS datasets, while native Indonesian preference/DPO and regional archipelago languages remain major gaps.",
+      "flagship": [
+        {
+          "id": "indonlp/cendol_collection_v2",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": ["culture", "education"],
+          "note": "Open Indonesian and local-language instruction-tuning collection from IndoNLP under Apache-2.0."
+        },
+        {
+          "id": "indonlp/indonlu",
+          "stage": "eval",
+          "provenance": "native-human",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": ["news", "culture"],
+          "note": "Foundational native Indonesian Natural Language Understanding (IndoNLU) benchmark under MIT."
+        },
+        {
+          "id": "Azzindani/ID_Legal_QA_SynDeepThink",
+          "stage": "reasoning",
+          "provenance": "synthetic",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": ["legal"],
+          "note": "Indonesian legal reasoning and QA dataset with deep-thinking traces under CC-BY-4.0."
+        },
+        {
+          "id": "X-lord/Dataset-Text-To-Speech-Indonesia",
+          "stage": "speech",
+          "provenance": "native-human",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": [],
+          "note": "Open Indonesian text-to-speech audio dataset released under MIT."
+        }
+      ],
+      "gaps": [
+        "No large native human-written Indonesian preference / DPO dataset under a permissive licence.",
+        "Regional Indonesian languages (Javanese, Sundanese, Minangkabau, Buginese) have severe post-training and speech gaps."
+      ]
     }
   }
 }

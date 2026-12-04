@@ -1,0 +1,73 @@
+name: Suggest a dataset
+description: Propose an open AI dataset to feature as a curated flagship in the Open Data Atlas.
+title: "[Dataset] "
+labels: ["dataset-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping expand the **Open Data Atlas**!
+        Datasets qualify when they are publicly accessible (not gated behind manual approval), have a clear licence, and meaningfully improve open AI training or evaluation for a language or country.
+        Prefer a direct PR? See [CONTRIBUTING.md](https://github.com/RenaissanceLabs-EU/data-atlas/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: dataset-id
+    attributes:
+      label: Dataset ID or URL
+      description: Hugging Face dataset ID (e.g. `KBLab/riksdagen-records`) or GitHub / project URL.
+      placeholder: org/dataset-name or https://github.com/...
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: Language(s) & country
+      description: Primary language name and ISO 639-1 code (plus country if specific).
+      placeholder: e.g. Swedish (sv) · Sweden
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Training stage
+      options:
+        - Pretraining
+        - SFT / Instruction
+        - Preference / DPO
+        - Reasoning / RL
+        - Evaluation
+        - Speech / Audio
+    validations:
+      required: true
+  - type: dropdown
+    id: provenance
+    attributes:
+      label: Provenance (native vs translated)
+      options:
+        - native-human (human-written in this language)
+        - native-curated (curated / verifiable native tasks)
+        - synthetic (LLM-generated in this language)
+        - translated (translated from another language)
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Licence
+      placeholder: e.g. apache-2.0, mit, cc-by-4.0, cc0-1.0
+    validations:
+      required: true
+  - type: input
+    id: domains
+    attributes:
+      label: Domains / tags (optional)
+      description: Comma-separated tags such as medical, legal, public-sector, code, math, science, culture, education, news.
+      placeholder: e.g. medical, public-sector
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Short description
+      description: 1–2 sentences on what the dataset contains, approximate size, and why it matters.
+    validations:
+      required: true

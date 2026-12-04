@@ -24,7 +24,7 @@
 <body>
 <header class="bar">
   <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
-  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" class="" target="_blank" rel="noopener">Suggest Dataset ↗</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
 </header>
 <main><div class="wrap" style="padding-top:32px">
   <div class="crumb"><a href="/">Open Data Atlas</a> / Countries / Turkey</div>
@@ -51,7 +51,15 @@
   <b>Evaluation</b>
   <span class="sdot s-strong">Strong</span>
 </div></div>
-  
+  <section class="gap-box">
+  <h2>What’s missing in Turkey</h2>
+  <ul><li>[Turkish] Limited native human-written Turkish DPO / RLHF preference pairs under permissive licences.</li></ul>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+    <a class="btn" style="margin-top:0" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Turkey%3A+&amp;language=Turkish+%28tr%29+%C2%B7+Turkey" target="_blank" rel="noopener">+ Submit a dataset for Turkey ↗</a>
+    <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/edit/main/data/curated/flagship.json" target="_blank" rel="noopener">Edit via PR ↗</a>
+    <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=update-or-fix.yml&amp;page-url=https%3A%2F%2Fdata.renaissancelabs.eu%2Fcountries%2Fturkey%2F&amp;title=%5BUpdate%5D+Turkey%3A+" target="_blank" rel="noopener">Report a correction ↗</a>
+  </div>
+</section>
   <section style="margin:24px 0">
   <span class="eyebrow">Open AI labs in Turkey (from Open Labs Atlas)</span>
   <div class="labs-row"><a class="lab-chip" href="https://labs.renaissancelabs.eu/labs/ytu-cosmos-ai-research-group/" target="_blank" rel="noopener">YTU COSMOS AI Research Group · Istanbul ↗</a></div>
@@ -69,14 +77,24 @@
     </div>
     <span id="filter-count" style="font-size:12.5px;color:var(--ink-soft)"></span>
   </div>
-  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill active" data-f-dom="all" type="button">All domains</button><button class="pill" data-f-dom="code" type="button">#code</button><button class="pill" data-f-dom="math" type="button">#math</button><button class="pill" data-f-dom="medical" type="button">#medical</button><button class="pill" data-f-dom="science" type="button">#science</button></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><button class="pill active" data-f-dom="all" type="button">All domains</button><button class="pill" data-f-dom="code" type="button">#code</button><button class="pill" data-f-dom="culture" type="button">#culture</button><button class="pill" data-f-dom="education" type="button">#education</button><button class="pill" data-f-dom="math" type="button">#math</button><button class="pill" data-f-dom="medical" type="button">#medical</button><button class="pill" data-f-dom="news" type="button">#news</button><button class="pill" data-f-dom="public-sector" type="button">#public-sector</button><button class="pill" data-f-dom="science" type="button">#science</button></div>
 </div>
   <section class="stage-sec" id="stage-pretraining">
   <div class="stage-sec-head">
     <h2>Pretraining</h2>
-    <span class="sdot s-partial">Partial</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-partial">Partial</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Turkey+Pretrain%3A+&amp;language=Turkish+%28tr%29+%C2%B7+Turkey&amp;stage=Pretraining" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
-  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="news,culture">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0" target="_blank" rel="noopener">ytu-ce-cosmos/Cosmos-Turkish-Corpus-v1.0</a>
+    <p class="ds-note">Open Turkish pretraining text corpus curated by Yıldız Technical University (YTU Cosmos).</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#news</span><span class="tag">#culture</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/allenai/c4" target="_blank" rel="noopener">allenai/c4</a>
     
@@ -108,15 +126,18 @@
 </section><section class="stage-sec" id="stage-sft">
   <div class="stage-sec-head">
     <h2>SFT &amp; Chat</h2>
-    <span class="sdot s-strong">Strong</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-strong">Strong</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Turkey+SFT+%2F+Chat%3A+&amp;language=Turkish+%28tr%29+%C2%B7+Turkey&amp;stage=SFT+%2F+Instruction" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
-  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="public-sector">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/AlicanKiraz0/Turkish-Finance-SFT-Dataset" target="_blank" rel="noopener">AlicanKiraz0/Turkish-Finance-SFT-Dataset</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span></div>
+    <p class="ds-note">Turkish domain-specific finance supervised fine-tuning dataset under MIT.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">mit</span><span class="tag">#public-sector</span></div>
   </div>
-  <div class="ds-nums">2.4k rows · 413 dl/mo · ♥ 66</div>
+  <div class="ds-nums"></div>
 </div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/AlicanKiraz0/Turkce-Atlas-Instruct" target="_blank" rel="noopener">AlicanKiraz0/Turkce-Atlas-Instruct</a>
@@ -142,7 +163,10 @@
 </section><section class="stage-sec" id="stage-preference">
   <div class="stage-sec-head">
     <h2>Preference &amp; DPO</h2>
-    <span class="sdot s-strong">Strong</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-strong">Strong</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Turkey+DPO+%2F+RLHF%3A+&amp;language=Turkish+%28tr%29+%C2%B7+Turkey&amp;stage=Preference+%2F+DPO" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
   <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="code">
   <div>
@@ -176,15 +200,18 @@
 </section><section class="stage-sec" id="stage-reasoning">
   <div class="stage-sec-head">
     <h2>Reasoning &amp; RL</h2>
-    <span class="sdot s-strong">Strong</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-strong">Strong</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Turkey+Reasoning%3A+&amp;language=Turkish+%28tr%29+%C2%B7+Turkey&amp;stage=Reasoning+%2F+RL" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
-  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="math,science">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/AlicanKiraz0/Turkish-CoT-Instruct-Dataset" target="_blank" rel="noopener">AlicanKiraz0/Turkish-CoT-Instruct-Dataset</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">apache-2.0</span></div>
+    <p class="ds-note">Turkish chain-of-thought reasoning instruction dataset under Apache-2.0.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-curated</span><span class="tag t-perm">apache-2.0</span><span class="tag">#math</span><span class="tag">#science</span></div>
   </div>
-  <div class="ds-nums">4.9k rows · 277 dl/mo · ♥ 24</div>
+  <div class="ds-nums"></div>
 </div><div class="ds-row " data-prov="synthetic" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/barandinho/turkish-reasoning-distilled-sft" target="_blank" rel="noopener">barandinho/turkish-reasoning-distilled-sft</a>
@@ -210,22 +237,25 @@
 </section><section class="stage-sec" id="stage-speech">
   <div class="stage-sec-head">
     <h2>Speech &amp; Audio</h2>
-    <span class="sdot s-strong">Strong</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-strong">Strong</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Turkey+Speech%3A+&amp;language=Turkish+%28tr%29+%C2%B7+Turkey&amp;stage=Speech+%2F+Audio" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
-  <div class="ds-list"><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/issai/Turkish_Speech_Corpus" target="_blank" rel="noopener">issai/Turkish_Speech_Corpus</a>
+    <p class="ds-note">Open Turkish speech recognition corpus released under MIT by ISSAI.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">mit</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row " data-prov="translated" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/google/fleurs" target="_blank" rel="noopener">google/fleurs</a>
     
     <div class="tags"><span class="tag ">translated</span><span class="tag t-perm">cc-by-4.0</span></div>
   </div>
   <div class="ds-nums">768.1k rows · 236.3k dl/mo · ♥ 543</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/issai/Turkish_Speech_Corpus" target="_blank" rel="noopener">issai/Turkish_Speech_Corpus</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">mit</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/issai/" target="_blank" rel="noopener">ISSAI ↗</a></div>
-  </div>
-  <div class="ds-nums">1.1k dl/mo · ♥ 16</div>
 </div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/ysdede/khanacademy-turkish" target="_blank" rel="noopener">ysdede/khanacademy-turkish</a>
@@ -244,9 +274,19 @@
 </section><section class="stage-sec" id="stage-eval">
   <div class="stage-sec-head">
     <h2>Evaluation</h2>
-    <span class="sdot s-strong">Strong</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sdot s-strong">Strong</span>
+      <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&amp;title=%5BDataset%5D+Turkey+Eval%3A+&amp;language=Turkish+%28tr%29+%C2%B7+Turkey&amp;stage=Evaluation" target="_blank" rel="noopener" style="font-size:12.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--rule);border-radius:99px;padding:3px 10px">+ Suggest ↗</a>
+    </div>
   </div>
-  <div class="ds-list"><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
+  <div class="ds-list"><div class="ds-row flagship" data-prov="native" data-perm="1" data-flag="1" data-domains="science,education">
+  <div>
+    <a class="ds-title" href="https://huggingface.co/datasets/ytu-ce-cosmos/tubitak-science-olympiad-tr" target="_blank" rel="noopener">ytu-ce-cosmos/tubitak-science-olympiad-tr</a>
+    <p class="ds-note">Native Turkish TÜBİTAK Science Olympiad evaluation benchmark from YTU Cosmos.</p>
+    <div class="tags"><span class="tag t-flag">Curated flagship</span><span class="tag t-perm">native-human</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#science</span><span class="tag">#education</span></div>
+  </div>
+  <div class="ds-nums"></div>
+</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="">
   <div>
     <a class="ds-title" href="https://huggingface.co/datasets/ZefanCai/Open-Jev" target="_blank" rel="noopener">ZefanCai/Open-Jev</a>
     
@@ -267,20 +307,13 @@
     <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-sa-4.0</span></div>
   </div>
   <div class="ds-nums">109.8k rows · 55.0k dl/mo · ♥ 146</div>
-</div><div class="ds-row " data-prov="native" data-perm="1" data-flag="0" data-domains="math,science">
-  <div>
-    <a class="ds-title" href="https://huggingface.co/datasets/ytu-ce-cosmos/tubitak-science-olympiad-tr" target="_blank" rel="noopener">ytu-ce-cosmos/tubitak-science-olympiad-tr</a>
-    
-    <div class="tags"><span class="tag t-perm">native</span><span class="tag t-perm">cc-by-4.0</span><span class="tag">#math</span><span class="tag">#science</span><a class="tag t-lab" href="https://labs.renaissancelabs.eu/labs/ytu-cosmos-ai-research-group/" target="_blank" rel="noopener">YTU COSMOS AI Research Group ↗</a></div>
-  </div>
-  <div class="ds-nums">2.7k rows · 894 dl/mo · ♥ 14</div>
 </div></div>
 </section>
 </div></main>
 <footer class="foot">
   <div class="wrap">
     <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot 2026-11-26) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
-    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" target="_blank" rel="noopener">Suggest a dataset ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute via PR ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas" target="_blank" rel="noopener">GitHub ↗</a></p>
   </div>
 </footer>
 <script>

@@ -9,6 +9,13 @@ A world map and directory of high-quality open AI training datasets—and what i
 - `tools/mine_hfmeta.py`: Queries the local 1.15M-dataset Hugging Face index (`hfmeta.db`) and cross-links authors to `labs-map/labs.csv`, generating `data/mined.json`.
 - `tools/build.py`: Builds the static site (`index.html`, `countries/<slug>/`, `languages/<code>/`, `gaps/`, `data/atlas.json`, `datasets.csv`, `llms.txt`, `sitemap.xml`).
 
+## Contributing
+
+Missing a flagship dataset for your language, or spotted a provenance/licence error?
+
+- **Quickest (no code):** [Suggest a dataset](https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml) or [report a correction](https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=update-or-fix.yml) via GitHub Issues.
+- **Direct PR:** Edit [`data/curated/flagship.json`](data/curated/flagship.json) and open a pull request — see [CONTRIBUTING.md](CONTRIBUTING.md) for the schema and guidelines.
+
 ## Build & Preview
 
 ```bash

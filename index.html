@@ -24,7 +24,7 @@
 <body>
 <header class="bar">
   <a class="brand" href="/"><b>Open Data Atlas</b><small>by Renaissance Labs</small></a>
-  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
+  <nav class="nav"><a href="/" class="active">Atlas</a><a href="/gaps/" class="">Data Gaps</a><a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" class="" target="_blank" rel="noopener">Suggest Dataset ↗</a><a href="https://labs.renaissancelabs.eu/" class="" target="_blank" rel="noopener">Labs Atlas ↗</a><a href="https://renaissancelabs.eu/" class="" target="_blank" rel="noopener">Renaissance Labs ↗</a></nav>
 </header>
 <main><section class="hero">
   <div class="wrap">
@@ -106,11 +106,28 @@
     <div class="filters-row"><button class="pill active" data-domain="all">All domains</button><button class="pill" data-domain="legal">#legal</button><button class="pill" data-domain="medical">#medical</button><button class="pill" data-domain="public-sector">#public-sector</button><button class="pill" data-domain="code">#code</button><button class="pill" data-domain="math">#math</button><button class="pill" data-domain="science">#science</button><button class="pill" data-domain="finance">#finance</button><button class="pill" data-domain="news">#news</button><button class="pill" data-domain="culture">#culture</button></div>
     <div class="grid" id="dir-grid"></div>
   </div>
+</section>
+
+<section class="sec" style="padding-top:12px">
+  <div class="wrap">
+    <div class="gap-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+      <div style="max-width:640px">
+        <span class="eyebrow">Community Curation</span>
+        <h2 style="margin:4px 0 6px">Help map the world’s open AI data</h2>
+        <p class="card-meta" style="margin:0">Spot a missing flagship dataset, a mislabelled translation, or a sovereign data gap? Suggest it in 30 seconds via GitHub Issue or edit <code>data/curated/flagship.json</code> directly via Pull Request.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn" style="margin-top:0" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" target="_blank" rel="noopener">+ Suggest a dataset ↗</a>
+        <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/edit/main/data/curated/flagship.json" target="_blank" rel="noopener">Edit flagship.json (PR) ↗</a>
+        <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribution guide ↗</a>
+      </div>
+    </div>
+  </div>
 </section></main>
 <footer class="foot">
   <div class="wrap">
     <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot 2026-11-26) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
-    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a></p>
+    <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml" target="_blank" rel="noopener">Suggest a dataset ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute via PR ↗</a> · <a href="https://github.com/RenaissanceLabs-EU/data-atlas" target="_blank" rel="noopener">GitHub ↗</a></p>
   </div>
 </footer>
 <script src="/assets/vendor/d3.min.js"></script>

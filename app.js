@@ -280,6 +280,7 @@
         </div>
         <div class="insp-actions">
           <button class="btn-ghost" id="insp-copy" type="button">Copy link</button>
+          <a class="btn-ghost" href="https://github.com/RenaissanceLabs-EU/data-atlas/issues/new?template=add-dataset.yml&language=${encodeURIComponent(c.name || fallbackName)}&title=${encodeURIComponent('[Dataset] ' + (c.name || fallbackName) + ': ')}" target="_blank" rel="noopener">+ Suggest dataset ↗</a>
           <a class="btn" style="margin-top:0" href="/countries/${c.slug}/">Open full country page →</a>
           <button class="btn-ghost" id="insp-close" type="button">Reset zoom ✕</button>
         </div>
