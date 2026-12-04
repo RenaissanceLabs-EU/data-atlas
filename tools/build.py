@@ -227,6 +227,7 @@ def page_shell(title, desc, body, active="map", extra_scripts="", page_url="/", 
 <footer class="foot">
   <div class="wrap">
     <p><b>Open Data Atlas</b> by <a href="https://renaissancelabs.eu" target="_blank" rel="noopener">Renaissance Labs</a> · Built from public Hugging Face Hub metadata (snapshot {esc(MINED["crawl_date"])}) + editorial curation. Companion to <a href="https://labs.renaissancelabs.eu" target="_blank" rel="noopener">Open Labs Atlas</a>.</p>
+    <p style="margin-top:4px;font-size:12px;opacity:0.8">Map boundaries follow UN / ISO 3166-1 reference geometry for visual orientation only; datasets are indexed by language and do not represent a political position.</p>
     <p style="margin-top:6px"><a href="/datasets.csv">datasets.csv</a> · <a href="/data/atlas.json">atlas.json</a> · <a href="/llms.txt">llms.txt</a> · <a href="{esc(issue_add_url())}" target="_blank" rel="noopener">Suggest a dataset ↗</a> · <a href="{esc(CONTRIBUTING_URL)}" target="_blank" rel="noopener">Contribute via PR ↗</a> · <a href="{REPO_URL}" target="_blank" rel="noopener">GitHub ↗</a></p>
   </div>
 </footer>
