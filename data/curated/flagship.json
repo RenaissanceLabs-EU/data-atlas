@@ -9,7 +9,11 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["public-sector", "code", "education"],
+          "domains": [
+            "public-sector",
+            "code",
+            "education"
+          ],
           "note": "22 deterministic RL environments (2,376 tasks) spanning English and Swedish real-world workflows under MIT."
         },
         {
@@ -19,7 +23,10 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["public-sector", "code"],
+          "domains": [
+            "public-sector",
+            "code"
+          ],
           "note": "Agent-built Swedish verifiable RL environments with reproducible learning evidence."
         },
         {
@@ -28,7 +35,9 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["math"],
+          "domains": [
+            "math"
+          ],
           "note": "1M-row Apache-2.0 multilingual math RLVR dataset covering Swedish and European languages."
         },
         {
@@ -38,7 +47,10 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["public-sector", "office"],
+          "domains": [
+            "public-sector",
+            "office"
+          ],
           "note": "Verifiable RL environments for office, document, and agentic work across the 36 OpenEuroLLM languages including Swedish."
         },
         {
@@ -47,7 +59,10 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["public-sector", "legal"],
+          "domains": [
+            "public-sector",
+            "legal"
+          ],
           "note": "Native Swedish public-agency decisions dataset (alongside birgermoell/myndighetsbeslut, 12.5k decisions)."
         },
         {
@@ -56,7 +71,10 @@
           "provenance": "native-curated",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["education", "culture"],
+          "domains": [
+            "education",
+            "culture"
+          ],
           "note": "Open CC BY 4.0 Swedish supervised fine-tuning dataset from Renaissance Labs."
         },
         {
@@ -65,7 +83,10 @@
           "provenance": "synthetic",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture", "public-sector"],
+          "domains": [
+            "culture",
+            "public-sector"
+          ],
           "note": "100k SCB-conditioned synthetic Swedish personas with work tasks in Nemotron-Personas format."
         },
         {
@@ -84,7 +105,9 @@
           "provenance": "native-human",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["medical"],
+          "domains": [
+            "medical"
+          ],
           "note": "Swedish medical evaluation benchmark testing clinical reasoning and Swedish medical knowledge."
         },
         {
@@ -94,7 +117,10 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["culture", "public-sector"],
+          "domains": [
+            "culture",
+            "public-sector"
+          ],
           "note": "Swedish-first capability evaluation suite for local and API language models."
         },
         {
@@ -103,8 +129,99 @@
           "provenance": "native-human",
           "license": "cc0-1.0",
           "license_class": "permissive",
-          "domains": ["public-sector", "legal"],
+          "domains": [
+            "public-sector",
+            "legal"
+          ],
           "note": "Swedish parliamentary debates and records curated by the National Library of Sweden (KBLab)."
+        },
+        {
+          "id": "RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": [
+            "public-sector",
+            "culture",
+            "education",
+            "code"
+          ],
+          "note": "45.2k ISO 2859-1 GMP RELEASED (94/100 Grade A) Swedish SFT mix combining verified 100%-Swedish reasoning traces, idioms, anti-translationese rewrites, public-sector Q&A, and tool use."
+        },
+        {
+          "id": "danish-foundation-models/swedish-dynaword",
+          "stage": "pretraining",
+          "provenance": "native-human",
+          "license": "cc0-1.0",
+          "license_class": "permissive",
+          "domains": [
+            "news",
+            "culture",
+            "science",
+            "public-sector"
+          ],
+          "note": "Large CC0-1.0 Swedish corpus spanning 314 sub-corpora including 8 Sidor lättläst (klarspråk), Forskning & Framsteg, Akademiliv, and Europarl-sv."
+        },
+        {
+          "id": "jonasaise/dpo-swedish-interpreted",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "mit",
+          "license_class": "permissive",
+          "domains": [
+            "education",
+            "culture"
+          ],
+          "note": "MIT-licensed Swedish DPO preference pairs curated for natural Swedish instruction alignment."
+        },
+        {
+          "id": "KeTuTu/swedish-grammaticality-pairs",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": [
+            "education",
+            "office"
+          ],
+          "note": "Swedish grammaticality repair, A/B discrimination, and unchanged control pairs proven to lift Sv-BLiMP without over-editing."
+        },
+        {
+          "id": "liu-nlp/swedish-idioms",
+          "stage": "sft",
+          "provenance": "native-human",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "culture",
+            "education"
+          ],
+          "note": "Linköping University Apache-2.0 benchmark and training resource for native Swedish idioms in generative and minimal-pair formats."
+        },
+        {
+          "id": "liu-nlp/translationese-opensubtitles",
+          "stage": "sft",
+          "provenance": "native-human",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "culture"
+          ],
+          "note": "Parallel stilted Swedish MT vs native human Swedish rewrites for eliminating English calques and translationese."
+        },
+        {
+          "id": "openeurollm/Dolci-Think-SFT-translated-decontaminated",
+          "stage": "reasoning",
+          "provenance": "translated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "science",
+            "code"
+          ],
+          "note": "Decontaminated Apache-2.0 multilingual reasoning SFT corpus with a dedicated Swedish (sv) split."
         }
       ],
       "gaps": [
@@ -122,7 +239,9 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["education"],
+          "domains": [
+            "education"
+          ],
           "note": "Apache-2.0 Finnish instruction dataset curated by the LUMI Open / TurkuNLP ecosystem."
         },
         {
@@ -131,7 +250,9 @@
           "provenance": "native-human",
           "license": "cc-by-sa-4.0",
           "license_class": "sharealike",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "Human-annotated Finnish paraphrase corpus from TurkuNLP."
         },
         {
@@ -140,7 +261,9 @@
           "provenance": "native-human",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["news"],
+          "domains": [
+            "news"
+          ],
           "note": "Open MIT-licensed Finnish named entity recognition benchmark."
         }
       ],
@@ -158,7 +281,9 @@
           "provenance": "native-human",
           "license": "cc0-1.0",
           "license_class": "permissive",
-          "domains": ["public-sector"],
+          "domains": [
+            "public-sector"
+          ],
           "note": "Norwegian Parliamentary Speech Corpus (CC0) from the National Library of Norway AI Lab."
         },
         {
@@ -167,7 +292,10 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["public-sector", "legal"],
+          "domains": [
+            "public-sector",
+            "legal"
+          ],
           "note": "Norwegian parliamentary proceedings corpus curated by NbAiLab."
         },
         {
@@ -176,7 +304,9 @@
           "provenance": "native-human",
           "license": "cc-by-sa-4.0",
           "license_class": "sharealike",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "Scandinavian question-answering benchmark covering Norwegian, Danish, and Swedish."
         }
       ],
@@ -194,7 +324,11 @@
           "provenance": "native-curated",
           "license": "cc0-1.0",
           "license_class": "permissive",
-          "domains": ["culture", "news", "public-sector"],
+          "domains": [
+            "culture",
+            "news",
+            "public-sector"
+          ],
           "note": "Open CC0 Danish pretraining corpus curated by Danish Foundation Models."
         },
         {
@@ -221,7 +355,10 @@
           "provenance": "synthetic",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture", "public-sector"],
+          "domains": [
+            "culture",
+            "public-sector"
+          ],
           "note": "Full-population Danish synthetic personas (6M residents) grounded in live Danmarks Statistik tables."
         }
       ],
@@ -239,7 +376,10 @@
           "provenance": "native-curated",
           "license": "cc-by-sa-4.0",
           "license_class": "sharealike",
-          "domains": ["news", "culture"],
+          "domains": [
+            "news",
+            "culture"
+          ],
           "note": "Curated Polish pretraining corpus released by Fabryka AI."
         },
         {
@@ -248,7 +388,9 @@
           "provenance": "native-curated",
           "license": "cc-by-nc-4.0",
           "license_class": "noncommercial",
-          "domains": ["safety"],
+          "domains": [
+            "safety"
+          ],
           "note": "Polish AI safety and jailbreak evaluation dataset from NASK National Research Institute."
         },
         {
@@ -275,7 +417,10 @@
           "provenance": "native-human",
           "license": "cc0-1.0",
           "license_class": "permissive",
-          "domains": ["legal", "public-sector"],
+          "domains": [
+            "legal",
+            "public-sector"
+          ],
           "note": "Over 1M CC0 Swiss court decisions spanning French, German, and Italian."
         },
         {
@@ -284,7 +429,9 @@
           "provenance": "synthetic",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "1M CC BY 4.0 synthetic French personas grounded in demographic distributions."
         }
       ],
@@ -301,7 +448,10 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["legal", "education"],
+          "domains": [
+            "legal",
+            "education"
+          ],
           "note": "Open CC BY 4.0 legal reasoning benchmark derived from real Swiss/German law school exams."
         },
         {
@@ -310,7 +460,10 @@
           "provenance": "native-human",
           "license": "cc0-1.0",
           "license_class": "permissive",
-          "domains": ["legal", "public-sector"],
+          "domains": [
+            "legal",
+            "public-sector"
+          ],
           "note": "Over 1M CC0 court decisions in German, French, and Italian."
         }
       ],
@@ -328,7 +481,9 @@
           "provenance": "native-human",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["finance"],
+          "domains": [
+            "finance"
+          ],
           "note": "Large Apache-2.0 multilingual shopping/search relevance benchmark including Spanish."
         },
         {
@@ -337,7 +492,10 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["science", "code"],
+          "domains": [
+            "science",
+            "code"
+          ],
           "note": "MIT-licensed tabular question-answering and analytical reasoning benchmark."
         }
       ],
@@ -355,7 +513,10 @@
           "provenance": "native-curated",
           "license": "cc0-1.0",
           "license_class": "permissive",
-          "domains": ["culture", "news"],
+          "domains": [
+            "culture",
+            "news"
+          ],
           "note": "48M-row CC0 Ukrainian text pretraining corpus."
         },
         {
@@ -364,7 +525,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "CC BY 4.0 handwritten Ukrainian OCR dataset from Ukrainian Catholic University."
         },
         {
@@ -373,7 +536,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["news"],
+          "domains": [
+            "news"
+          ],
           "note": "593k-row CC BY 4.0 Ukrainian news corpus."
         }
       ],
@@ -391,7 +556,11 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture", "news", "legal"],
+          "domains": [
+            "culture",
+            "news",
+            "legal"
+          ],
           "note": "Open contemporary Brazilian Portuguese corpus with provenance metadata from C4AI USP."
         },
         {
@@ -400,7 +569,9 @@
           "provenance": "translated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["science"],
+          "domains": [
+            "science"
+          ],
           "note": "Multilingual MS MARCO passage ranking benchmark from UNICAMP Deep Learning."
         }
       ],
@@ -418,7 +589,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["news"],
+          "domains": [
+            "news"
+          ],
           "note": "Human-annotated news classification benchmark across 16 African languages including Swahili."
         }
       ],
@@ -437,7 +610,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["news"],
+          "domains": [
+            "news"
+          ],
           "note": "CC BY 4.0 Hausa named entity recognition dataset."
         },
         {
@@ -446,7 +621,9 @@
           "provenance": "native-human",
           "license": "cc-by-sa-4.0",
           "license_class": "sharealike",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "40k-utterance open Hausa speech synthesis corpus."
         }
       ],
@@ -502,7 +679,9 @@
           "provenance": "native-human",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "Open Moroccan Darija speech corpus from AtlasIA."
         }
       ],
@@ -519,7 +698,10 @@
           "provenance": "native-human",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["legal", "public-sector"],
+          "domains": [
+            "legal",
+            "public-sector"
+          ],
           "note": "Official Italian legislative gazette (Gazzetta Ufficiale) released under MIT by the MII-LLM community."
         },
         {
@@ -528,7 +710,10 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["education", "culture"],
+          "domains": [
+            "education",
+            "culture"
+          ],
           "note": "70k Apache-2.0 Italian instruction-tuning dataset curated for general Italian assistant capabilities."
         },
         {
@@ -582,7 +767,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "Native Dutch Creative Commons speech dataset extracted from YouTube-Commons."
         }
       ],
@@ -600,7 +787,9 @@
           "provenance": "native-human",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["education"],
+          "domains": [
+            "education"
+          ],
           "note": "Native Czech question-answering dataset released under MIT by Charles University (UFAL)."
         },
         {
@@ -609,7 +798,9 @@
           "provenance": "native-human",
           "license": "cc-by-2.0",
           "license_class": "permissive",
-          "domains": ["public-sector"],
+          "domains": [
+            "public-sector"
+          ],
           "note": "Segmented Czech parliamentary speech corpus from Charles University (UFAL)."
         }
       ],
@@ -627,7 +818,10 @@
           "provenance": "native-curated",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["public-sector", "culture"],
+          "domains": [
+            "public-sector",
+            "culture"
+          ],
           "note": "Open SFT dataset from Barcelona Supercomputing Center's ALIA sovereign LLM initiative."
         },
         {
@@ -636,7 +830,9 @@
           "provenance": "native-curated",
           "license": "cc-by-sa-4.0",
           "license_class": "sharealike",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "Catalan-centered multilingual retrieval-augmented generation dataset from Projecte AINA."
         },
         {
@@ -645,7 +841,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["public-sector"],
+          "domains": [
+            "public-sector"
+          ],
           "note": "Native Catalan parliamentary speech corpus from Projecte AINA under CC-BY-4.0."
         },
         {
@@ -654,7 +852,9 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["public-sector"],
+          "domains": [
+            "public-sector"
+          ],
           "note": "Open safety and guardrails dataset from BSC-LT supporting Catalan and European languages."
         }
       ],
@@ -672,7 +872,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "Native Icelandic reading comprehension and QA evaluation benchmark curated by Miðeind."
         },
         {
@@ -681,7 +883,9 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["education"],
+          "domains": [
+            "education"
+          ],
           "note": "Icelandic Error Corpus (IceEC) for grammatical and orthographic evaluation under CC-BY-4.0."
         },
         {
@@ -743,7 +947,10 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["legal", "public-sector"],
+          "domains": [
+            "legal",
+            "public-sector"
+          ],
           "note": "Korean financial and economic reasoning instruction dataset under MIT."
         },
         {
@@ -752,7 +959,9 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["code"],
+          "domains": [
+            "code"
+          ],
           "note": "Korean agentic tool-use and multi-step reasoning benchmark under Apache-2.0."
         },
         {
@@ -761,7 +970,10 @@
           "provenance": "native-human",
           "license": "cc-by-sa-4.0",
           "license_class": "sharealike",
-          "domains": ["news", "culture"],
+          "domains": [
+            "news",
+            "culture"
+          ],
           "note": "Korean Language Understanding Evaluation (KLUE) native 8-task benchmark suite."
         },
         {
@@ -770,7 +982,10 @@
           "provenance": "native-human",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["public-sector", "legal"],
+          "domains": [
+            "public-sector",
+            "legal"
+          ],
           "note": "Native Korean enterprise RAG evaluation benchmark across finance, public, legal, and medical domains."
         },
         {
@@ -796,7 +1011,10 @@
           "provenance": "native-curated",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["culture", "news"],
+          "domains": [
+            "culture",
+            "news"
+          ],
           "note": "251B-token open Indic pretraining corpus (including verified Hindi web & OCR text) from AI4Bharat."
         },
         {
@@ -805,7 +1023,9 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["culture"],
+          "domains": [
+            "culture"
+          ],
           "note": "Native Hindi conversational SFT dataset released under Apache-2.0 by Sarvam AI."
         },
         {
@@ -814,7 +1034,10 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["education", "science"],
+          "domains": [
+            "education",
+            "science"
+          ],
           "note": "Indic MMLU evaluation benchmark covering Hindi and major Indian languages under MIT."
         },
         {
@@ -841,7 +1064,10 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["news", "culture"],
+          "domains": [
+            "news",
+            "culture"
+          ],
           "note": "Open Turkish pretraining text corpus curated by Yıldız Technical University (YTU Cosmos)."
         },
         {
@@ -850,7 +1076,9 @@
           "provenance": "native-curated",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["public-sector"],
+          "domains": [
+            "public-sector"
+          ],
           "note": "Turkish domain-specific finance supervised fine-tuning dataset under MIT."
         },
         {
@@ -859,7 +1087,10 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["math", "science"],
+          "domains": [
+            "math",
+            "science"
+          ],
           "note": "Turkish chain-of-thought reasoning instruction dataset under Apache-2.0."
         },
         {
@@ -868,7 +1099,10 @@
           "provenance": "native-human",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["science", "education"],
+          "domains": [
+            "science",
+            "education"
+          ],
           "note": "Native Turkish TÜBİTAK Science Olympiad evaluation benchmark from YTU Cosmos."
         },
         {
@@ -894,7 +1128,10 @@
           "provenance": "native-curated",
           "license": "apache-2.0",
           "license_class": "permissive",
-          "domains": ["culture", "education"],
+          "domains": [
+            "culture",
+            "education"
+          ],
           "note": "Open Indonesian and local-language instruction-tuning collection from IndoNLP under Apache-2.0."
         },
         {
@@ -903,7 +1140,10 @@
           "provenance": "native-human",
           "license": "mit",
           "license_class": "permissive",
-          "domains": ["news", "culture"],
+          "domains": [
+            "news",
+            "culture"
+          ],
           "note": "Foundational native Indonesian Natural Language Understanding (IndoNLU) benchmark under MIT."
         },
         {
@@ -912,7 +1152,9 @@
           "provenance": "synthetic",
           "license": "cc-by-4.0",
           "license_class": "permissive",
-          "domains": ["legal"],
+          "domains": [
+            "legal"
+          ],
           "note": "Indonesian legal reasoning and QA dataset with deep-thinking traces under CC-BY-4.0."
         },
         {
