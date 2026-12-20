@@ -275,6 +275,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -346,6 +360,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -566,6 +594,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -626,6 +668,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -686,6 +742,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -746,6 +816,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -850,6 +934,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -1038,6 +1136,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -1104,6 +1216,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
@@ -1163,6 +1289,20 @@
             "public-sector"
           ],
           "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-dpo",
+          "stage": "preference",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "33,215 deduplicated European + English frontier DPO preference pairs uniting Tulu-3, UltraFeedback Cleaned, multilingual French/EU reward-bench DPO, and Grade-A Swedish Wave-1 preferences."
         }
       ],
       "gaps": [
