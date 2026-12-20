@@ -222,6 +222,59 @@
             "code"
           ],
           "note": "Decontaminated Apache-2.0 multilingual reasoning SFT corpus with a dedicated Swedish (sv) split."
+        },
+        {
+          "id": "naiss-se/sv-kulturkanon-bench-v1",
+          "stage": "eval",
+          "provenance": "native-curated",
+          "license": "cc0-1.0",
+          "license_class": "permissive",
+          "domains": [
+            "culture",
+            "education"
+          ],
+          "note": "174-probe closed-book Swedish cultural knowledge benchmark (109 official SOU 2025:92 Kulturkanon entries across 11 domains) with deterministic Tier-1 scoring and executive PDF card."
+        },
+        {
+          "id": "naiss-se/sverige-domain-bench-v1",
+          "stage": "eval",
+          "provenance": "native-curated",
+          "license": "cc-by-4.0",
+          "license_class": "permissive",
+          "domains": [
+            "legal",
+            "public-sector",
+            "office"
+          ],
+          "note": "Native Swedish domain benchmark & verifiable RL training split covering Swedish law (Lag & rätt), finance/economics, and municipal casework."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -265,6 +318,34 @@
             "news"
           ],
           "note": "Open MIT-licensed Finnish named entity recognition benchmark."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -308,6 +389,34 @@
             "culture"
           ],
           "note": "Scandinavian question-answering benchmark covering Norwegian, Danish, and Swedish."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -360,6 +469,34 @@
             "public-sector"
           ],
           "note": "Full-population Danish synthetic personas (6M residents) grounded in live Danmarks Statistik tables."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -401,6 +538,34 @@
           "license_class": "sharealike",
           "domains": [],
           "note": "Open Polish speech synthesis dataset from Wrocław's Machinekind collective."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -433,6 +598,34 @@
             "culture"
           ],
           "note": "1M CC BY 4.0 synthetic French personas grounded in demographic distributions."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -465,6 +658,34 @@
             "public-sector"
           ],
           "note": "Over 1M CC0 court decisions in German, French, and Italian."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -497,6 +718,34 @@
             "code"
           ],
           "note": "MIT-licensed tabular question-answering and analytical reasoning benchmark."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -573,6 +822,34 @@
             "science"
           ],
           "note": "Multilingual MS MARCO passage ranking benchmark from UNICAMP Deep Learning."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -733,6 +1010,34 @@
           "license_class": "permissive",
           "domains": [],
           "note": "Italian instruction-following evaluation benchmark (IFEval-ITA) under Apache-2.0."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -771,6 +1076,34 @@
             "culture"
           ],
           "note": "Native Dutch Creative Commons speech dataset extracted from YouTube-Commons."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -802,6 +1135,34 @@
             "public-sector"
           ],
           "note": "Segmented Czech parliamentary speech corpus from Charles University (UFAL)."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
@@ -856,6 +1217,34 @@
             "public-sector"
           ],
           "note": "Open safety and guardrails dataset from BSC-LT supporting Catalan and European languages."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-sft",
+          "stage": "sft",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "code",
+            "math",
+            "public-sector",
+            "culture"
+          ],
+          "note": "63,055 audited, deduplicated European + English frontier SFT traces (Grade A 93.2/100) combining OpenEuroLLM, BSC-LT ALIA, Marin reasoning/code, and Swedish cultural corpora."
+        },
+        {
+          "id": "RenaissanceLabsEU/eu-frontier-rl",
+          "stage": "reasoning",
+          "provenance": "native-curated",
+          "license": "apache-2.0",
+          "license_class": "permissive",
+          "domains": [
+            "math",
+            "code",
+            "legal",
+            "public-sector"
+          ],
+          "note": "39,760 audited verifiable RL prompts across 27 European languages + English (Grade A 96.6/100) uniting oellm-math-rlvr, Marin MCP-Atlas, sverige-domain-bench-v1, and multilingual TruthfulQA."
         }
       ],
       "gaps": [
